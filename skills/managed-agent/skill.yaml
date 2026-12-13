@@ -1,0 +1,8 @@
+name: "managed-agent"
+title: "managed-agent"
+description: >-
+  Run an Anthropic Claude Managed Agent — a cloud agent harness (container + filesystem + tools),
+    the cloud counterpart of the local wasm-agent runtime
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-agent/skills/managed-agent/SKILL.md"

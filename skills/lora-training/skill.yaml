@@ -1,0 +1,9 @@
+name: lora-training
+title: lora-training
+description: Train a LoRA (character, product, style or motion) for an open-weights
+  image or video model with ostris/ai-toolkit, behind a hard human approval gate on
+  the dataset. Use for "train a LoRA of my product", "make a style LoRA", "teach the
+  model this character". Nothing trains until the user approves the dataset.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

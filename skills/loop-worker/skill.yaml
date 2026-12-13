@@ -1,0 +1,7 @@
+name: "loop-worker"
+title: "loop-worker"
+description: >-
+  Run Ruflo background workers using Claude Code native /loop scheduling
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-loop-workers/skills/loop-worker/SKILL.md"

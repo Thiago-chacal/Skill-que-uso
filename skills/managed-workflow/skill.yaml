@@ -1,0 +1,8 @@
+name: "managed-workflow"
+title: "managed-workflow"
+description: >-
+  Discover and run bounded remote dynamic workflows with Ruflo mod policy, worker inspection and
+    independent acceptance gates
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-agent/skills/managed-workflow/SKILL.md"

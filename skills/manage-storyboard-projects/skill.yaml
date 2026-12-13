@@ -1,0 +1,6 @@
+name: manage-storyboard-projects
+title: manage-storyboard-projects
+description: "Create, find, inspect, update, or delete Agent Storyboard projects directly through MCP. Use when the user asks the agent (Codex or Claude Code) to write a new video script or storyboard into the local storyboard app, add or revise shots, rename a project, change its aspect ratio, find an existing project, or delete one without browser automation."
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/Yuuhann1999/agent-storyboard

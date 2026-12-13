@@ -1,0 +1,9 @@
+name: lip-sync
+title: lip-sync
+description: Make a character speak or sing to an audio track with open weights in
+  ComfyUI - talking shot from a photo + audio (LTX-2.3), re-dub an existing video
+  (LTX-2.3 IC-LoRA lipdub), or low-VRAM singing/talking (Wan 2.1 + InfiniteTalk).
+  Use for dialogue, presenters and music-video performance.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

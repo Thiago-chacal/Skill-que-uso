@@ -1,0 +1,9 @@
+name: "llm-config"
+title: "llm-config"
+description: >-
+  Configure RuVLLM local inference helpers: generate a config, and create and adapt in-process
+    MicroLoRA and SONA instances from quality signals. Use when you need local, air-gapped inference
+    tooling, not for fine-tuning hosted models.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-ruvllm/skills/llm-config/SKILL.md"

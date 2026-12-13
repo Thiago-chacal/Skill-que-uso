@@ -1,0 +1,10 @@
+name: ltx-iclora-utils
+title: ltx-iclora-utils
+description: 'LTX-2.3/2.5 IC-LoRA and LoRA utility graphs: motion transfer from a
+  reference clip, motion-guided i2v, LTX-2.5 effects, plus official templates for
+  subtitle and watermark removal, archival restoration, style transitions, generic
+  IC-LoRA and ID-LoRA (identity). Use for clip-in, clip-out repair and effects on
+  LTX.'
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills
