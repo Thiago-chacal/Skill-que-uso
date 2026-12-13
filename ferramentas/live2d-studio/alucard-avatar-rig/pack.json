@@ -1,0 +1,40 @@
+{
+ "accent": "#7A0E18",
+ "assetBase": "./characters/alucard-avatar",
+ "avatar": {
+  "badgeStyle": "portrait",
+  "candidates": [
+   "avatar.png"
+  ]
+ },
+ "creator": {
+  "name": "Avatar do assistente (Alucard), camadas nossas"
+ },
+ "i18n": {
+  "en": {
+   "featureHint": "Alucard from assistant avatar, layered",
+   "keywords": "alucard avatar vampire switch character",
+   "name": "Alucard Avatar",
+   "studioTitle": "Alucard Studio",
+   "tagline": "From assistant avatar · 47 parts"
+  },
+  "zh-CN": {
+   "featureHint": "Alucard avatar",
+   "keywords": "alucard avatar",
+   "name": "Alucard Avatar",
+   "studioTitle": "Alucard Studio",
+   "tagline": "From assistant avatar · 47 parts"
+  }
+ },
+ "id": "alucard-avatar",
+ "license": "Avatar do assistente, uso do usuário",
+ "order": -3,
+ "render": {
+  "bangsShadow": {
+   "alpha": 0.15,
+   "offsetY": 6
+  }
+ },
+ "rig": "rig.json",
+ "schema": 1
+}

@@ -1,0 +1,309 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Sketchbook</title></head><body>
+<script type="module">
+import { W,H,clamp,lerp,smooth,easeOut,easeInOut,rng,baseCSS,rotulo } from '../lib/comum.js';
+baseCSS('#8a7a68');
+rotulo('9/9','SKETCHBOOK','farol desenhado traço a traço');
+window.DURATION=6;
+const NS='http://www.w3.org/2000/svg';
+const svg=document.createElementNS(NS,'svg');
+svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+document.body.appendChild(svg);
+function el(nome,attrs={},pai=svg){const e=document.createElementNS(NS,nome);for(const k in attrs)e.setAttribute(k,attrs[k]);pai.appendChild(e);return e;}
+// ---------- mesa + folha pautada ----------
+el('rect',{x:0,y:0,width:W,height:H,fill:'#7d6a58'});
+const mesaGrad=el('radialGradient',{id:'mesa',cx:'50%',cy:'42%',r:'80%'});
+el('stop',{offset:'0%','stop-color':'#9a8468'},mesaGrad);
+el('stop',{offset:'70%','stop-color':'#7d6a58'},mesaGrad);
+el('stop',{offset:'100%','stop-color':'#5d4c3c'},mesaGrad);
+el('rect',{x:0,y:0,width:W,height:H,fill:'url(#mesa)'});
+const R=rng(909);
+for(let i=0;i<26;i++){ // veios da madeira
+  const y=R()*H;
+  el('path',{d:`M-20 ${y} C 300 ${y+R()*36-18}, 760 ${y+R()*36-18}, 1100 ${y+R()*24-12}`,
+    fill:'none',stroke:R()>.5?'rgba(60,44,30,.20)':'rgba(210,185,150,.14)','stroke-width':2+R()*5});
+}
+// sombra da folha
+for(let i=0;i<5;i++)el('rect',{x:58+i*4,y:52+i*5,width:962-i*4,height:1822-i*4,rx:12,fill:`rgba(30,20,12,${.10-i*.012})`});
+const defs=el('defs');
+const blur=el('filter',{id:'blur14',x:'-5%',y:'-5%',width:'110%',height:'110%'},defs);
+el('feGaussianBlur',{stdDeviation:14},blur);
+const papelTex=el('filter',{id:'papelTex'},defs);
+el('feTurbulence',{type:'fractalNoise',baseFrequency:'0.9',numOctaves:2,seed:7,result:'n'},papelTex);
+el('feColorMatrix',{in:'n',type:'matrix',values:'0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 0.05 0'},papelTex);
+const aguada=el('filter',{id:'aguada',x:'-4%',y:'-4%',width:'108%',height:'108%'},defs);
+el('feTurbulence',{type:'fractalNoise',baseFrequency:'0.012 0.02',numOctaves:2,seed:11,result:'n'},aguada);
+el('feDisplacementMap',{in:'SourceGraphic',in2:'n',scale:16},aguada);
+const folha=el('g',{transform:'rotate(-0.7 540 960)'});
+// papel
+const papelGrad=el('linearGradient',{id:'papel',x1:0,y1:0,x2:1,y2:1},defs);
+el('stop',{offset:'0%','stop-color':'#fdfaf0'},papelGrad);
+el('stop',{offset:'55%','stop-color':'#faf3df'},papelGrad);
+el('stop',{offset:'100%','stop-color':'#f1e6cb'},papelGrad);
+el('rect',{x:52,y:42,width:976,height:1836,rx:8,fill:'url(#papel)'},folha);
+for(let i=0;i<220;i++){const gx=60+R()*960,gy=50+R()*1820;
+  el('circle',{cx:gx,cy:gy,r:.8+R()*1.9,fill:R()>.5?'rgba(150,125,90,.13)':'rgba(255,255,255,.35)'},folha);}
+// pautas + margem
+for(let y=150;y<1860;y+=64)el('line',{x1:56,x2:1024,y1:y,y2:y,stroke:'rgba(110,160,220,.42)','stroke-width':2.4},folha);
+el('line',{x1:168,x2:168,y1:46,y2:1874,stroke:'rgba(230,110,110,.55)','stroke-width':3},folha);
+el('line',{x1:180,x2:180,y1:46,y2:1874,stroke:'rgba(230,110,110,.28)','stroke-width':2},folha);
+// espiral / furos à esquerda
+for(let y=130;y<1850;y+=118){
+  el('circle',{cx:96,cy:y,r:17,fill:'#e8dcc0',stroke:'rgba(120,100,70,.5)','stroke-width':2.5},folha);
+  el('path',{d:`M74 ${y-30} C 40 ${y-26}, 40 ${y+26}, 74 ${y+30} C 104 ${y+34}, 118 ${y+12}, 112 ${y}`,
+    fill:'none',stroke:'#9aa3ad','stroke-width':9,'stroke-linecap':'round'},folha);
+  el('path',{d:`M74 ${y-30} C 40 ${y-26}, 40 ${y+26}, 74 ${y+30}`,
+    fill:'none',stroke:'#cfd6dd','stroke-width':3.4,'stroke-linecap':'round'},folha);
+}
+// título escrito a lápis no topo (aparece no fim via grupo próprio)
+const desenho=el('g',{},folha);
+const camadaCor=el('g',{style:'mix-blend-mode:multiply'},desenho);
+const camadaTraco=el('g',{},desenho);
+// ---------- definição dos traços (ordem de desenho plausível) ----------
+// cada item: [d, largura, opacidade, cor] ; fases: contorno -> detalhe -> hachura
+const contornos=[
+ // sol e nuvens
+ ['M300 300 m-72 0 a72 72 0 1 0 144 0 a72 72 0 1 0 -144 0',5,.85],
+ ['M196 470 q10-52 66-56 q16-44 66-40 q44-30 84 4 q52-6 62 38 q44 8 34 54 q-6 30-52 30 l-238 2 q-34-6-22-32',4.5,.8],
+ ['M700 252 q8-40 52-44 q14-34 54-30 q36-22 66 4 q40-2 48 32 q34 8 24 42 q-6 24-42 24 l-186 0 q-26-4-16-28',4.5,.8],
+ // farol: torre afunilada
+ ['M596 1150 L632 560',6,.95],['M806 1150 L762 560',6,.95],
+ ['M632 560 L762 560',5,.9],
+ ['M588 1150 L814 1150',6,.9],
+ // galeria e lanterna
+ ['M612 560 L612 516 L782 516 L782 560',5.5,.95],
+ ['M600 516 L794 516',6,.95],
+ ['M640 516 L640 428 M754 516 L754 428',5,.95],
+ ['M632 428 L762 428',5.5,.95],
+ ['M626 428 L697 344 L768 428',6,.95],
+ ['M697 344 L697 306',5,.9],
+ // faixas da torre
+ ['M624 700 Q697 724 770 700',4.5,.85],
+ ['M616 856 Q697 884 778 856',4.5,.85],
+ ['M606 1012 Q697 1044 788 1012',4.5,.85],
+ // casa do faroleiro
+ ['M300 1150 L300 986 L486 986 L486 1150',5.5,.92],
+ ['M272 990 L393 884 L514 990',6,.95],
+ ['M446 946 L446 872 L486 872 L486 972',4.5,.85],
+ // rochas / penhasco
+ ['M210 1246 L330 1140 L520 1156 L700 1144 L880 1178 L952 1288 L900 1380 L700 1340 L470 1372 L268 1346 L196 1306 Z',6,.95],
+ ['M330 1140 L420 1252 L380 1360',4,.7],
+ ['M700 1144 L664 1268 L724 1352',4,.7],
+ ['M880 1178 L806 1280 L852 1366',4,.65],
+ // mar: linha do horizonte e ondas grandes
+ ['M196 1428 Q360 1396 540 1424 T900 1420 T1010 1436',5,.85],
+ ['M206 1560 Q330 1518 470 1554 T760 1550 T1004 1566',5,.8],
+ ['M216 1700 Q380 1654 560 1692 T1000 1696',5,.8],
+ // barco
+ ['M262 1506 L452 1506 L414 1578 L302 1578 Z',5.5,.92],
+ ['M356 1506 L356 1330',5.5,.92],
+ ['M356 1344 L356 1492 L448 1492 Z',5,.9],
+ ['M344 1368 L344 1492 L282 1492 Z',4.5,.85],
+];
+const detalhes=[
+ // raios do sol
+ ...Array.from({length:8},(_,i)=>{const a=i/8*Math.PI*2+.3;
+   return [`M${300+Math.cos(a)*92} ${300+Math.sin(a)*92} L${300+Math.cos(a)*128} ${300+Math.sin(a)*128}`,4.5,.75];}),
+ // lâmpada do farol + feixe
+ ['M697 472 m-30 0 a30 30 0 1 0 60 0 a30 30 0 1 0 -60 0',5,.95],
+ ['M667 446 L667 500 M697 442 L697 502 M727 446 L727 500',3.4,.7],
+ ['M640 428 L640 516 M754 428 L754 516 M668 428 L668 516 M726 428 L726 516',3,.55],
+ ['M612 538 L782 538',3,.6],
+ ...Array.from({length:9},(_,i)=>[`M${622+i*19} 516 L${622+i*19} 560`,2.6,.5]),
+ // porta e janelas da torre
+ ['M668 1150 L668 1052 Q697 1024 726 1052 L726 1150',5,.92],
+ ['M680 790 L714 790 L714 850 L680 850 Z M697 790 L697 850 M680 820 L714 820',4,.88],
+ ['M676 940 L718 940 L718 1004 L676 1004 Z M697 940 L697 1004',4,.85],
+ ['M684 618 L710 618 L710 662 L684 662 Z',3.6,.8],
+ // casa: porta, janelas, telhas
+ ['M366 1150 L366 1046 L424 1046 L424 1150',4.8,.9],
+ ['M322 1018 L362 1018 L362 1062 L322 1062 Z M342 1018 L342 1062 M322 1040 L362 1040',3.8,.85],
+ ['M428 1018 L466 1018 L466 1062 L428 1062 Z M447 1018 L447 1062',3.8,.85],
+ ...Array.from({length:5},(_,i)=>[`M${300+i*16} ${972-i*13} L393 ${892+i*4} L${486-i*16} ${972-i*13}`,2.8,.42]),
+ // fumaça da chaminé
+ ['M466 856 q-26-30 4-52 q34-24 12-56 q-16-30 18-48',4,.7],
+ // cerca e caminho até o farol
+ ...Array.from({length:7},(_,i)=>[`M${500+i*16} ${1128-i*2} L${500+i*16} ${1086-i*2}`,3.6,.75]),
+ ['M496 1102 Q560 1090 622 1106',3.4,.7],
+ ['M486 1150 Q560 1186 640 1154',3.6,.6],
+ // gaivotas
+ ['M470 560 q26-30 52-4 q24-28 50-2',4.5,.9],
+ ['M820 640 q22-26 44-4 q20-24 42-2',4.2,.9],
+ ['M250 700 q18-22 38-3 q17-20 36-2',4,.85],
+ ['M880 470 q16-20 34-3 q15-18 32-2',3.8,.85],
+ ['M540 420 q14-17 30-2 q13-15 28-2',3.6,.8],
+ // ondas pequenas e espuma
+ ...Array.from({length:14},(_,i)=>{const x=230+(i*57)%730,y=1470+((i*83)%300);
+   return [`M${x} ${y} q22-16 44 0 q22-16 44 0`,3.6,.62];}),
+ ['M240 1362 q30-22 62-4 M820 1390 q34-24 70-4 M470 1402 q28-20 58-4',4,.7],
+ // bandeira no barco e no topo
+ ['M356 1330 L404 1346 L356 1364',4,.9],
+ ['M697 306 L748 320 L697 336',4,.9],
+ // rachaduras e facetas das rochas
+ ['M420 1252 L520 1210 L610 1262 M520 1210 L500 1330',3.4,.55],
+ ['M268 1280 L380 1236 L420 1252 M806 1280 L740 1216',3.4,.55],
+ ['M330 1140 L300 1240 L380 1310',3.2,.5],
+ // espuma batendo nas rochas
+ ['M226 1408 q26-20 52-2 q24-18 48 0 M760 1418 q28-20 56-2 q24-16 48 0',3.8,.7],
+ // ilha distante + barquinho
+ ['M812 1468 q60-34 128-6 q40 14 20 22 l-150 2 q-24-4 2-18',4,.75],
+ ['M852 1446 L852 1396 M852 1402 L852 1442 L884 1442 Z',3.6,.8],
+ // feixes de luz do farol (traços longos suaves)
+ ['M664 462 L300 560 M664 486 L330 640',3,.38],
+ ['M730 462 L980 540 M730 486 L950 620',3,.38],
+ // reflexo do farol na água
+ ...Array.from({length:7},(_,i)=>[`M${640+((i*29)%90)} ${1460+i*44} q26-10 52 0`,3.8,.55]),
+];
+const hachuras=[];
+// sombra da torre (lado direito), rochas, telhado, mar
+for(let i=0;i<16;i++){const y=580+i*36;hachuras.push([`M${742-i*1.1} ${y} L${770-i*.6} ${y+22}`,2.8,.5]);}
+for(let i=0;i<12;i++){const x=640+i*22;hachuras.push([`M${x} 1200 L${x-34} 1330`,2.8,.45]);}
+for(let i=0;i<9;i++){const x=250+i*30;hachuras.push([`M${x} 1226 L${x-22} 1328`,2.8,.42]);}
+for(let i=0;i<8;i++){hachuras.push([`M${330+i*20} ${952-i*9} L${356+i*20} ${928-i*9}`,2.6,.45]);}
+for(let i=0;i<20;i++){const x=240+(i*79)%720,y=1500+((i*61)%270);hachuras.push([`M${x} ${y} l44 12`,2.6,.4]);}
+for(let i=0;i<7;i++){hachuras.push([`M${806+i*4} ${1180+i*26} l58 18`,2.8,.45]);}
+// ---------- aguadas de cor ----------
+const cores=[
+ ['M300 300 m-70 0 a70 70 0 1 0 140 0 a70 70 0 1 0 -140 0','#ffd166',.75],
+ ['M596 1150 L632 560 L762 560 L806 1150 Z','#f6ead2',.85],
+ ['M626 700 Q697 726 768 700 L776 856 Q697 886 618 856 Z','#e4573d',.8],
+ ['M608 1012 Q697 1046 786 1012 L798 1150 L594 1150 Z','#e4573d',.8],
+ ['M640 428 L754 428 L754 516 L640 516 Z','#ffe9a8',.9],
+ ['M626 428 L697 344 L768 428 Z','#3d5a80',.85],
+ ['M300 1150 L300 986 L486 986 L486 1150 Z','#f2d8a7',.85],
+ ['M272 990 L393 884 L514 990 Z','#b3543a',.82],
+ ['M210 1246 L330 1140 L520 1156 L700 1144 L880 1178 L952 1288 L900 1380 L700 1340 L470 1372 L268 1346 L196 1306 Z','#8d99ae',.62],
+ ['M200 1432 Q540 1394 1006 1440 Q1014 1620 1000 1812 Q640 1832 320 1818 Q196 1826 198 1640 Q192 1520 200 1432 Z','#4a90c4',.55],
+ ['M220 1604 Q560 1554 1000 1610 Q1008 1720 994 1810 Q620 1828 340 1814 Q214 1820 216 1710 Q212 1650 220 1604 Z','#2f6da3',.45],
+ ['M262 1506 L452 1506 L414 1578 L302 1578 Z','#a85b38',.85],
+ ['M356 1344 L356 1492 L448 1492 Z','#fff6e0',.9],
+ ['M344 1368 L344 1492 L282 1492 Z','#f2c14e',.8],
+ ['M196 470 q10-52 66-56 q16-44 66-40 q44-30 84 4 q52-6 62 38 q44 8 34 54 q-6 30-52 30 l-238 2 q-34-6-22-32 Z','#cfe4f7',.65],
+ ['M700 252 q8-40 52-44 q14-34 54-30 q36-22 66 4 q40-2 48 32 q34 8 24 42 q-6 24-42 24 l-186 0 q-26-4-16-28 Z','#d9ecfa',.6],
+ ['M697 472 m-29 0 a29 29 0 1 0 58 0 a29 29 0 1 0 -58 0','#fff3b0',.95],
+ ['M366 1150 L366 1046 L424 1046 L424 1150 Z','#6e4526',.85],
+ ['M680 790 L714 790 L714 850 L680 850 Z','#bfe0f2',.85],
+ ['M356 1330 L404 1346 L356 1364 Z','#e4573d',.9],
+ ['M697 306 L748 320 L697 336 Z','#e4573d',.9],
+];
+// céu em aguada bem suave por trás de tudo
+const ceuCor=el('path',{d:'M210 226 Q420 196 640 218 T996 210 Q1016 620 998 1010 Q1010 1180 970 1246 Q640 1210 330 1240 Q206 1252 198 1080 Q188 640 210 226 Z',fill:'#a8d4f0',opacity:0},camadaCor);
+// montar traços com esboço duplo nos contornos
+const tracos=[];
+function addTraco(d,w,op,t0,t1,cor='#3a3630'){
+  const path=el('path',{d,fill:'none',stroke:cor,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round',opacity:op},camadaTraco);
+  const len=path.getTotalLength();
+  path.setAttribute('stroke-dasharray',len);
+  path.setAttribute('stroke-dashoffset',len);
+  tracos.push({path,len,t0,t1});
+  return path;
+}
+function agenda(lista,tIni,tFim,duplo){
+  // distribui o tempo proporcional ao comprimento de cada traço
+  const lens=lista.map(([d])=>{const tmp=el('path',{d,fill:'none',stroke:'none'},camadaTraco);const l=tmp.getTotalLength();tmp.remove();return l;});
+  const total=lens.reduce((a,b)=>a+b,0);
+  let acc=tIni;
+  lista.forEach(([d,w,op],i)=>{
+    const dur=(tFim-tIni)*lens[i]/total;
+    addTraco(d,w,op,acc,acc+dur);
+    if(duplo&&i%2===0){
+      // segunda passada de esboço, levemente deslocada
+      const p2=addTraco(d,w*.62,op*.38,acc+dur*.55,acc+dur*1.5,'#5a5348');
+      p2.setAttribute('transform','translate(3.2 2.4)');
+    }
+    acc+=dur;
+  });
+}
+agenda(contornos,.25,2.35,true);
+agenda(detalhes,2.35,3.55,false);
+agenda(hachuras,3.55,4.35,false);
+// assinatura
+addTraco('M806 1768 q18-34 30-6 q10 24 26 2 q14-20 30-4 q22 20 44-8',4,.85,5.55,5.9,'#3a3630');
+addTraco('M800 1796 q70 14 150 2',3.4,.7,5.85,6.0,'#3a3630');
+// cores com entrada escalonada
+const corEls=cores.map(([d,fill,op],i)=>{
+  const sangria=el('path',{d,fill,opacity:0,transform:'translate(5 4) scale(1.004)'},camadaCor);
+  const e=el('path',{d,fill,opacity:0},camadaCor);
+  return {e,sangria,op,t0:4.05+i*.055,t1:4.75+i*.055};
+});
+// ---------- lápis ----------
+const lapisCv=document.createElement('canvas');lapisCv.width=W;lapisCv.height=H;
+lapisCv.style.cssText='position:fixed;inset:0;z-index:6;pointer-events:none';
+document.body.appendChild(lapisCv);
+const lc=lapisCv.getContext('2d');
+const lapis=el('g',{display:'none'},folha);
+const sombraLapis=el('ellipse',{cx:30,cy:16,rx:15,ry:62,fill:'rgba(60,45,30,.20)',transform:'rotate(38)'},lapis);
+el('path',{d:'M0 0 L-13 -52 L13 -52 Z',fill:'#f2d8a7',stroke:'#c9a86a','stroke-width':2},lapis); // madeira
+el('path',{d:'M0 0 L-5.5 -24 L5.5 -24 Z',fill:'#3a3630'},lapis); // grafite
+el('rect',{x:-13,y:-252,width:26,height:200,fill:'#f2b134'},lapis);
+el('rect',{x:-13,y:-252,width:9,height:200,fill:'#ffd166'},lapis);
+el('rect',{x:5,y:-252,width:8,height:200,fill:'#d98e1f'},lapis);
+el('rect',{x:-13,y:-276,width:26,height:24,fill:'#c0c8d0'},lapis);
+el('rect',{x:-13,y:-276,width:26,height:6,fill:'#e6ecf2'},lapis);
+el('rect',{x:-13,y:-306,width:26,height:30,rx:6,fill:'#f2a7bb'},lapis);
+// título a lápis
+const titulo=el('text',{x:596,y:150,'text-anchor':'middle','font-family':'"Segoe Print","Comic Sans MS",cursive',
+  'font-size':54,fill:'#4a443c',opacity:0,transform:'rotate(-1.2 596 150)'},folha);
+titulo.textContent='o farol';
+// grão de grafite / borracha ao lado
+const borracha=el('g',{transform:'translate(922 128) rotate(24)'},folha);
+el('rect',{x:-54,y:12,width:124,height:52,rx:10,fill:'rgba(60,45,30,.22)'},borracha);
+el('rect',{x:-62,y:-26,width:124,height:52,rx:10,fill:'#f2a7bb'},borracha);
+el('rect',{x:-62,y:-26,width:124,height:16,rx:8,fill:'#f8c3d2'},borracha);
+el('rect',{x:-20,y:-26,width:52,height:52,fill:'#4a90c4'},borracha);
+el('rect',{x:-20,y:-26,width:52,height:16,fill:'#6aa8d4'},borracha);
+// vinheta suave
+const vin=el('radialGradient',{id:'vin',cx:'50%',cy:'46%',r:'78%'},defs);
+el('stop',{offset:'58%','stop-color':'rgba(20,14,8,0)'},vin);
+el('stop',{offset:'100%','stop-color':'rgba(20,14,8,.34)'},vin);
+el('rect',{x:0,y:0,width:W,height:H,fill:'url(#vin)','pointer-events':'none'});
+// ---------- seek ----------
+window.seek=(t)=>{
+  let ponta=null,pontaAng=-0.62;
+  for(const tr of tracos){
+    const f=clamp((t-tr.t0)/Math.max(.001,tr.t1-tr.t0),0,1);
+    const e=f<1?f:1;
+    tr.path.setAttribute('stroke-dashoffset',tr.len*(1-e));
+    if(f>0&&f<1){
+      const pt=tr.path.getPointAtLength(tr.len*e);
+      const pt2=tr.path.getPointAtLength(Math.min(tr.len,tr.len*e+6));
+      ponta=pt;pontaAng=Math.atan2(pt2.y-pt.y,pt2.x-pt.x);
+    }
+  }
+  // aguadas
+  ceuCor.setAttribute('opacity',.30*smooth(4.0,5.2,t));
+  for(const co of corEls){const f=smooth(co.t0,co.t1,t);co.e.setAttribute('opacity',co.op*f);co.sangria.setAttribute('opacity',co.op*.35*f);}
+  titulo.setAttribute('opacity',.85*smooth(5.35,5.85,t));
+  // posição do lápis: segue a ponta; entre traços, paira; no fim pousa ao lado
+  let lx,ly,rot,levanta=0;
+  if(t<.25){const f=easeOut(t/.25);lx=lerp(880,300,f);ly=lerp(420,372,f);rot=lerp(.5,.62,f);}
+  else if(ponta){
+    lx=ponta.x;ly=ponta.y;
+    rot=.62+Math.sin(t*7)*.045; // mão tremendo de leve
+    levanta=Math.sin(clamp((t%0.9)/0.9,0,1)*Math.PI)*4;
+  }else if(t<5.5){
+    // pausa entre fases: paira sobre o desenho
+    lx=860+Math.sin(t*1.7)*26;ly=640+Math.cos(t*1.3)*20;rot=.66;levanta=26;
+  }else{
+    const f=easeInOut(clamp((t-5.5)/.45,0,1));
+    lx=lerp(880,952,f);ly=lerp(1790,1560,f);rot=lerp(.62,1.02,f);levanta=Math.sin(f*Math.PI)*40;
+  }
+  // lápis desenhado em canvas overlay (flush síncrono, sem tearing)
+  lc.clearRect(0,0,W,H);
+  lc.save();lc.translate(lx,ly-levanta);lc.rotate(rot);
+  lc.globalAlpha=clamp(1-levanta/60,.35,1);
+  lc.beginPath();lc.ellipse(30,16,15,62,0.66,0,6.283);lc.fillStyle='rgba(60,45,30,.20)';lc.fill();
+  lc.globalAlpha=1;
+  lc.beginPath();lc.moveTo(0,0);lc.lineTo(-13,-52);lc.lineTo(13,-52);lc.closePath();
+  lc.fillStyle='#f2d8a7';lc.fill();lc.lineWidth=2;lc.strokeStyle='#c9a86a';lc.stroke();
+  lc.beginPath();lc.moveTo(0,0);lc.lineTo(-5.5,-24);lc.lineTo(5.5,-24);lc.closePath();lc.fillStyle='#3a3630';lc.fill();
+  lc.fillStyle='#f2b134';lc.fillRect(-13,-252,26,200);
+  lc.fillStyle='#ffd166';lc.fillRect(-13,-252,9,200);
+  lc.fillStyle='#d98e1f';lc.fillRect(5,-252,8,200);
+  lc.fillStyle='#c0c8d0';lc.fillRect(-13,-276,26,24);
+  lc.fillStyle='#e6ecf2';lc.fillRect(-13,-276,26,6);
+  lc.fillStyle='#f2a7bb';lc.beginPath();lc.roundRect(-13,-306,26,30,6);lc.fill();
+  lc.restore();
+  lc.getImageData(0,0,1,1);
+};
+window.__ready=true;
+</script></body></html>

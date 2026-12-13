@@ -1,0 +1,1072 @@
+{
+  "schema": 2,
+  "modelName": "Kael (original, em camadas)",
+  "version": "1.0.0-kael",
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "headPivot": [
+    432,
+    602.8
+  ],
+  "neckPivot": [
+    432,
+    640.2
+  ],
+  "eyeLCenter": [
+    523.8,
+    381.8
+  ],
+  "eyeRCenter": [
+    340.2,
+    381.8
+  ],
+  "mouthCenter": [
+    432,
+    514.4
+  ],
+  "bust": false,
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "Back Hair",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        432.0,
+        171.0
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/kael/parts/back_hair.png",
+      "bounds": {
+        "x": 193,
+        "y": 122,
+        "w": 478,
+        "h": 513
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "back_hair_sheen",
+      "name": "Back Hair Sheen",
+      "nameZh": "Back Hair Sheen",
+      "group": "hair",
+      "zIndex": 1,
+      "pivot": [
+        432.0,
+        171.0
+      ],
+      "meshCols": 10,
+      "meshRows": 12,
+      "src": "./characters/kael/parts/back_hair_sheen.png",
+      "bounds": {
+        "x": 229,
+        "y": 266,
+        "w": 406,
+        "h": 292
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm & Sleeve",
+      "nameZh": "Right Arm & Sleeve",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        265.4,
+        687.8
+      ],
+      "meshCols": 8,
+      "meshRows": 14,
+      "src": "./characters/kael/parts/arm_R.png",
+      "bounds": {
+        "x": 163,
+        "y": 675,
+        "w": 146,
+        "h": 320
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm & Sleeve",
+      "nameZh": "Left Arm & Sleeve",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        598.6,
+        687.8
+      ],
+      "meshCols": 8,
+      "meshRows": 14,
+      "src": "./characters/kael/parts/arm_L.png",
+      "bounds": {
+        "x": 555,
+        "y": 675,
+        "w": 146,
+        "h": 320
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Hoodie Torso",
+      "nameZh": "Hoodie Torso",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        432.0,
+        640.2
+      ],
+      "meshCols": 14,
+      "meshRows": 16,
+      "src": "./characters/kael/parts/body_inner.png",
+      "bounds": {
+        "x": 247,
+        "y": 625,
+        "w": 370,
+        "h": 367
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_pocket",
+      "name": "Hoodie Pocket",
+      "nameZh": "Hoodie Pocket",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        432.0,
+        830.6
+      ],
+      "meshCols": 10,
+      "meshRows": 8,
+      "src": "./characters/kael/parts/body_pocket.png",
+      "bounds": {
+        "x": 326,
+        "y": 826,
+        "w": 213,
+        "h": 138
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_hem",
+      "name": "Hoodie Hem Stripe",
+      "nameZh": "Hoodie Hem Stripe",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        432.0,
+        951.64
+      ],
+      "meshCols": 12,
+      "meshRows": 2,
+      "src": "./characters/kael/parts/body_hem.png",
+      "bounds": {
+        "x": 247,
+        "y": 947,
+        "w": 370,
+        "h": 23
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_neck",
+      "name": "Neck",
+      "nameZh": "Neck",
+      "group": "body",
+      "zIndex": 7,
+      "pivot": [
+        432.0,
+        579.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/kael/parts/body_neck.png",
+      "bounds": {
+        "x": 385,
+        "y": 540,
+        "w": 94,
+        "h": 112
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "collar_hoodie",
+      "name": "Hood & Collar",
+      "nameZh": "Hood & Collar",
+      "group": "body",
+      "zIndex": 8,
+      "pivot": [
+        432.0,
+        619.8
+      ],
+      "meshCols": 12,
+      "meshRows": 8,
+      "src": "./characters/kael/parts/collar_hoodie.png",
+      "bounds": {
+        "x": 281,
+        "y": 567,
+        "w": 302,
+        "h": 156
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_R",
+      "name": "Right Drawstring",
+      "nameZh": "Right Drawstring",
+      "group": "accessory",
+      "zIndex": 9,
+      "pivot": [
+        392.56,
+        647.0
+      ],
+      "meshCols": 4,
+      "meshRows": 12,
+      "src": "./characters/kael/parts/strap_R.png",
+      "bounds": {
+        "x": 380,
+        "y": 638,
+        "w": 24,
+        "h": 172
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_L",
+      "name": "Left Drawstring",
+      "nameZh": "Left Drawstring",
+      "group": "accessory",
+      "zIndex": 10,
+      "pivot": [
+        471.44,
+        647.0
+      ],
+      "meshCols": 4,
+      "meshRows": 12,
+      "src": "./characters/kael/parts/strap_L.png",
+      "bounds": {
+        "x": 460,
+        "y": 638,
+        "w": 24,
+        "h": 172
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brooch_pendant",
+      "name": "Crystal Pendant",
+      "nameZh": "Crystal Pendant",
+      "group": "accessory",
+      "zIndex": 11,
+      "pivot": [
+        432.0,
+        641.56
+      ],
+      "meshCols": 6,
+      "meshRows": 10,
+      "src": "./characters/kael/parts/brooch_pendant.png",
+      "bounds": {
+        "x": 403,
+        "y": 635,
+        "w": 58,
+        "h": 146
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_R",
+      "name": "Right Ear",
+      "nameZh": "Right Ear",
+      "group": "head",
+      "zIndex": 12,
+      "pivot": [
+        240.24,
+        402.2
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/kael/parts/ear_R.png",
+      "bounds": {
+        "x": 204,
+        "y": 354,
+        "w": 72,
+        "h": 97
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L",
+      "name": "Left Ear",
+      "nameZh": "Left Ear",
+      "group": "head",
+      "zIndex": 13,
+      "pivot": [
+        623.76,
+        402.2
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/kael/parts/ear_L.png",
+      "bounds": {
+        "x": 588,
+        "y": 354,
+        "w": 72,
+        "h": 97
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L_earring",
+      "name": "Gold Earring",
+      "nameZh": "Gold Earring",
+      "group": "accessory",
+      "zIndex": 14,
+      "pivot": [
+        623.76,
+        440.28
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/kael/parts/ear_L_earring.png",
+      "bounds": {
+        "x": 603,
+        "y": 437,
+        "w": 42,
+        "h": 42
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "Face Base",
+      "group": "head",
+      "zIndex": 15,
+      "pivot": [
+        432.0,
+        602.8
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/kael/parts/face_base.png",
+      "bounds": {
+        "x": 233,
+        "y": 136,
+        "w": 398,
+        "h": 471
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "blush",
+      "name": "Blush",
+      "nameZh": "Blush",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        432.0,
+        477.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/kael/parts/blush.png",
+      "bounds": {
+        "x": 262,
+        "y": 454,
+        "w": 340,
+        "h": 46
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "Nose",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        432.0,
+        449.8
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/kael/parts/nose.png",
+      "bounds": {
+        "x": 426,
+        "y": 430,
+        "w": 22,
+        "h": 45
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "R Sclera",
+      "nameZh": "R Sclera",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        340.2,
+        381.8
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/kael/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 290,
+        "y": 327,
+        "w": 100,
+        "h": 110
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "R Iris & Pupil",
+      "nameZh": "R Iris & Pupil",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        340.2,
+        381.8
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/kael/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 305,
+        "y": 339,
+        "w": 70,
+        "h": 86
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "R Main Highlight",
+      "nameZh": "R Main Highlight",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        340.2,
+        381.8
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/kael/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 317,
+        "y": 354,
+        "w": 26,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "R Sub Highlight",
+      "nameZh": "R Sub Highlight",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        340.2,
+        381.8
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/kael/parts/eye_R_highlight_sub.png",
+      "bounds": {
+        "x": 341,
+        "y": 386,
+        "w": 20,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "R Lower Lash",
+      "nameZh": "R Lower Lash",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        340.2,
+        381.8
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/kael/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 298,
+        "y": 393,
+        "w": 85,
+        "h": 39
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "R Upper Lash",
+      "nameZh": "R Upper Lash",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        340.2,
+        381.8
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/kael/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 291,
+        "y": 325,
+        "w": 99,
+        "h": 50
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "R Eyelid Crease",
+      "nameZh": "R Eyelid Crease",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        340.2,
+        381.8
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/kael/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 300,
+        "y": 324,
+        "w": 80,
+        "h": 37
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "R Closed Eye",
+      "nameZh": "R Closed Eye",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        340.2,
+        381.8
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/kael/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 298,
+        "y": 366,
+        "w": 85,
+        "h": 37
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "L Sclera",
+      "nameZh": "L Sclera",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        523.8,
+        381.8
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/kael/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 474,
+        "y": 327,
+        "w": 100,
+        "h": 110
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "L Iris & Pupil",
+      "nameZh": "L Iris & Pupil",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        523.8,
+        381.8
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/kael/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 489,
+        "y": 339,
+        "w": 70,
+        "h": 86
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "L Main Highlight",
+      "nameZh": "L Main Highlight",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        523.8,
+        381.8
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/kael/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 501,
+        "y": 354,
+        "w": 26,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "L Sub Highlight",
+      "nameZh": "L Sub Highlight",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        523.8,
+        381.8
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/kael/parts/eye_L_highlight_sub.png",
+      "bounds": {
+        "x": 525,
+        "y": 386,
+        "w": 19,
+        "h": 19
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "L Lower Lash",
+      "nameZh": "L Lower Lash",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        523.8,
+        381.8
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/kael/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 481,
+        "y": 393,
+        "w": 85,
+        "h": 39
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "L Upper Lash",
+      "nameZh": "L Upper Lash",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        523.8,
+        381.8
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/kael/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 474,
+        "y": 325,
+        "w": 99,
+        "h": 50
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "L Eyelid Crease",
+      "nameZh": "L Eyelid Crease",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        523.8,
+        381.8
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/kael/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 484,
+        "y": 324,
+        "w": 80,
+        "h": 37
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "L Closed Eye",
+      "nameZh": "L Closed Eye",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        523.8,
+        381.8
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/kael/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 481,
+        "y": 366,
+        "w": 85,
+        "h": 37
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity",
+      "nameZh": "Mouth Cavity",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        432.0,
+        514.4
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/kael/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 383,
+        "y": 479,
+        "w": 98,
+        "h": 71
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Tongue",
+      "nameZh": "Tongue",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        432.0,
+        514.4
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/kael/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 407,
+        "y": 518,
+        "w": 50,
+        "h": 37
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth",
+      "nameZh": "Upper Teeth",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        432.0,
+        514.4
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/kael/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 405,
+        "y": 482,
+        "w": 54,
+        "h": 24
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lip Outline",
+      "nameZh": "Open Lip Outline",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        432.0,
+        514.4
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/kael/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 383,
+        "y": 479,
+        "w": 98,
+        "h": 71
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Rounded Pout O/U",
+      "nameZh": "Rounded Pout O/U",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        432.0,
+        514.4
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/kael/parts/mouth_pout.png",
+      "bounds": {
+        "x": 409,
+        "y": 489,
+        "w": 46,
+        "h": 51
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Smile",
+      "nameZh": "Closed Smile",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        432.0,
+        514.4
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/kael/parts/mouth_closed.png",
+      "bounds": {
+        "x": 392,
+        "y": 510,
+        "w": 80,
+        "h": 34
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "R Eyebrow",
+      "nameZh": "R Eyebrow",
+      "group": "face",
+      "zIndex": 40,
+      "pivot": [
+        340.2,
+        301.56
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/kael/parts/brow_R.png",
+      "bounds": {
+        "x": 283,
+        "y": 290,
+        "w": 117,
+        "h": 30
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "L Eyebrow",
+      "nameZh": "L Eyebrow",
+      "group": "face",
+      "zIndex": 41,
+      "pivot": [
+        523.8,
+        301.56
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/kael/parts/brow_L.png",
+      "bounds": {
+        "x": 464,
+        "y": 289,
+        "w": 117,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Side Hair",
+      "nameZh": "Right Side Hair",
+      "group": "hair",
+      "zIndex": 42,
+      "pivot": [
+        247.04,
+        232.2
+      ],
+      "meshCols": 8,
+      "meshRows": 14,
+      "src": "./characters/kael/parts/hair_side_R.png",
+      "bounds": {
+        "x": 213,
+        "y": 207,
+        "w": 72,
+        "h": 269
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Side Hair",
+      "nameZh": "Left Side Hair",
+      "group": "hair",
+      "zIndex": 43,
+      "pivot": [
+        616.96,
+        232.2
+      ],
+      "meshCols": 8,
+      "meshRows": 14,
+      "src": "./characters/kael/parts/hair_side_L.png",
+      "bounds": {
+        "x": 579,
+        "y": 207,
+        "w": 72,
+        "h": 269
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Bangs & Crown",
+      "nameZh": "Bangs & Crown",
+      "group": "hair",
+      "zIndex": 44,
+      "pivot": [
+        432.0,
+        116.6
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/kael/parts/hair_bangs.png",
+      "bounds": {
+        "x": 223,
+        "y": 68,
+        "w": 418,
+        "h": 271
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs_sheen",
+      "name": "Bangs Sheen",
+      "nameZh": "Bangs Sheen",
+      "group": "hair",
+      "zIndex": 45,
+      "pivot": [
+        432.0,
+        116.6
+      ],
+      "meshCols": 12,
+      "meshRows": 6,
+      "src": "./characters/kael/parts/hair_bangs_sheen.png",
+      "bounds": {
+        "x": 281,
+        "y": 112,
+        "w": 319,
+        "h": 50
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ahoge",
+      "name": "Ahoge",
+      "nameZh": "Ahoge",
+      "group": "hair",
+      "zIndex": 46,
+      "pivot": [
+        452.4,
+        97.56
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/kael/parts/ahoge.png",
+      "bounds": {
+        "x": 439,
+        "y": 12,
+        "w": 98,
+        "h": 99
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}

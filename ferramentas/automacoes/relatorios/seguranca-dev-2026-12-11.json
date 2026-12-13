@@ -1,0 +1,53 @@
+{
+ "alvos": [
+  "/home/hatch/workspace/automacoes",
+  "/home/hatch/workspace/fabrica-de-historias"
+ ],
+ "gitleaks": {
+  "total": 0,
+  "por_regra": {},
+  "arquivos": []
+ },
+ "ruff": {
+  "exit": 1,
+  "estatisticas": [
+   "31\tEXE001 \t[ ] non-executable-file-with-shebang",
+   "23\tISC004 \t[ ] implicit-string-concatenation-in-collection-literal",
+   "14\tF401   \t[*] unused-import",
+   " 8\tFURB167\t[*] regex-flag-alias",
+   " 6\tPLW1510\t[ ] subprocess-run-without-check",
+   " 5\tS110   \t[ ] try-except-pass",
+   " 3\tF841   \t[ ] unused-variable",
+   " 2\tPIE810 \t[ ] multiple-starts-ends-with",
+   " 2\tRUF046 \t[ ] unnecessary-cast-to-int",
+   " 1\tF541   \t[*] f-string-missing-placeholders",
+   " 1\tS112   \t[ ] try-except-continue",
+   " 1\tTRY004 \t[ ] type-check-without-type-error",
+   " 1\tB018   \t[ ] useless-expression",
+   "Found 178 errors.",
+   "[*] 69 fixable with `--fix` (30 unsafe fixes available with `--fix --unsafe-fixes`)."
+  ]
+ },
+ "bandit": {
+  "total": 88,
+  "por_severidade": {
+   "LOW": 77,
+   "MEDIUM": 11
+  },
+  "por_teste": {
+   "B603": 34,
+   "B607": 21,
+   "B310": 9,
+   "B404": 8,
+   "B311": 8,
+   "B110": 5,
+   "B104": 2,
+   "B112": 1
+  }
+ },
+ "pip_audit_venv_seguranca": {
+  "pacotes": 40,
+  "com_vuln": 0,
+  "detalhe": []
+ }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const q = new URLSearchParams(location.search);
+const prop = q.get('prop');
+const CONF = {
+  'espada-heroi':  { rot: [0.06, -0.32, -0.60], alvo: 0.95, dx: -0.070, dy: -0.105 },
+  'pedra-rachada': { rot: [0.05, -0.28, 0],     alvo: 1.04, dx: -0.132, dy: -0.035 },
+  'presa-dupla':   { rot: [0.04, -0.30, 0],     alvo: 0.99, dx: -0.098, dy: -0.010 },
+  'anel-raro':     { rot: [0.10, -0.45, 0],     alvo: 0.94, dx: -0.088, dy: -0.073 },
+}[prop];
+
+const SIZE = 1600; // render 2x, reduzido p/ 800 no pos-processo
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(SIZE, SIZE);
+renderer.setPixelRatio(1);
+renderer.setClearColor(0x000000, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.5;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a66, 0.55));
+const key = new THREE.DirectionalLight(0xfff2e0, 2.4); key.position.set(4, 6, 6); scene.add(key);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.75); fill.position.set(-5, 2, 4); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 1.25); rim.position.set(-2, 4, -6); scene.add(rim);
+
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+camera.position.set(2.4, 1.7, 12);
+camera.lookAt(0, 0, 0);
+
+const gltf = await new GLTFLoader().loadAsync(`/props/${prop}.glb`);
+const model = gltf.scene;
+model.traverse(o => {
+  if (o.isMesh && o.material && o.material.emissive &&
+      (o.material.emissive.r + o.material.emissive.g + o.material.emissive.b) > 0.01) {
+    o.material.emissiveIntensity = 1.25;
+  }
+});
+const box = new THREE.Box3().setFromObject(model);
+const center = box.getCenter(new THREE.Vector3());
+model.position.sub(center);
+
+const group = new THREE.Group();
+group.add(model);
+group.rotation.set(...CONF.rot);
+scene.add(group);
+
+camera.updateMatrixWorld(true);
+// enquadra: projeta os cantos do bbox, escala p/ ocupar `alvo` do quadro e recentra
+for (let i = 0; i < 3; i++) {
+  group.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(group);
+  let minX = 9, maxX = -9, minY = 9, maxY = -9;
+  for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
+    const v = new THREE.Vector3(x, y, z).project(camera);
+    minX = Math.min(minX, v.x); maxX = Math.max(maxX, v.x);
+    minY = Math.min(minY, v.y); maxY = Math.max(maxY, v.y);
+  }
+  const meia = Math.max(maxX - minX, maxY - minY) / 2;
+  group.scale.multiplyScalar(CONF.alvo / meia);
+  const dist = camera.position.length();
+  const mundoPorNdc = dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
+  const right = new THREE.Vector3().crossVectors(dir, camera.up).normalize();
+  const up = new THREE.Vector3().crossVectors(right, dir).normalize();
+  group.position.addScaledVector(right, -((minX + maxX) / 2) * mundoPorNdc);
+  group.position.addScaledVector(up, -((minY + maxY) / 2) * mundoPorNdc);
+}
+
+{
+  const dist = camera.position.length();
+  const mundoPorNdc = dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
+  const right = new THREE.Vector3().crossVectors(dir, camera.up).normalize();
+  const up = new THREE.Vector3().crossVectors(right, dir).normalize();
+  group.position.addScaledVector(right, (CONF.dx || 0) * mundoPorNdc);
+  group.position.addScaledVector(up, (CONF.dy || 0) * mundoPorNdc);
+}
+renderer.render(scene, camera);
+window.__png = renderer.domElement.toDataURL('image/png');
+window.__ready = true;
+</script>

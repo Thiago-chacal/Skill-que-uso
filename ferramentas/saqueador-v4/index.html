@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Saqueador — Parte 1 (v4)</title>
+<style>*{margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#07091a}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import { desenha, DURACAO, CENAS, INICIOS } from './cenas.js';
+import { cameraPronta } from './camera.bundle.js';
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d', { willReadFrequently: true });
+window.DURATION = DURACAO;
+window.CENAS = CENAS; window.INICIOS = INICIOS;
+window.seek = (t) => { desenha(ctx, t); ctx.getImageData(0, 0, 1, 1); };
+async function carregaProps() {
+  const mapa = { pedra: 'props/pedra-rachada.png', presa: 'props/presa-dupla.png',
+    anel: 'props/anel-raro.png', espada: 'props/espada-heroi.png' };
+  window.__props = {};
+  await Promise.all(Object.entries(mapa).map(([k, src]) => new Promise((res) => {
+    const img = new Image();
+    img.onload = () => { window.__props[k] = img; res(); };
+    img.onerror = () => res();
+    img.src = src;
+  })));
+}
+async function carregaLegendas() {
+  try {
+    const r = await fetch('legendas-palavras.json');
+    if (!r.ok) return;
+    const dados = await r.json();
+    window.__PALAVRAS = {};
+    for (const cena of dados) window.__PALAVRAS[cena.nome] = cena.palavras;
+  } catch (e) {}
+}
+await Promise.all([cameraPronta, carregaProps(), carregaLegendas()]);
+window.seek(0);
+window.__ready = true;
+</script>
+</body></html>

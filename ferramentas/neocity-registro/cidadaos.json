@@ -1,0 +1,29 @@
+{
+  "cidade": "NeoCity",
+  "era_atual": "Era 1 — Fundação",
+  "meta_cidadaos": 100,
+  "cadeiras_conselho": 15,
+  "regras": {
+    "entrada": "seguiu = cidadão registrado; comentou nome + função = entra no mapa no episódio seguinte (leva fecha toda noite, ordem de chegada)",
+    "conselho": "15 primeiros cidadãos registrados ocupam as cadeiras",
+    "nucleo": "abre com 100 moradores; aí tem eleição para prefeito",
+    "funcao_proibida": "quarentena cômica (aparece isolado, sem cargo)",
+    "expedicao": "vagas limitadas por episódio, disputadas nos comentários; função do cidadão vira papel na expedição/batalha"
+  },
+  "cidadaos": [
+    {
+      "numero": 1,
+      "arroba": "@abner.matta",
+      "nome": "Abner",
+      "funcao": "presidente do conselho",
+      "episodio_entrada": 2,
+      "distrito": "",
+      "patente": "cidadão",
+      "conselho": true,
+      "aparicoes": [
+        2
+      ],
+      "observacoes": ""
+    }
+  ]
+}

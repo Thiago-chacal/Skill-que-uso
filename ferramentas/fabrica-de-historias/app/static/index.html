@@ -1,0 +1,2677 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fábrica de Histórias</title>
+<meta name="theme-color" content="#0b0f1e">
+<meta name="description" content="Você pede em português simples. Os departamentos da agência pesquisam, escrevem, narram, montam e entregam pronto para você aprovar.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+/* ============ Fábrica de Histórias — identidade ============
+   Mundo: oficina de histórias à noite. Tinta azul-marinho,
+   âmbar de lâmpada de bancada, placas de departamento e uma
+   esteira de produção que liga cada etapa. Serifada de livro
+   de histórias nos títulos, sans do sistema no corpo.        */
+:root{
+  --bg:#0b0f1e; --bg2:#0e1428; --surface:#141b34; --surface2:#1a2344; --surface3:#212c52;
+  --line:rgba(178,193,255,.14); --line2:rgba(178,193,255,.26);
+  --text:#eef1ff; --muted:#a9b4da; --faint:#7c88b3;
+  --amber:#f5b942; --amber2:#ffc95e; --amber-ink:#261b02;
+  --green:#3ecf8e; --red:#ff6b7a; --cyan:#5ec8d8; --violet:#a78bfa;
+  --r-card:16px; --r-ctl:12px;
+  --ease:cubic-bezier(.22,.9,.28,1);
+  --display:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0}
+p{margin:0}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--amber2)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px}
+.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:16px;height:16px}.ic.lg{width:26px;height:26px}
+.num{font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.mut{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px;color:var(--faint)}
+
+/* ---------- estrutura ---------- */
+.shell{display:flex;min-height:100dvh}
+.side{display:none}
+.main{flex:1;min-width:0;padding:20px 16px 104px;max-width:1180px;margin-inline:auto;width:100%}
+@media(min-width:960px){
+  .side{display:flex;flex-direction:column;width:264px;flex:none;position:sticky;top:0;height:100dvh;
+    padding:24px 16px;border-right:1px solid var(--line);background:var(--bg2);overflow-y:auto}
+  .main{padding:36px 40px 64px}
+  .tabbar{display:none!important}
+}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 20px}
+.brand .mark{width:44px;height:44px;border-radius:12px;background:var(--amber);color:var(--amber-ink);
+  display:grid;place-items:center;flex:none}
+.brand .mark .ic{width:26px;height:26px;stroke-width:1.9}
+.brand b{font-family:var(--display);font-size:19px;display:block;line-height:1.1}
+.brand span{font-size:12px;color:var(--muted)}
+.navlabel{font-size:12px;color:var(--faint);padding:16px 12px 6px}
+.navitem{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:10px;
+  background:none;color:var(--muted);font-size:15px;text-align:left;transition:background .18s var(--ease),color .18s}
+.navitem:hover{background:var(--surface);color:var(--text)}
+.navitem.on{background:var(--surface2);color:var(--text);box-shadow:inset 3px 0 0 var(--amber)}
+.navitem .ic{color:var(--faint)} .navitem.on .ic{color:var(--amber)}
+.side .foot{margin-top:auto;padding:16px 12px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+.statusdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--faint);margin-right:6px;vertical-align:1px}
+.statusdot.ok{background:var(--green)} .statusdot.bad{background:var(--red)}
+
+/* barra inferior (celular) */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  background:rgba(14,20,40,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabbar button{flex:1;border:0;background:none;color:var(--faint);font-size:11.5px;padding:6px 2px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px;transition:color .18s}
+.tabbar button.on{color:var(--amber)}
+.tabbar button:active{transform:scale(.94)}
+
+/* topo no celular */
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+@media(min-width:960px){.topbar{display:none}}
+.topbar .mark{width:40px;height:40px;border-radius:11px;background:var(--amber);color:var(--amber-ink);display:grid;place-items:center}
+.topbar b{font-family:var(--display);font-size:18px;display:block;line-height:1.1}
+.topbar span{font-size:12px;color:var(--muted)}
+
+/* ---------- telas / transição ---------- */
+.screen{display:none}
+.screen.on{display:block;animation:entra .32s var(--ease) both}
+.screen.on .stagger>*{animation:sobe .4s var(--ease) both}
+.screen.on .stagger>*:nth-child(2){animation-delay:.05s}
+.screen.on .stagger>*:nth-child(3){animation-delay:.1s}
+.screen.on .stagger>*:nth-child(4){animation-delay:.15s}
+.screen.on .stagger>*:nth-child(5){animation-delay:.2s}
+.screen.on .stagger>*:nth-child(6){animation-delay:.25s}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+@keyframes sobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.kicker{display:flex;align-items:center;gap:8px;color:var(--amber);font-size:13px;font-weight:600;margin-bottom:8px}
+.kicker .dot{width:9px;height:9px;border-radius:3px;background:var(--dept,var(--amber))}
+.titulo-tela{font-size:clamp(28px,5.4vw,40px);letter-spacing:-.01em}
+.lede{color:var(--muted);font-size:17px;max-width:640px;margin-top:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:20px}
+.card h3{font-size:19px}
+.secao{margin-top:32px}
+.secao>h2{font-size:23px;margin-bottom:6px}
+.secao>.sub{color:var(--muted);margin-bottom:16px;max-width:640px}
+
+/* ---------- formulário guiado ---------- */
+.passo{display:flex;gap:14px;margin-top:24px}
+.passo .n{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line2);
+  display:grid;place-items:center;font-family:var(--mono);font-size:14px;color:var(--muted);
+  transition:all .3s var(--ease);background:var(--bg2)}
+.passo.feito .n{background:var(--green);border-color:var(--green);color:#06281a}
+.passo .corpo{flex:1;min-width:0}
+.passo label,.rotulo{display:block;font-weight:600;font-size:16.5px;margin:3px 0 4px}
+.ajuda{color:var(--muted);font-size:14px;margin-bottom:12px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:14px 16px;border-radius:var(--r-ctl);
+  border:1px solid var(--line2);background:var(--bg2);color:var(--text);font-size:17px;font-family:inherit;
+  transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber);
+  box-shadow:0 0 0 3px rgba(245,185,66,.18)}
+textarea{resize:vertical;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line2);background:var(--surface);color:var(--muted);border-radius:999px;
+  padding:8px 14px;font-size:14px;transition:all .18s var(--ease)}
+.chip:hover{color:var(--text);border-color:var(--amber)}
+.chip:active{transform:scale(.96)}
+.chip.sel{background:var(--amber);border-color:var(--amber);color:var(--amber-ink);font-weight:600}
+.opcoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.opcao{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:12px;
+  text-align:left;color:var(--text);transition:all .2s var(--ease)}
+.opcao:hover{border-color:var(--line2);transform:translateY(-2px)}
+.opcao.sel{border-color:var(--amber);background:var(--surface2);box-shadow:0 0 0 1px var(--amber)}
+.opcao b{display:block;font-size:15px;margin-top:10px}
+.opcao span{font-size:12.5px;color:var(--muted);display:block;line-height:1.35}
+.miniatura{height:74px;border-radius:9px;position:relative;overflow:hidden}
+.miniatura .leg{position:absolute;left:8px;right:8px;bottom:8px;height:7px;border-radius:4px;background:rgba(255,255,255,.85)}
+.miniatura .leg2{bottom:19px;right:38%;opacity:.55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:14px;
+  padding:16px 22px;font-size:17px;font-weight:700;background:var(--amber);color:var(--amber-ink);
+  transition:transform .15s var(--ease),background .18s,opacity .18s;text-decoration:none}
+.btn:hover{background:var(--amber2)} .btn:active{transform:scale(.975)}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn.grande{width:100%;margin-top:28px;padding:18px;font-size:18.5px}
+.btn.sec{background:var(--surface2);color:var(--text);border:1px solid var(--line2);font-weight:600;font-size:15.5px;padding:13px 18px}
+.btn.sec:hover{border-color:var(--amber);color:var(--amber2)}
+.btn .girando{animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.errobox{display:none;gap:12px;align-items:flex-start;background:rgba(255,107,122,.1);
+  border:1px solid rgba(255,107,122,.45);border-radius:14px;padding:16px;margin-top:20px;color:#ffd7db}
+.errobox.on{display:flex;animation:sobe .3s var(--ease) both}
+.errobox .ic{color:var(--red);margin-top:2px}
+.errobox b{display:block;color:var(--text)}
+
+/* ---------- esteira de produção (etapas) ---------- */
+.producao{display:none;margin-top:28px}
+.producao.on{display:block;animation:sobe .35s var(--ease) both}
+.producao .cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.producao h3{font-size:20px}
+.barra{height:8px;border-radius:5px;background:var(--surface2);overflow:hidden;margin:14px 0 6px}
+.barra i{display:block;height:100%;width:0;border-radius:5px;background:var(--amber);
+  transition:width .7s var(--ease)}
+.esteira{position:relative;margin-top:10px}
+.esteira:before{content:"";position:absolute;left:23px;top:14px;bottom:14px;width:3px;border-radius:2px;
+  background:repeating-linear-gradient(180deg,var(--line2) 0 7px,transparent 7px 14px)}
+.esteira.rodando:before{animation:corre 0.9s linear infinite}
+@keyframes corre{to{background-position:0 14px}}
+.etapa{display:flex;gap:14px;padding:10px 0;position:relative;opacity:.42;transition:opacity .4s var(--ease)}
+.etapa.trabalhando,.etapa.pronto,.etapa.erro{opacity:1}
+.etapa .avatar{flex:none;width:48px;height:48px;border-radius:50%;background:var(--surface2);
+  border:2px solid var(--line2);display:grid;place-items:center;color:var(--muted);position:relative;z-index:1;
+  transition:border-color .3s,color .3s}
+.etapa.trabalhando .avatar{border-color:var(--amber);color:var(--amber);animation:bob .9s ease-in-out infinite alternate}
+.etapa.pronto .avatar{border-color:var(--green);color:var(--green)}
+.etapa.erro .avatar{border-color:var(--red);color:var(--red)}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.etapa .selo{position:absolute;right:-4px;bottom:-4px;width:19px;height:19px;border-radius:50%;
+  display:grid;place-items:center;background:var(--surface3);color:var(--muted)}
+.etapa .selo .ic{width:11px;height:11px;stroke-width:2.6}
+.etapa.pronto .selo{background:var(--green);color:#06281a;animation:pop .35s var(--ease) both}
+.etapa.erro .selo{background:var(--red);color:#2b060b}
+.etapa.trabalhando .selo{background:var(--amber);color:var(--amber-ink)}
+.etapa.trabalhando .selo .ic{animation:gira 1.1s linear infinite}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.etapa .info{flex:1;min-width:0;padding-top:3px}
+.etapa .info b{font-size:15.5px}
+.etapa .info .dep{font-size:12px;color:var(--faint);margin-left:8px}
+.etapa .info p{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.etapa .estado{font-size:12.5px;font-weight:600;padding-top:6px;white-space:nowrap}
+.etapa.trabalhando .estado{color:var(--amber)}
+.etapa.pronto .estado{color:var(--green)} .etapa.erro .estado{color:var(--red)}
+/* movimento próprio de cada agente enquanto trabalha */
+.etapa.trabalhando .mov-escreve{animation:escreve .55s ease-in-out infinite alternate}
+.etapa.trabalhando .mov-procura{animation:procura 1.1s ease-in-out infinite}
+.etapa.trabalhando .mov-voz{animation:voz .7s ease-in-out infinite alternate}
+.etapa.trabalhando .mov-corta{animation:corta .5s ease-in-out infinite alternate}
+.etapa.trabalhando .mov-monta{animation:monta .8s ease-in-out infinite alternate}
+.etapa.trabalhando .mov-olha{animation:olha 1.4s ease-in-out infinite}
+@keyframes escreve{from{transform:rotate(-9deg) translateX(-1px)}to{transform:rotate(7deg) translateX(2px)}}
+@keyframes procura{0%,100%{transform:translate(-2px,1px)}50%{transform:translate(3px,-2px)}}
+@keyframes voz{from{transform:scale(.92)}to{transform:scale(1.1)}}
+@keyframes corta{from{transform:rotate(-13deg)}to{transform:rotate(11deg)}}
+@keyframes monta{from{transform:translateY(2px) rotate(-4deg)}to{transform:translateY(-2px) rotate(4deg)}}
+@keyframes olha{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.72)}}
+
+/* ---------- resultado ---------- */
+.resultado{display:none;margin-top:32px}
+.resultado.on{display:block;animation:sobe .45s var(--ease) both}
+.resultado .cab{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.resultado .cab .ok{width:40px;height:40px;border-radius:50%;background:var(--green);color:#06281a;
+  display:grid;place-items:center;animation:pop .4s var(--ease) both}
+.resultado h3{font-size:22px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acoes .btn{flex:1;min-width:150px}
+.meta{color:var(--faint);font-size:13px;margin-top:14px}
+.copiar{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--surface2);
+  color:var(--muted);border-radius:9px;padding:7px 12px;font-size:13.5px;transition:all .18s}
+.copiar:hover{color:var(--amber2);border-color:var(--amber)}
+.copiar.feito{color:var(--green);border-color:var(--green)}
+.titulos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.titulos li{display:flex;gap:10px;align-items:center;background:var(--bg2);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px}
+.titulos li span{flex:1;min-width:0}
+video.player{width:100%;max-height:560px;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:16px}
+@media(min-width:720px){.video-grid{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:24px;align-items:start}}
+.capa-img{width:100%;border-radius:14px;display:block}
+pre.codigo{background:#070b18;border:1px solid var(--line);border-radius:14px;padding:18px;overflow:auto;
+  font-family:var(--mono);font-size:13.5px;line-height:1.6;max-height:520px;white-space:pre}
+.texto-final{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px;font-size:16.5px}
+.texto-final p{margin-bottom:14px;animation:sobe .4s var(--ease) both}
+iframe.previa{width:100%;height:540px;border:1px solid var(--line2);border-radius:16px;background:#fff}
+img.previa{width:100%;max-height:640px;object-fit:contain;border-radius:16px;background:#000;
+  animation:revela .7s var(--ease) both}
+@keyframes revela{from{clip-path:inset(0 0 100% 0);opacity:.4}to{clip-path:inset(0 0 0 0);opacity:1}}
+.ondas{display:flex;align-items:flex-end;gap:3px;height:44px;margin:14px 0 6px}
+.ondas i{flex:1;background:var(--surface3);border-radius:2px;min-height:5px;transition:background .3s}
+.ondas.tocando i{background:var(--amber);animation:onda .8s ease-in-out infinite alternate}
+@keyframes onda{from{transform:scaleY(.55)}to{transform:scaleY(1.12)}}
+audio{width:100%;margin-top:8px}
+</style>
+<style>
+/* ---------- início ---------- */
+.hero{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;padding:28px 24px}
+@media(min-width:720px){.hero{padding:40px}}
+.hero h1{font-size:clamp(31px,6vw,48px);letter-spacing:-.015em;max-width:620px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lede{margin-top:14px}
+.pedido-rapido{display:flex;flex-direction:column;gap:10px;margin-top:24px;max-width:680px}
+@media(min-width:640px){.pedido-rapido{flex-direction:row}.pedido-rapido input{flex:1}}
+.pedido-rapido .btn{white-space:nowrap}
+.linha-fabrica{display:flex;align-items:flex-start;gap:0;margin-top:30px;max-width:680px}
+.linha-fabrica .estacao{flex:1;text-align:center;position:relative;padding-top:2px}
+.linha-fabrica .estacao:before{content:"";position:absolute;top:21px;left:-50%;width:100%;height:3px;
+  background:repeating-linear-gradient(90deg,var(--line2) 0 7px,transparent 7px 14px);animation:correx 1s linear infinite}
+.linha-fabrica .estacao:first-child:before{display:none}
+@keyframes correx{to{background-position:14px 0}}
+.linha-fabrica .bola{position:relative;z-index:1;width:42px;height:42px;margin:0 auto;border-radius:50%;
+  background:var(--surface2);border:2px solid var(--line2);display:grid;place-items:center;color:var(--muted);
+  transition:all .45s var(--ease)}
+.linha-fabrica .estacao.acesa .bola{border-color:var(--amber);color:var(--amber);transform:translateY(-4px)}
+.linha-fabrica .estacao span{display:block;font-size:12px;color:var(--muted);margin-top:8px;line-height:1.3}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.modcard{--dept:var(--amber);text-align:left;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-card);padding:20px;color:var(--text);transition:all .22s var(--ease);width:100%}
+.modcard:hover{transform:translateY(-3px);border-color:var(--dept)}
+.modcard:active{transform:scale(.985)}
+.modcard .topo{display:flex;align-items:center;justify-content:space-between}
+.modcard .icone{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  background:var(--surface2);color:var(--dept)}
+.modcard .seta{color:var(--faint);transition:transform .22s var(--ease),color .22s}
+.modcard:hover .seta{transform:translateX(4px);color:var(--dept)}
+.modcard h3{font-size:20px;margin-top:14px}
+.modcard p{color:var(--muted);font-size:14.5px;margin-top:5px;min-height:42px}
+.modcard .chefe{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:14px;
+  border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.modcard .chefe b{color:var(--text);font-weight:600}
+.medalha{flex:none;width:30px;height:30px;border-radius:50%;background:var(--surface3);color:var(--text);
+  display:grid;place-items:center;font-family:var(--display);font-size:14px;border:1.5px solid var(--dept,var(--line2))}
+.passos3{display:grid;gap:14px}
+@media(min-width:820px){.passos3{grid-template-columns:repeat(3,1fr)}}
+.passos3 .card .n{font-family:var(--display);font-size:34px;color:var(--amber);line-height:1}
+.passos3 .card h3{margin:10px 0 6px}
+.passos3 .card p{color:var(--muted);font-size:15px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line)}
+.hist li:last-child{border-bottom:0}
+.hist .st{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:var(--surface2);color:var(--green)}
+.hist .st.erro{color:var(--red)} .hist .st.andamento{color:var(--amber)}
+.hist .st.andamento .ic{animation:gira 1.2s linear infinite}
+.hist .quem{flex:1;min-width:0}
+.hist .quem b{display:block;font-size:15px;overflow-wrap:anywhere}
+.hist .quem span{font-size:13px;color:var(--faint)}
+.vazio{color:var(--muted);padding:8px 0}
+
+/* ---------- agência / organograma ---------- */
+.comandante{max-width:560px;margin:0 auto;text-align:center;padding:26px 24px;position:relative;
+  background:var(--surface);border:1.5px solid var(--amber);border-radius:20px}
+.comandante .medalha{width:64px;height:64px;font-size:28px;margin:0 auto 12px;border-color:var(--amber);
+  background:var(--amber);color:var(--amber-ink)}
+.comandante h3{font-size:25px}
+.comandante .cargo{color:var(--amber);font-weight:600;font-size:14px;margin-top:2px}
+.comandante p{color:var(--muted);margin-top:10px;font-size:15px}
+.tronco{width:3px;height:34px;margin:0 auto;
+  background:repeating-linear-gradient(180deg,var(--line2) 0 7px,transparent 7px 14px);animation:corre 1s linear infinite}
+.depgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.dep{--dept:var(--amber);background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:0;overflow:hidden;transition:border-color .25s,transform .25s var(--ease)}
+.dep:hover{border-color:var(--dept);transform:translateY(-3px)}
+.dep .placa{display:flex;gap:14px;align-items:center;padding:18px 20px 14px;border-bottom:1px dashed var(--line2)}
+.dep .placa .icone{width:50px;height:50px;border-radius:14px;background:var(--surface2);color:var(--dept);
+  display:grid;place-items:center;font-size:24px;flex:none}
+.dep .placa h3{font-size:20px}
+.dep .placa p{color:var(--muted);font-size:13.5px;line-height:1.4}
+.dep .dentro{padding:16px 20px 20px}
+.dep .chefe-linha{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.dep .chefe-linha .medalha{width:38px;height:38px;font-size:17px}
+.dep .chefe-linha b{display:block;font-size:15px}
+.dep .chefe-linha span{font-size:12.5px;color:var(--faint)}
+.agentes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.agentes li{display:flex;gap:10px;align-items:flex-start}
+.agentes .medalha{width:30px;height:30px;font-size:13px}
+.agentes b{font-size:14.5px;display:block;line-height:1.3}
+.agentes span{font-size:13px;color:var(--muted);line-height:1.35;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--bg2)}
+.tag.ferr{color:var(--cyan)}
+.dep .rodape{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;
+  padding-top:14px;border-top:1px solid var(--line)}
+.dep .entregas{font-size:13px;color:var(--muted)}
+.dep .entregas b{color:var(--text);font-family:var(--mono)}
+.dep .ir{border:0;background:none;color:var(--dept);font-weight:600;font-size:14px;display:inline-flex;gap:5px;align-items:center;padding:4px}
+.dep .ir:hover{text-decoration:underline}
+.skel{border-radius:18px;border:1px solid var(--line);background:var(--surface);height:280px;position:relative;overflow:hidden}
+.skel:after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,transparent 30%,rgba(178,193,255,.09) 50%,transparent 70%);
+  animation:brilho 1.4s linear infinite}
+@keyframes brilho{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+/* ---------- trader ---------- */
+.aviso{display:flex;gap:12px;align-items:flex-start;background:rgba(245,185,66,.1);
+  border:1.5px solid rgba(245,185,66,.55);border-radius:16px;padding:16px 18px;margin-top:20px}
+.aviso .ic{color:var(--amber);margin-top:2px}
+.aviso b{color:var(--amber2)}
+.aviso p{font-size:14.5px;color:#f3e3bd}
+.controles{display:grid;gap:14px}
+@media(min-width:720px){.controles{grid-template-columns:2fr 1fr 1fr 1fr}}
+.controles label{font-size:13.5px;color:var(--muted);font-weight:600;display:block;margin-bottom:7px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat span{font-size:12.5px;color:var(--faint);display:block;line-height:1.35;min-height:34px}
+.stat b{font-family:var(--mono);font-size:clamp(19px,5.6vw,26px);font-weight:600;display:block;margin-top:4px;overflow-wrap:anywhere}
+.stat b.pos{color:var(--green)} .stat b.neg{color:var(--red)}
+.pilha{display:flex;height:26px;border-radius:9px;overflow:hidden;margin-top:10px;background:var(--surface2)}
+.pilha i{display:block;height:100%;width:0;transition:width 1s var(--ease)}
+.legenda-pilha{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.legenda-pilha i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.andares{display:grid;gap:12px;margin-top:16px}
+.andar{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--faint);
+  border-radius:14px;padding:18px;animation:sobe .45s var(--ease) both}
+.andar.pos{border-left-color:var(--green)} .andar.neg{border-left-color:var(--red)}
+.andar .topo{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.andar h4{margin:0;font-family:var(--display);font-size:18px;font-weight:600}
+.andar .saldo{font-family:var(--mono);font-size:15px}
+.andar .saldo b{font-size:19px}
+.andar p{color:var(--muted);font-size:14.5px;margin-top:5px}
+.andar .nums{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:14px;color:var(--muted)}
+.andar .nums b{color:var(--text);font-family:var(--mono);font-weight:600}
+canvas.grafico{width:100%;height:auto;display:block;background:#070b18;border:1px solid var(--line);border-radius:16px}
+.analistas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
+.analista{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;
+  opacity:.45;transition:opacity .45s var(--ease),border-color .45s}
+.analista.trabalhando,.analista.pronto{opacity:1}
+.analista.trabalhando{border-color:var(--amber)}
+.analista .cab{display:flex;gap:12px;align-items:center}
+.analista .avatar{width:46px;height:46px;border-radius:50%;background:var(--surface2);border:2px solid var(--line2);
+  display:grid;place-items:center;color:var(--muted);flex:none;transition:all .3s}
+.analista.trabalhando .avatar{border-color:var(--amber);color:var(--amber);animation:bob .9s ease-in-out infinite alternate}
+.analista.pronto .avatar{border-color:var(--green);color:var(--green)}
+.analista b{display:block;font-size:15.5px;line-height:1.25}
+.analista .cargo{font-size:12.5px;color:var(--faint)}
+.analista .achado{color:var(--muted);font-size:14.5px;margin-top:12px;min-height:44px}
+.analista .achado strong{color:var(--text)}
+.medidor{height:9px;border-radius:5px;background:var(--surface2);margin-top:12px;position:relative;overflow:visible}
+.medidor i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:5px;background:var(--cyan);
+  transition:width 1.1s var(--ease)}
+.medidor .agulha{position:absolute;top:-4px;width:3px;height:17px;border-radius:2px;background:var(--text);
+  transition:left 1.1s var(--ease)}
+.escala{display:flex;justify-content:space-between;font-size:11.5px;color:var(--faint);margin-top:6px}
+
+/* menu "todos" (celular) */
+.folha{position:fixed;inset:0;z-index:60;background:rgba(5,8,18,.72);display:none;align-items:flex-end}
+.folha.on{display:flex;animation:entra .25s both}
+.folha .caixa{background:var(--bg2);border-top:1px solid var(--line2);border-radius:22px 22px 0 0;
+  width:100%;max-height:86dvh;overflow-y:auto;padding:22px 18px calc(22px + env(safe-area-inset-bottom));
+  animation:folha-sobe .32s var(--ease) both}
+@keyframes folha-sobe{from{transform:translateY(46px);opacity:.5}to{transform:none;opacity:1}}
+.folha h3{font-size:21px;margin-bottom:14px}
+.folha .grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.folha .item{display:flex;gap:11px;align-items:center;text-align:left;background:var(--surface);
+  border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--text);font-size:15px;font-weight:600}
+.folha .item .ic{color:var(--dept,var(--amber))}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:70;background:var(--surface3);
+  color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:12px 18px;font-size:14.5px;
+  opacity:0;pointer-events:none;transition:all .3s var(--ease);max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:960px){.toast{bottom:32px}}
+.rodape-app{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* funções novas (pesquisa de nichos) */
+.funcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.funccard{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  padding:18px;color:var(--text);transition:all .22s var(--ease);width:100%}
+.funccard:hover{transform:translateY(-3px);border-color:var(--amber)}
+.funccard:active{transform:scale(.985)}
+.funccard.sel{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.funccard .icone{width:44px;height:44px;border-radius:12px;background:var(--surface2);color:var(--amber);
+  display:grid;place-items:center;margin-bottom:12px}
+.funccard h3{font-size:18px}
+.funccard p{color:var(--muted);font-size:14px;margin-top:5px}
+.selo-custo{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;color:var(--green);
+  border:1px solid rgba(62,207,142,.45);border-radius:999px;padding:3px 10px}
+.painel-funcao{display:none;margin-top:20px}
+.painel-funcao.on{display:block;animation:sobe .35s var(--ease) both}
+.upload{border:2px dashed var(--line2);border-radius:16px;padding:22px;text-align:center;color:var(--muted);
+  cursor:pointer;transition:all .2s var(--ease);display:block}
+.upload:hover,.upload.sobre{border-color:var(--amber);color:var(--text);background:rgba(245,185,66,.06)}
+.upload .ic{width:34px;height:34px;color:var(--amber)}
+.upload input{display:none}
+.upload video,.upload img{max-width:100%;max-height:320px;border-radius:12px;margin-top:12px}
+.dias{display:grid;gap:12px}
+.dia-card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;
+  animation:sobe .45s var(--ease) both}
+.dia-card h4{margin:0 0 6px;font-family:var(--display);font-size:17px}
+.dia-card p{color:var(--muted);font-size:14.5px;white-space:pre-wrap}
+.quiz-card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;
+  animation:sobe .45s var(--ease) both}
+.quiz-card .alts{display:grid;gap:8px;margin-top:12px}
+.quiz-card .alt{text-align:left;border:1px solid var(--line2);background:var(--surface);color:var(--text);
+  border-radius:11px;padding:11px 14px;font-size:15px;transition:all .25s var(--ease)}
+.quiz-card .alt.certa{background:rgba(62,207,142,.16);border-color:var(--green);color:#b9f4d8}
+.quiz-card .alt.errada{background:rgba(255,107,122,.14);border-color:var(--red)}
+.partes{display:grid;gap:16px}
+@media(min-width:720px){.partes{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-fabrica" viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V5h4v16z"/><path d="M7 17h2M12 17h2M17 17h.01"/></symbol>
+<symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+<symbol id="i-site" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></symbol>
+<symbol id="i-codigo" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+<symbol id="i-texto" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></symbol>
+<symbol id="i-imagem" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5.5-5.5 3 3L17 11l3 3.5"/></symbol>
+<symbol id="i-trader" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m7 15 4-5 3.5 3L19 7"/><path d="M15 7h4v4"/></symbol>
+<symbol id="i-agencia" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 15.2c2.4.2 4 1.8 4.5 4.8"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+<symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></symbol>
+<symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2z"/><path d="M12 10v4.5M12 17.4h.01"/></symbol>
+<symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-seta" viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6"/></symbol>
+<symbol id="i-refazer" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3.5V8h-4.5"/></symbol>
+<symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.8-4.8"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+<symbol id="i-tesoura" viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.6"/><circle cx="6" cy="17.5" r="2.6"/><path d="M8.2 8.2 20 19M8.2 15.8 20 5"/></symbol>
+<symbol id="i-paleta" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-1 2-2s.6-2 2-2h1.5a4.5 4.5 0 0 0 4.5-4.5C22 7.6 17.5 3.5 12 3.5z"/><circle cx="7.5" cy="10" r="1.1"/><circle cx="12" cy="7.5" r="1.1"/><circle cx="16.5" cy="10" r="1.1"/></symbol>
+<symbol id="i-livro" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></symbol>
+<symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.9 7 9.8 4-1.9 7-5.2 7-9.8V5.8z"/><path d="m9 11.8 2.2 2.2L15.5 9.7"/></symbol>
+<symbol id="i-engrenagem" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
+<symbol id="i-olho" viewBox="0 0 24 24"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-externo" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9.5 9.5"/><path d="M19 13.5V19a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 19V7A1.5 1.5 0 0 1 5.5 5.5H11"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-grafico" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-8"/></symbol>
+<symbol id="i-onda" viewBox="0 0 24 24"><path d="M2 12c2.5-5 5-5 7.5 0s5 5 7.5 0 3.5-3.6 5-2.4"/></symbol>
+<symbol id="i-regua" viewBox="0 0 24 24"><path d="M4 20 20 4M4 20h16M4 20V4" opacity="0"/><path d="M3 17 17 3l4 4L7 21z"/><path d="m8.5 12.5 2 2M11.5 9.5l2 2M14.5 6.5l2 2"/></symbol>
+</defs></svg>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Navegação principal">
+    <div class="brand">
+      <div class="mark"><svg class="ic"><use href="#i-fabrica"/></svg></div>
+      <div><b>Fábrica de Histórias</b><span>Sua agência de criação</span></div>
+    </div>
+    <nav id="nav-lateral"></nav>
+    <div class="foot">
+      <span class="statusdot" id="dot-servidor"></span><span id="txt-servidor">Conferindo a fábrica…</span>
+      <p style="margin-top:10px">Nada é publicado sem você aprovar. Você baixa, confere e posta quando quiser.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="mark"><svg class="ic"><use href="#i-fabrica"/></svg></div>
+      <div><b>Fábrica de Histórias</b><span>Sua agência de criação</span></div>
+    </div>
+    <div id="telas"></div>
+    <footer class="rodape-app">
+      <span>Fábrica de Histórias — produção local, sem custo por criação.</span>
+      <span id="rodape-status"></span>
+    </footer>
+  </main>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="Navegação"></nav>
+
+<div class="folha" id="folha-todos" role="dialog" aria-modal="true" aria-label="Todos os departamentos">
+  <div class="caixa">
+    <h3>Para onde você quer ir?</h3>
+    <div class="grade" id="folha-grade"></div>
+    <button class="btn sec" style="width:100%;margin-top:16px" id="folha-fechar">Fechar</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= utilidades ================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ic = (nome, cls) => `<svg class="ic ${cls || ""}" aria-hidden="true"><use href="#i-${nome}"/></svg>`;
+const reduzMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let toastTimer = null;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2600);
+}
+async function copiar(texto, botao) {
+  try { await navigator.clipboard.writeText(texto); }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = texto; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  if (botao) {
+    const antes = botao.innerHTML;
+    botao.classList.add("feito"); botao.innerHTML = ic("check", "sm") + " Copiado";
+    setTimeout(() => { botao.classList.remove("feito"); botao.innerHTML = antes; }, 1800);
+  }
+  toast("Copiado. Agora é só colar onde quiser.");
+}
+function contarAte(el, valor, formato) {
+  formato = formato || (v => v.toLocaleString("pt-BR", {maximumFractionDigits: 1}));
+  if (reduzMovimento || !isFinite(valor)) { el.textContent = formato(valor); return; }
+  const t0 = performance.now(), dur = 950;
+  (function passo(t) {
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = formato(valor * e);
+    if (p < 1) requestAnimationFrame(passo);
+  })(t0);
+}
+const pctFmt = v => (v > 0 ? "+" : "") + Number(v).toLocaleString("pt-BR",
+  {minimumFractionDigits: 1, maximumFractionDigits: 2}) + "%";
+const reais = v => v.toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
+function quandoFmt(q) {
+  const d = new Date(q);
+  if (isNaN(d)) return String(q || "");
+  const hoje = new Date(), ontem = new Date(Date.now() - 864e5);
+  const hora = d.toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"});
+  if (d.toDateString() === hoje.toDateString()) return "hoje, " + hora;
+  if (d.toDateString() === ontem.toDateString()) return "ontem, " + hora;
+  return d.toLocaleDateString("pt-BR") + ", " + hora;
+}
+/* histórico local (complementa o do servidor) */
+const HIST_KEY = "fabrica-historico-v1";
+function historicoLocal() {
+  try { return JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) { return []; }
+}
+function registrar(departamento, titulo, status) {
+  const h = historicoLocal();
+  h.unshift({quando: new Date().toISOString(), departamento, titulo, status});
+  try { localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 60))); } catch (e) {}
+  renderHistoricoInicio();
+}
+
+/* ================= configuração dos departamentos ================= */
+const CORES = {video:"#f5b942", site:"#5ec8d8", codigo:"#a78bfa", texto:"#f59e8c",
+  audio:"#3ecf8e", imagem:"#ff8fb2", trader:"#7dd87d", marketing:"#ffb86b", agencia:"#f5b942", app:"#8fa3d9", inicio:"#f5b942"};
+const TELAS = [
+  {id:"inicio", nome:"Início", icone:"inicio"},
+  {id:"video", nome:"Vídeo", icone:"video", dep:"Departamento de Vídeo",
+   chamada:"Vídeo vertical narrado, pronto para postar",
+   desc:"Você dá o assunto. A equipe pesquisa, escreve, narra, desenha as cenas, monta e entrega com capa, títulos e legenda."},
+  {id:"site", nome:"Site", icone:"site", dep:"Departamento de Sites",
+   chamada:"Uma página completa a partir de uma frase",
+   desc:"Landing page responsiva em um arquivo só, com prévia aqui na tela e download para publicar onde quiser."},
+  {id:"codigo", nome:"Código", icone:"codigo", dep:"Departamento de Código",
+   chamada:"Um programa sob medida, comentado em português",
+   desc:"Descreva o que o programa deve fazer. Ele volta pronto para rodar, com botão de copiar e baixar."},
+  {id:"texto", nome:"Texto", icone:"texto", dep:"Departamento de Texto",
+   chamada:"Roteiro, legenda, história ou anúncio",
+   desc:"Texto em português simples, com gancho no começo e chamada no fim. Copie e use onde precisar."},
+  {id:"audio", nome:"Áudio", icone:"audio", dep:"Departamento de Voz",
+   chamada:"Narração em português com voz natural",
+   desc:"Escreva a frase e ouça a voz falando. Baixe o MP3 para usar no seu vídeo ou anúncio."},
+  {id:"imagem", nome:"Imagem", icone:"imagem", dep:"Departamento de Arte",
+   chamada:"Capa vertical desenhada em código",
+   desc:"Arte 1080×1920 no estilo que você escolher, com o seu texto em destaque. Pronta para capa ou post."},
+  {id:"trader", nome:"Trader Educacional", icone:"trader", dep:"Departamento de Estudos de Mercado",
+   chamada:"Estudo com dados reais, sem dinheiro real",
+   desc:"Backtest honesto, equipe de análise e robôs em paper trading. Só estudo: nenhuma ordem, nenhum sinal."},
+  {id:"marketing", nome:"Marketing", icone:"grafico", dep:"Departamento de Marketing",
+   chamada:"Semana da loja e kit de comentários",
+   desc:"Posts da semana com chamada para o WhatsApp e o kit comenta-a-palavra completo: post, direct e material de entrega."},
+  {id:"agencia", nome:"A Agência", icone:"agencia", dep:"Organograma",
+   chamada:"Quem trabalha em cada departamento",
+   desc:"O comandante, os chefes e os agentes de cada área, com as entregas recentes de cada um."},
+  {id:"app", nome:"App", icone:"app", dep:"Departamento de Apps",
+   chamada:"Aplicativo instalável, em breve",
+   desc:"Você descreve a ideia e a fábrica monta o app. Está no plano; enquanto isso, o Site já gera páginas que funcionam no celular."},
+];
+const telaPorId = id => TELAS.find(t => t.id === id);
+const ESTILOS = [
+  ["flat-glow","Flat Glow","Fundo azul-noite, luz âmbar", "#0a102c","#ffc440"],
+  ["palito","Palito","Papel claro, traço de lápis", "#f5f3eb","#222222"],
+  ["mapa","Mapa","Verde-azulado de mapa antigo", "#102a26","#5eead4"],
+  ["texto","Texto Animado","Letras gigantes em fundo escuro", "#121218","#ff5470"],
+  ["chat","Chat","Conversa de mensagens", "#0b141a","#25d366"],
+  ["terror","Terror","Escuro, vermelho de suspense", "#08060c","#dc2626"],
+  ["quiz","Quiz","Pergunta e alternativas", "#1e1b4b","#facc15"],
+  ["ranking","Ranking","Lista numerada, azul vivo", "#0c1424","#38bdf8"],
+];
+const VOZES = [["pocket-rafael","Rafael","Voz mais natural da casa, com respiros humanos"],
+  ["pm_alex","Alex","Voz masculina, tom de conversa"],
+  ["pf_dora","Dora","Voz feminina, clara e leve"],
+  ["pm_santa","Santa","Voz masculina grave, de contador de histórias"]];
+const EQUIPE_VIDEO = [
+  ["pesquisador","Pesquisador","lupa","mov-procura","Confere o assunto e junta o que importa"],
+  ["roteirista","Roteirista","texto","mov-escreve","Escreve as cenas com gancho e virada"],
+  ["revisor","Revisor","olho","mov-olha","Lê tudo e corta o que não serve"],
+  ["narrador","Narrador","mic","mov-voz","Grava a voz cena por cena"],
+  ["cacador","Desenhista de cenas","paleta","mov-monta","Desenha cada cena no estilo escolhido"],
+  ["editor","Editor","video","mov-monta","Monta vídeo e áudio no ritmo da fala"],
+  ["designer","Designer","imagem","mov-monta","Faz a capa, os títulos e a legenda"],
+  ["cortador","Cortador","tesoura","mov-corta","Confere o corte vertical 9:16"],
+];
+const MOV_POR_PALAVRA = [
+  [/pesquis|analis|dados|mercado|tend/i, "lupa", "mov-procura"],
+  [/roteir|escrev|texto|redat/i, "texto", "mov-escreve"],
+  [/narr|voz|áudio|audio/i, "mic", "mov-voz"],
+  [/cena|arte|design|capa|imagem|desenh/i, "paleta", "mov-monta"],
+  [/cort|ediç|edicao|montag|vídeo|video/i, "tesoura", "mov-corta"],
+  [/revis|confer|qualidade/i, "olho", "mov-olha"],
+  [/código|codigo|program/i, "codigo", "mov-escreve"],
+];
+function iconeDoAgente(nome, etapa) {
+  const alvo = (nome || "") + " " + (etapa || "");
+  for (const [re, icone, mov] of MOV_POR_PALAVRA) if (re.test(alvo)) return [icone, mov];
+  return ["engrenagem", "mov-monta"];
+}
+
+/* ================= dados da agência (servidor + reserva) ================= */
+let agencia = null;         // resposta de /api/agencia quando existir
+let agenciaDoServidor = false;
+const AGENCIA_RESERVA = {
+  comandante: {nome: "Comandante da Fábrica", funcao: "Recebe o seu pedido, escolhe o departamento certo e só entrega depois de conferir"},
+  departamentos: [
+    {id:"video", nome:"Vídeo e Animação", icone:"video", descricao:"Vídeos verticais narrados, do assunto à capa", chefe:"Chefe de Vídeo",
+     agentes:EQUIPE_VIDEO.map(e => ({nome:e[1], funcao:e[4], skills:[]})),
+     skills:["roteiro","narração","cenas em código","edição"], ferramentas:["Kokoro (voz local)","ffmpeg"], entregas:[]},
+    {id:"site", nome:"Sites", icone:"site", descricao:"Páginas completas em um arquivo só", chefe:"Chefe de Sites",
+     agentes:[{nome:"Designer de páginas",funcao:"Monta a estrutura e o visual da página",skills:["HTML","CSS"]},
+              {nome:"Redator de vitrine",funcao:"Escreve os textos que vendem sem exagero",skills:["copy"]}],
+     skills:["landing page","responsivo"], ferramentas:["HTML/CSS/JS"], entregas:[]},
+    {id:"codigo", nome:"Código", icone:"codigo", descricao:"Programas, bots, jogos e automações sob medida", chefe:"Chefe de Código",
+     agentes:[{nome:"Programador",funcao:"Escreve o código comentado em português",skills:["Python","JavaScript"]}],
+     skills:["automação","jogos web","bots"], ferramentas:["Python","JavaScript"], entregas:[]},
+    {id:"texto", nome:"Texto", icone:"texto", descricao:"Roteiros, legendas, histórias e anúncios", chefe:"Chefe de Texto",
+     agentes:[{nome:"Redator",funcao:"Escreve com gancho, meio e chamada",skills:["roteiro","legenda"]}],
+     skills:["roteiro","legenda","história"], ferramentas:[], entregas:[]},
+    {id:"audio", nome:"Voz e Áudio", icone:"audio", descricao:"Narração em português gerada aqui mesmo", chefe:"Chefe de Voz",
+     agentes:[{nome:"Narrador",funcao:"Transforma texto em voz natural",skills:["pt-BR"]}],
+     skills:["narração"], ferramentas:["Kokoro (voz local)"], entregas:[]},
+    {id:"imagem", nome:"Arte e Imagem", icone:"imagem", descricao:"Capas verticais desenhadas em código", chefe:"Chefe de Arte",
+     agentes:[{nome:"Designer",funcao:"Desenha a capa no estilo escolhido",skills:["1080×1920"]}],
+     skills:["capa","post"], ferramentas:["desenho em código"], entregas:[]},
+    {id:"trader", nome:"Estudos de Mercado", icone:"trader", descricao:"Análise educacional com dados reais, sem dinheiro real", chefe:"Chefe de Estudos",
+     agentes:[{nome:"Analista de tendência",funcao:"Lê a direção dos últimos pregões",skills:[]},
+              {nome:"Analista de risco",funcao:"Mede quedas e volatilidade sem promessa",skills:[]}],
+     skills:["backtest","paper trading"], ferramentas:["dados públicos Yahoo Finance"], entregas:[]},
+  ],
+  historico: [],
+};
+async function carregarAgencia() {
+  try {
+    const r = await fetch("/api/agencia");
+    if (!r.ok) throw new Error("sem rota");
+    const d = await r.json();
+    if (!d || !Array.isArray(d.departamentos)) throw new Error("formato inesperado");
+    agencia = d; agenciaDoServidor = true;
+  } catch (e) {
+    agencia = AGENCIA_RESERVA; agenciaDoServidor = false;
+  }
+  atualizarStatusServidor();
+  renderInicioDepartamentos();
+  renderAgencia();
+  renderHistoricoInicio();
+}
+function atualizarStatusServidor() {
+  const dot = $("#dot-servidor"), txt = $("#txt-servidor"), rod = $("#rodape-status");
+  if (agenciaDoServidor) {
+    dot.className = "statusdot ok"; txt.textContent = "Fábrica aberta e respondendo";
+    rod.textContent = "Servidor da agência conectado.";
+  } else {
+    dot.className = "statusdot bad"; txt.textContent = "Sem resposta da fábrica";
+    rod.textContent = "Mostrando a estrutura conhecida. Recarregue a página; se pedir código, digite de novo.";
+  }
+}
+function chefeDoDepartamento(id) {
+  const dep = (agencia && agencia.departamentos || []).find(d => d.id === id);
+  return dep && dep.chefe ? dep.chefe : null;
+}
+function historicoUnificado() {
+  const doServidor = (agencia && agencia.historico) || [];
+  const local = historicoLocal();
+  const vistos = new Set();
+  return [...doServidor, ...local].filter(h => {
+    const chave = (h.quando || "") + "|" + (h.titulo || "");
+    if (vistos.has(chave)) return false;
+    vistos.add(chave); return true;
+  }).sort((a, b) => String(b.quando).localeCompare(String(a.quando)));
+}
+
+/* ================= navegação ================= */
+let telaAtual = "inicio";
+function montarNavegacao() {
+  const lat = $("#nav-lateral");
+  lat.innerHTML = `<div class="navlabel">Departamentos</div>` + TELAS.map(t =>
+    `<button class="navitem" data-ir="${t.id}" style="--dept:${CORES[t.id]}">${ic(t.icone)} ${esc(t.nome)}</button>`).join("");
+  const abas = [["inicio","Início"],["video","Vídeo"],["marketing","Marketing"],["agencia","Agência"],["todos","Todos"]];
+  $("#tabbar").innerHTML = abas.map(([id, nome]) =>
+    `<button data-ir="${id}">${ic(id === "todos" ? "menu" : telaPorId(id).icone)}<span>${nome}</span></button>`).join("");
+  $("#folha-grade").innerHTML = TELAS.map(t =>
+    `<button class="item" data-ir="${t.id}" style="--dept:${CORES[t.id]}">${ic(t.icone)} ${esc(t.nome)}</button>`).join("");
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-ir]");
+    if (!b) return;
+    if (b.dataset.ir === "todos") { $("#folha-todos").classList.add("on"); return; }
+    $("#folha-todos").classList.remove("on");
+    irPara(b.dataset.ir);
+  });
+  $("#folha-fechar").onclick = () => $("#folha-todos").classList.remove("on");
+  $("#folha-todos").addEventListener("click", e => {
+    if (e.target.id === "folha-todos") e.target.classList.remove("on");
+  });
+}
+function irPara(id) {
+  if (!telaPorId(id)) id = "inicio";
+  if (location.hash !== "#/" + id) { location.hash = "#/" + id; return; }
+  mostrarTela(id);
+}
+function mostrarTela(id) {
+  if (!telaPorId(id)) id = "inicio";
+  telaAtual = id;
+  $$(".screen").forEach(s => s.classList.toggle("on", s.id === "tela-" + id));
+  $$("#nav-lateral .navitem").forEach(b => b.classList.toggle("on", b.dataset.ir === id));
+  $$("#tabbar button").forEach(b => b.classList.toggle("on",
+    b.dataset.ir === id || (b.dataset.ir === "todos" && !["inicio","video","marketing","agencia"].includes(id))));
+  document.title = (id === "inicio" ? "Fábrica de Histórias" : telaPorId(id).nome + " · Fábrica de Histórias");
+  window.scrollTo({top: 0, behavior: reduzMovimento ? "auto" : "smooth"});
+  if (id === "agencia") renderAgencia();
+  if (id === "inicio") { renderHistoricoInicio(); animarLinhaFabrica(); }
+}
+window.addEventListener("hashchange", () => mostrarTela(location.hash.replace("#/", "") || "inicio"));
+
+/* ================= componentes reutilizáveis ================= */
+function cabecalhoTela(t, titulo, lede) {
+  return `<div class="kicker" style="--dept:${CORES[t.id]}"><span class="dot"></span>${esc(t.dep || t.nome)}</div>
+    <h1 class="titulo-tela">${titulo}</h1><p class="lede">${lede}</p>`;
+}
+function chipsExemplos(exemplos, aoTocar) {
+  return `<div class="chips">${exemplos.map((ex, i) =>
+    `<button type="button" class="chip" data-exemplo="${i}">${esc(ex)}</button>`).join("")}</div>`;
+}
+function ligarExemplos(raiz, exemplos, campo, gerar) {
+  $$("[data-exemplo]", raiz).forEach(b => b.onclick = () => {
+    campo.value = exemplos[Number(b.dataset.exemplo)];
+    campo.dispatchEvent(new Event("input"));
+    if (gerar) gerar();
+    else campo.focus();
+  });
+}
+function caixaErro(id) {
+  return `<div class="errobox" id="${id}" role="alert">${ic("alerta")}
+    <div><b>Não deu certo desta vez</b><span></span></div></div>`;
+}
+function mostrarErro(id, mensagem) {
+  const box = $("#" + id);
+  if (!box) { toast(mensagem); return; }
+  box.querySelector("span").textContent = mensagem;
+  box.classList.add("on");
+  box.scrollIntoView({behavior: reduzMovimento ? "auto" : "smooth", block: "center"});
+}
+function esconderErro(id) { const b = $("#" + id); if (b) b.classList.remove("on"); }
+function mensagemHumana(e) {
+  const m = String((e && e.message) || e || "");
+  if (/failed to fetch|networkerror|load failed/i.test(m))
+    return "A fábrica não respondeu. Confira sua conexão e toque em gerar de novo — seu pedido continua escrito aí em cima.";
+  if (/não autorizado|401/i.test(m))
+    return "Sua entrada expirou. Recarregue a página e digite o código de acesso de novo.";
+  if (/traceback|errno|http error|exception|stack/i.test(m))
+    return "Algo travou aqui dentro da fábrica. Toque em gerar para tentar de novo; se repetir, me avise o que você pediu.";
+  return m ? m + " Toque em gerar para tentar de novo." :
+    "Algo travou no caminho. Toque em gerar para tentar de novo.";
+}
+/* esteira de etapas: aceita job.etapas do servidor ou monta a partir do estado */
+const ESTADO_TXT = {esperando:"na fila", trabalhando:"trabalhando agora", pronto:"pronto", erro:"parou aqui"};
+function renderEtapas(container, etapas, titulo) {
+  const prontas = etapas.filter(e => e.status === "pronto").length;
+  const rodando = etapas.some(e => e.status === "trabalhando");
+  container.classList.add("on");
+  container.innerHTML = `
+    <div class="cab"><h3>${esc(titulo || "A equipe trabalhando")}</h3>
+      <span class="mut small num">${prontas} de ${etapas.length} etapas prontas</span></div>
+    <div class="barra" role="progressbar" aria-valuenow="${prontas}" aria-valuemax="${etapas.length}">
+      <i style="width:${etapas.length ? Math.round(100 * prontas / etapas.length) : 0}%"></i></div>
+    <div class="esteira ${rodando ? "rodando" : ""}">
+    ${etapas.map(e => {
+      const [icone, mov] = iconeDoAgente(e.agente, e.etapa);
+      const selo = e.status === "pronto" ? ic("check") : e.status === "erro" ? ic("x") :
+        e.status === "trabalhando" ? ic("refazer") : ic("relogio");
+      return `<div class="etapa ${esc(e.status)}">
+        <div class="avatar"><span class="${mov}">${ic(icone)}</span><span class="selo">${selo}</span></div>
+        <div class="info"><b>${esc(e.agente || e.etapa)}</b>
+          ${e.departamento ? `<span class="dep">${esc(e.departamento)}</span>` : ""}
+          <p>${esc(e.detalhe || e.etapa || "")}</p></div>
+        <span class="estado">${ESTADO_TXT[e.status] || esc(e.status)}</span>
+      </div>`;
+    }).join("")}
+    </div>`;
+}
+function etapasDoJob(job) {
+  if (Array.isArray(job.etapas) && job.etapas.length) return job.etapas;
+  const atual = EQUIPE_VIDEO.findIndex(e => e[0] === job.etapa);
+  return EQUIPE_VIDEO.map((e, i) => ({
+    departamento: "Vídeo e Animação", agente: e[1], etapa: e[4],
+    status: job.status === "pronto" ? "pronto" :
+      job.status === "erro" && i === atual ? "erro" :
+      i < atual ? "pronto" : i === atual ? "trabalhando" : "esperando",
+    detalhe: i === atual ? (job.detalhe || e[4]) : e[4],
+  }));
+}
+/* produção simples p/ módulos sem job: um especialista trabalhando de verdade
+   (a requisição está em andamento) + cronômetro honesto */
+function producaoSimples(container, agentes, titulo) {
+  const t0 = Date.now();
+  const desenhar = estado => renderEtapas(container, agentes.map((a, i) => ({
+    departamento: a.dep || "", agente: a.nome, etapa: a.funcao,
+    status: estado === "pronto" ? "pronto" : estado === "erro" && i === 0 ? "erro" :
+      i === 0 ? "trabalhando" : "esperando",
+    detalhe: i === 0 && estado === "rodando"
+      ? a.funcao + " · há " + Math.max(1, Math.round((Date.now() - t0) / 1000)) + "s"
+      : a.funcao,
+  })), titulo);
+  desenhar("rodando");
+  const timer = setInterval(() => desenhar("rodando"), 1000);
+  return {
+    pronto() { clearInterval(timer); desenhar("pronto"); },
+    erro() { clearInterval(timer); desenhar("erro"); },
+  };
+}
+
+/* job assíncrono do servidor: etapas reais de quem está trabalhando.
+   Se o servidor responder síncrono (contrato antigo), usa a resposta direto. */
+async function executarComEtapas(rota, corpo, container, titulo) {
+  const r = await fetch(rota, {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(Object.assign({}, corpo, {async: true}))});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    if (Array.isArray(d.etapas)) renderEtapas(container, d.etapas, titulo);
+    throw new Error(d.erro || "o servidor recusou o pedido");
+  }
+  if (!d.job) { /* resposta síncrona com resultado + etapas */
+    if (Array.isArray(d.etapas)) renderEtapas(container, d.etapas, titulo);
+    return d;
+  }
+  const limite = Date.now() + 20 * 60 * 1000;
+  for (;;) {
+    if (Date.now() > limite) throw new Error("a produção demorou demais e eu parei de acompanhar; ela pode terminar no servidor — tente de novo em instantes");
+    await new Promise(s => setTimeout(s, 900));
+    const jr = await fetch("/api/job/" + d.job);
+    const job = await jr.json().catch(() => ({}));
+    if (!jr.ok) throw new Error(job.erro || "perdi o rastro da produção");
+    if (Array.isArray(job.etapas) && job.etapas.length)
+      renderEtapas(container, job.etapas, titulo);
+    if (job.status === "erro") throw new Error(job.detalhe || "a produção parou no meio");
+    if (job.status === "pronto") return job.resultado || {};
+  }
+}
+
+/* ================= tela: início ================= */
+function telaInicio() {
+  return `<section class="screen" id="tela-inicio"><div class="stagger">
+    <div class="hero">
+      <div class="kicker"><span class="dot"></span>Sua agência de criação, aberta agora</div>
+      <h1>Você pede em português simples. <em>A agência entrega pronto.</em></h1>
+      <p class="lede">Vídeo narrado, site, código, texto, voz, capa e estudo de mercado — cada assunto
+        tem um departamento com chefe e agentes. Você só aprova no final.</p>
+      <form class="pedido-rapido" id="form-rapido">
+        <input type="text" id="rapido-tema" autocomplete="off"
+          placeholder="Ex.: o farol que ninguém acende" aria-label="Assunto do vídeo">
+        <button class="btn" type="submit">${ic("play")} Gerar vídeo</button>
+      </form>
+      <div class="chips" id="rapido-exemplos"></div>
+      <div class="linha-fabrica" id="linha-fabrica" aria-hidden="true">
+        ${[["lupa","Pesquisa"],["texto","Roteiro"],["mic","Narração"],["paleta","Cenas"],["tesoura","Edição"],["check","Você aprova"]]
+          .map(([i, n]) => `<div class="estacao"><div class="bola">${ic(i)}</div><span>${n}</span></div>`).join("")}
+      </div>
+    </div>
+
+    <div class="secao">
+      <h2>Departamentos</h2>
+      <p class="sub">Toque em um departamento para fazer o pedido. Cada um tem chefe e agentes próprios.</p>
+      <div class="modgrid" id="inicio-departamentos"></div>
+    </div>
+
+    <div class="secao">
+      <h2>Como funciona</h2>
+      <p class="sub">Sem campo técnico, sem programa para instalar.</p>
+      <div class="passos3">
+        <div class="card"><div class="n">1</div><h3>Você pede</h3>
+          <p>Escreva em poucas palavras o que quer, ou toque em um exemplo pronto.</p></div>
+        <div class="card"><div class="n">2</div><h3>A equipe trabalha</h3>
+          <p>Você vê na tela quem está trabalhando em cada etapa, em tempo real.</p></div>
+        <div class="card"><div class="n">3</div><h3>Você aprova</h3>
+          <p>Confira a prévia, baixe o arquivo e poste quando quiser. Nada sai sem você.</p></div>
+      </div>
+    </div>
+
+    <div class="secao">
+      <h2>Últimas entregas</h2>
+      <p class="sub">O que a agência produziu recentemente, em todos os departamentos.</p>
+      <div class="card"><ul class="hist" id="inicio-historico"></ul></div>
+    </div>
+  </div></section>`;
+}
+function renderInicioDepartamentos() {
+  const caixa = $("#inicio-departamentos");
+  if (!caixa) return;
+  caixa.innerHTML = TELAS.filter(t => t.id !== "inicio").map(t => {
+    const chefe = chefeDoDepartamento(t.id);
+    return `<button class="modcard" data-ir="${t.id}" style="--dept:${CORES[t.id]}">
+      <div class="topo"><div class="icone">${ic(t.icone, "lg")}</div>${ic("seta", "seta")}</div>
+      <h3>${esc(t.nome)}</h3><p>${esc(t.chamada)}. ${esc(t.desc.split(".")[0])}.</p>
+      ${chefe ? `<div class="chefe"><span class="medalha">${esc(chefe.trim()[0] || "?")}</span>
+        <span>Chefe: <b>${esc(chefe)}</b></span></div>` : ""}
+    </button>`;
+  }).join("");
+}
+const NOME_DEPARTAMENTO = {video:"Vídeo & Animação", site:"Site", codigo:"Código",
+  texto:"Texto", audio:"Áudio", imagem:"Imagem/Design", trader:"Trader Educacional",
+  qualidade:"Qualidade/Revisão", escritorio:"Trader Educacional"};
+function itemHistorico(h) {
+  const st = h.status === "erro" ? ["erro", "x"] :
+    /andamento|rodando|trabalhando/i.test(h.status || "") ? ["andamento", "refazer"] : ["", "check"];
+  return `<li><span class="st ${st[0]}">${ic(st[1], "sm")}</span>
+    <div class="quem"><b>${esc(h.titulo || "Entrega")}</b>
+    <span>${esc(NOME_DEPARTAMENTO[h.departamento] || h.departamento || "")}${h.departamento ? " · " : ""}${esc(quandoFmt(h.quando))}</span></div>
+    <span class="tiny">${esc(h.status || "pronto")}</span></li>`;
+}
+function renderHistoricoInicio() {
+  const caixa = $("#inicio-historico");
+  if (!caixa) return;
+  const h = historicoUnificado().slice(0, 8);
+  caixa.innerHTML = h.length ? h.map(itemHistorico).join("") :
+    `<li class="vazio">Nenhuma entrega ainda. Faça o primeiro pedido aqui em cima — leva menos de um minuto para começar.</li>`;
+}
+let linhaTimer = null;
+function animarLinhaFabrica() {
+  const estacoes = $$("#linha-fabrica .estacao");
+  if (!estacoes.length || reduzMovimento) { estacoes.forEach(e => e.classList.add("acesa")); return; }
+  clearInterval(linhaTimer);
+  let i = 0;
+  const passo = () => {
+    estacoes.forEach((e, j) => e.classList.toggle("acesa", j <= i));
+    i = (i + 1) % (estacoes.length + 2);
+    if (telaAtual !== "inicio") clearInterval(linhaTimer);
+  };
+  passo(); linhaTimer = setInterval(passo, 750);
+}
+
+/* ================= tela: vídeo ================= */
+let estiloVideo = "flat-glow", vozVideo = "pocket-rafael";
+function seletorEstilos(idCaixa, atual) {
+  return `<div class="opcoes" id="${idCaixa}">${ESTILOS.map(([id, nome, desc, bg, ac]) =>
+    `<button type="button" class="opcao ${id === atual ? "sel" : ""}" data-estilo="${id}" aria-pressed="${id === atual}">
+      <div class="miniatura" style="background:${bg}">
+        <div style="position:absolute;top:12px;left:12px;width:26px;height:26px;border-radius:50%;background:${ac}"></div>
+        <div class="leg leg2"></div><div class="leg"></div></div>
+      <b>${nome}</b><span>${desc}</span></button>`).join("")}</div>`;
+}
+function ligarEstilos(idCaixa, aoEscolher) {
+  $$("#" + idCaixa + " [data-estilo]").forEach(b => b.onclick = () => {
+    $$("#" + idCaixa + " [data-estilo]").forEach(x => {
+      x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b);
+    });
+    aoEscolher(b.dataset.estilo);
+  });
+}
+function telaVideo() {
+  const t = telaPorId("video");
+  const exemplos = ["o farol que ninguém acende", "por que o pequi tem espinho",
+    "a cidade que dorme de dia", "o menino que colecionava nuvens"];
+  return `<section class="screen" id="tela-video"><div class="stagger">
+    ${cabecalhoTela(t, "Um assunto vira vídeo narrado",
+      "A equipe pesquisa, escreve o roteiro, grava a voz, desenha as cenas e monta o vídeo vertical. Você acompanha cada agente trabalhando e aprova no final.")}
+    <div class="passo" id="vp1"><div class="n">1</div><div class="corpo">
+      <label for="video-tema">Qual é o assunto do vídeo?</label>
+      <p class="ajuda">Uma frase curta basta. Ou toque em um exemplo e a produção já começa.</p>
+      <input type="text" id="video-tema" autocomplete="off" placeholder="Ex.: o farol que ninguém acende">
+      ${chipsExemplos(exemplos)}
+    </div></div>
+    <div class="passo feito"><div class="n">2</div><div class="corpo">
+      <span class="rotulo">Qual é a cara do vídeo?</span>
+      <p class="ajuda">Oito estilos desenhados em código. Flat Glow é o padrão da casa.</p>
+      ${seletorEstilos("video-estilos", estiloVideo)}
+    </div></div>
+    <div class="passo feito"><div class="n">3</div><div class="corpo">
+      <span class="rotulo">Quem narra?</span>
+      <p class="ajuda">Voz gerada aqui na fábrica, em português.</p>
+      <div class="opcoes" id="video-vozes">${VOZES.map(([id, nome, desc]) =>
+        `<button type="button" class="opcao ${id === vozVideo ? "sel" : ""}" data-voz="${id}" aria-pressed="${id === vozVideo}">
+          ${ic("mic", "lg")}<b>${nome}</b><span>${desc}</span></button>`).join("")}</div>
+    </div></div>
+    <button class="btn grande" id="video-gerar">${ic("play")} Gerar vídeo</button>
+    ${caixaErro("video-erro")}
+    <div class="producao card" id="video-producao"></div>
+    <div class="resultado" id="video-resultado"></div>
+    <div id="funcoes-video"></div>
+  </div></section>`;
+}
+function ligarVideo() {
+  const exemplos = ["o farol que ninguém acende", "por que o pequi tem espinho",
+    "a cidade que dorme de dia", "o menino que colecionava nuvens"];
+  const campo = $("#video-tema");
+  campo.addEventListener("input", () =>
+    $("#vp1").classList.toggle("feito", campo.value.trim().length > 2));
+  ligarExemplos($("#tela-video"), exemplos, campo, () => gerarVideo());
+  ligarEstilos("video-estilos", id => estiloVideo = id);
+  $$("#video-vozes [data-voz]").forEach(b => b.onclick = () => {
+    vozVideo = b.dataset.voz;
+    $$("#video-vozes [data-voz]").forEach(x => {
+      x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b);
+    });
+  });
+  $("#video-gerar").onclick = gerarVideo;
+}
+let gerandoVideo = false;
+async function gerarVideo() {
+  if (gerandoVideo) return;
+  const tema = $("#video-tema").value.trim();
+  esconderErro("video-erro");
+  if (!tema) {
+    mostrarErro("video-erro", "Escreva o assunto primeiro — ou toque em um dos exemplos, que a produção começa sozinha.");
+    $("#video-tema").focus(); return;
+  }
+  gerandoVideo = true;
+  const btn = $("#video-gerar"), prod = $("#video-producao"), res = $("#video-resultado");
+  btn.disabled = true;
+  btn.innerHTML = `<span class="girando">${ic("refazer")}</span> Produzindo… a equipe já começou`;
+  res.classList.remove("on"); res.innerHTML = "";
+  renderEtapas(prod, etapasDoJob({status: "rodando", etapa: "pesquisador", detalhe: "tema: " + tema}),
+    "Departamento de Vídeo trabalhando");
+  prod.scrollIntoView({behavior: reduzMovimento ? "auto" : "smooth", block: "start"});
+  try {
+    const r = await fetch("/api/gerar", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({tema, estilo: estiloVideo, voz: vozVideo})});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.job) throw new Error(d.erro || "o servidor recusou o pedido");
+    const limiteVideo = Date.now() + 20 * 60 * 1000;
+    for (;;) {
+      if (Date.now() > limiteVideo) throw new Error("a produção demorou demais e eu parei de acompanhar; tente de novo em instantes");
+      await new Promise(s => setTimeout(s, 1400));
+      const jr = await fetch("/api/job/" + d.job);
+      const job = await jr.json().catch(() => ({}));
+      if (!jr.ok) throw new Error(job.erro || "perdi o rastro da produção");
+      renderEtapas(prod, etapasDoJob(job), "Departamento de Vídeo trabalhando");
+      if (job.status === "erro") throw new Error(job.detalhe || "a produção parou no meio");
+      if (job.status === "pronto") { mostrarResultadoVideo(job.resultado || {}, tema); break; }
+    }
+    registrar("Vídeo e Animação", tema, "pronto");
+  } catch (e) {
+    mostrarErro("video-erro", mensagemHumana(e));
+    registrar("Vídeo e Animação", tema, "erro");
+  }
+  gerandoVideo = false;
+  btn.disabled = false;
+  btn.innerHTML = ic("play") + " Gerar outro vídeo";
+}
+function mostrarResultadoVideo(res, tema) {
+  const caixa = $("#video-resultado");
+  const titulos = Array.isArray(res.titulos) && res.titulos.length ? res.titulos : [res.titulo || tema];
+  caixa.innerHTML = `
+    <div class="cab"><span class="ok">${ic("check")}</span>
+      <div><h3>Vídeo pronto para você aprovar</h3>
+      <p class="mut small">${esc(res.titulo || tema)}${res.duracao ? " · " + res.duracao + " segundos" : ""} · vertical 9:16</p></div></div>
+    <div class="video-grid">
+      <div>
+        <video class="player" controls playsinline preload="metadata"
+          ${res.capa_url ? `poster="${esc(res.capa_url)}"` : ""} src="${esc(res.video_url || "")}"></video>
+        <div class="acoes">
+          <a class="btn" href="${esc(res.video_url || "#")}" download="video.mp4">${ic("baixar")} Baixar vídeo</a>
+          ${res.capa_url ? `<a class="btn sec" href="${esc(res.capa_url)}" download="capa.jpg">${ic("imagem")} Baixar capa</a>` : ""}
+        </div>
+      </div>
+      <div>
+        ${res.capa_url ? `<span class="rotulo">Capa do vídeo</span>
+          <img class="capa-img" src="${esc(res.capa_url)}" alt="Capa gerada para o vídeo" style="max-height:300px;object-fit:cover">` : ""}
+        <span class="rotulo" style="margin-top:20px">Títulos sugeridos</span>
+        <p class="ajuda">Toque em copiar e cole no post. O primeiro é o título oficial do roteiro.</p>
+        <ul class="titulos">${titulos.map(t =>
+          `<li><span>${esc(t)}</span><button class="copiar" data-copiar="${esc(t)}">${ic("copiar","sm")} Copiar</button></li>`).join("")}
+        </ul>
+        <span class="rotulo" style="margin-top:20px">Legenda do post</span>
+        <textarea id="video-legenda" rows="6" readonly>${esc(res.legenda_post || "")}</textarea>
+        <div class="acoes">
+          <button class="btn sec" id="video-copiar-legenda">${ic("copiar")} Copiar legenda</button>
+          ${res.legenda_url ? `<a class="btn sec" href="${esc(res.legenda_url)}" download="legendas.srt">${ic("baixar")} Legendas .srt</a>` : ""}
+          <button class="btn sec" id="video-de-novo">${ic("refazer")} Fazer outro vídeo</button>
+        </div>
+        <p class="meta">Roteiro: ${esc(res.fonte_roteiro || "equipe da fábrica")}.
+          Postagem é manual: baixe, aprove e poste. Nada sai sem você.</p>
+      </div>
+    </div>`;
+  caixa.classList.add("on");
+  $$("[data-copiar]", caixa).forEach(b => b.onclick = () => copiar(b.dataset.copiar, b));
+  $("#video-copiar-legenda").onclick = e => copiar($("#video-legenda").value, e.currentTarget);
+  $("#video-de-novo").onclick = () => {
+    $("#video-tema").value = ""; $("#video-tema").focus();
+    window.scrollTo({top: 0, behavior: reduzMovimento ? "auto" : "smooth"});
+  };
+  caixa.scrollIntoView({behavior: reduzMovimento ? "auto" : "smooth", block: "start"});
+}
+
+/* ================= módulos guiados (site, texto, áudio, imagem) ================= */
+const MODULOS = {
+  site: {
+    titulo: "Uma frase vira página completa",
+    pergunta: "Sobre o que é o site?", campo: "tema",
+    ajuda: "Diga o negócio ou a ideia. A página nasce com título, benefícios, perguntas frequentes e botão de contato.",
+    placeholder: "Ex.: marmitas saudáveis da Dona Ana",
+    exemplos: ["marmitas saudáveis da Dona Ana", "barbearia do bairro com agendamento",
+      "aulas de violão para iniciantes", "loja de bolos caseiros sob encomenda"],
+    opcoes: {rotulo: "Que tipo de página?", chave: "tipo", lista: [
+      ["landing","Página de apresentação","Para divulgar e receber contatos"],
+      ["portfolio","Portfólio","Para mostrar trabalhos e serviços"],
+      ["loja","Vitrine de loja","Para exibir produtos e preços"]]},
+    agentes: [{nome:"Designer de páginas", funcao:"Desenhando a estrutura e o visual", dep:"Sites"},
+              {nome:"Redator de vitrine", funcao:"Escrevendo os textos da página", dep:"Sites"}],
+    botao: "Criar site",
+  },
+  texto: {
+    titulo: "Texto pronto para copiar e usar",
+    pergunta: "Sobre o que você quer escrever?", campo: "tema",
+    ajuda: "Um assunto curto basta. O redator entrega com gancho no começo e chamada no fim.",
+    placeholder: "Ex.: legenda para a foto do meu bolo de cenoura",
+    exemplos: ["legenda para foto de bolo de cenoura", "história curta do farol abandonado",
+      "anúncio de marmita saudável", "roteiro de vídeo sobre o pequi"],
+    opcoes: {rotulo: "Que tipo de texto?", chave: "formato", lista: [
+      ["roteiro","Roteiro de vídeo","Cenas narradas, prontas para gravar"],
+      ["legenda","Legenda de post","Curta, com hashtags no fim"],
+      ["história curta","História curta","Começo, virada e final"],
+      ["anúncio","Anúncio","Para divulgar produto ou serviço"]]},
+    agentes: [{nome:"Redator", funcao:"Escrevendo o texto", dep:"Texto"},
+              {nome:"Revisor", funcao:"Lendo e ajustando o tom", dep:"Texto"}],
+    botao: "Escrever texto",
+  },
+  audio: {
+    titulo: "Escreva a frase, ouça a voz",
+    pergunta: "O que a voz vai falar?", campo: "texto",
+    ajuda: "Escreva do jeito que se fala. Pontuação ajuda a voz a respirar no lugar certo.",
+    placeholder: "Ex.: Bem-vindo à nossa loja! Hoje tem promoção.",
+    exemplos: ["Bem-vindo à nossa loja! Hoje tem promoção.",
+      "Você sabia que o pequi tem espinho por dentro?",
+      "Obrigado por assistir. Segue para a próxima história."],
+    opcoes: {rotulo: "Qual voz?", chave: "voz", lista: VOZES},
+    agentes: [{nome:"Narrador", funcao:"Gravando a narração", dep:"Voz e Áudio"},
+              {nome:"Editor de áudio", funcao:"Conferindo volume e respiros", dep:"Voz e Áudio"}],
+    botao: "Gerar áudio",
+  },
+  imagem: {
+    titulo: "Capa vertical desenhada em código",
+    pergunta: "O que vai estar escrito na imagem?", campo: "tema",
+    ajuda: "Frase curta funciona melhor: é o texto grande da capa, no tamanho de tela de celular.",
+    placeholder: "Ex.: Promoção de sábado!",
+    exemplos: ["Promoção de sábado!", "O farol que ninguém acende",
+      "Parte 1: o menino sem poder", "Você sabia disso?"],
+    estilos: true,
+    agentes: [{nome:"Designer", funcao:"Desenhando a capa no estilo escolhido", dep:"Arte e Imagem"},
+              {nome:"Revisor", funcao:"Conferindo leitura e contraste", dep:"Arte e Imagem"}],
+    botao: "Desenhar imagem",
+  },
+};
+const escolhaModulo = {};
+function telaModulo(id) {
+  const t = telaPorId(id), m = MODULOS[id];
+  escolhaModulo[id] = m.opcoes ? m.opcoes.lista[0][0] : "flat-glow";
+  const opcoesHtml = m.estilos
+    ? `<span class="rotulo">Qual é a cara da imagem?</span>
+       <p class="ajuda">Os mesmos oito estilos do departamento de vídeo.</p>
+       ${seletorEstilos(id + "-estilos", "flat-glow")}`
+    : `<span class="rotulo">${esc(m.opcoes.rotulo)}</span>
+       <div class="opcoes" id="${id}-opcoes">${m.opcoes.lista.map(([v, nome, desc], i) =>
+         `<button type="button" class="opcao ${i === 0 ? "sel" : ""}" data-valor="${esc(v)}" aria-pressed="${i === 0}">
+            <b style="margin-top:0">${esc(nome)}</b><span>${esc(desc)}</span></button>`).join("")}</div>`;
+  return `<section class="screen" id="tela-${id}"><div class="stagger">
+    ${cabecalhoTela(t, m.titulo, t.desc)}
+    <div class="passo" id="${id}-p1"><div class="n">1</div><div class="corpo">
+      <label for="${id}-campo">${esc(m.pergunta)}</label>
+      <p class="ajuda">${esc(m.ajuda)}</p>
+      <input type="text" id="${id}-campo" autocomplete="off" placeholder="${esc(m.placeholder)}">
+      ${chipsExemplos(m.exemplos)}
+    </div></div>
+    <div class="passo feito"><div class="n">2</div><div class="corpo">${opcoesHtml}</div></div>
+    <button class="btn grande" id="${id}-gerar">${ic(t.icone)} ${esc(m.botao)}</button>
+    ${caixaErro(id + "-erro")}
+    <div class="producao card" id="${id}-producao"></div>
+    <div class="resultado" id="${id}-resultado"></div>
+    <div id="funcoes-${id}"></div>
+  </div></section>`;
+}
+function ligarModulo(id) {
+  const m = MODULOS[id], campo = $("#" + id + "-campo");
+  campo.addEventListener("input", () =>
+    $("#" + id + "-p1").classList.toggle("feito", campo.value.trim().length > 2));
+  ligarExemplos($("#tela-" + id), m.exemplos, campo, null);
+  if (m.estilos) ligarEstilos(id + "-estilos", v => escolhaModulo[id] = v);
+  else $$("#" + id + "-opcoes [data-valor]").forEach(b => b.onclick = () => {
+    escolhaModulo[id] = b.dataset.valor;
+    $$("#" + id + "-opcoes [data-valor]").forEach(x => {
+      x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b);
+    });
+  });
+  $("#" + id + "-gerar").onclick = () => gerarModulo(id);
+}
+async function gerarModulo(id) {
+  const m = MODULOS[id], t = telaPorId(id);
+  const valor = $("#" + id + "-campo").value.trim();
+  esconderErro(id + "-erro");
+  if (!valor) {
+    mostrarErro(id + "-erro", "Escreva em poucas palavras o que você quer — ou toque em um exemplo para preencher.");
+    $("#" + id + "-campo").focus(); return;
+  }
+  const btn = $("#" + id + "-gerar"), res = $("#" + id + "-resultado");
+  btn.disabled = true;
+  btn.innerHTML = `<span class="girando">${ic("refazer")}</span> Criando… pode levar um minutinho`;
+  res.classList.remove("on"); res.innerHTML = "";
+  const prodCaixa = $("#" + id + "-producao");
+  const prod = producaoSimples(prodCaixa, m.agentes, t.dep + " trabalhando");
+  prodCaixa.scrollIntoView({behavior: reduzMovimento ? "auto" : "smooth", block: "start"});
+  try {
+    const corpo = {}; corpo[m.campo] = valor;
+    if (m.estilos) corpo.estilo = escolhaModulo[id];
+    else corpo[m.opcoes.chave] = escolhaModulo[id];
+    const d = await executarComEtapas("/api/modulo/" + id, corpo, prodCaixa,
+      t.dep + " trabalhando");
+    prod.pronto();
+    mostrarResultadoModulo(id, d, valor);
+    registrar(t.dep.replace("Departamento de ", ""), valor, "pronto");
+  } catch (e) {
+    prod.erro();
+    mostrarErro(id + "-erro", mensagemHumana(e));
+    registrar(t.dep.replace("Departamento de ", ""), valor, "erro");
+  }
+  btn.disabled = false;
+  btn.innerHTML = ic(t.icone) + " " + m.botao + " de novo";
+}
+function urlArquivo(d) {
+  if (!d.pasta || !d.arquivo) return null;
+  return "/output/" + String(d.pasta).split("/").pop() + "/" + d.arquivo;
+}
+function mostrarResultadoModulo(id, d, pedido) {
+  const caixa = $("#" + id + "-resultado");
+  const baixar = urlArquivo(d);
+  const btnBaixar = baixar
+    ? `<a class="btn" href="${esc(baixar)}" download>${ic("baixar")} Baixar arquivo</a>` : "";
+  let corpo = "", titulo = "Pronto";
+  if (id === "site") {
+    titulo = "Seu site está pronto";
+    corpo = `<p class="ajuda">Prévia ao vivo, do jeito que abre no celular. Para publicar, baixe o arquivo e hospede onde quiser.</p>
+      <iframe sandbox="allow-scripts" class="previa" src="${esc(d.previa_url || baixar || "")}" title="Prévia do site gerado" loading="lazy"></iframe>
+      <div class="acoes">${btnBaixar}
+        <a class="btn sec" href="${esc(d.previa_url || baixar || "#")}" target="_blank" rel="noopener">${ic("externo")} Abrir em tela cheia</a></div>`;
+  } else if (id === "imagem") {
+    titulo = "Sua imagem está pronta";
+    corpo = `<img class="previa" src="${esc(d.imagem_url || baixar || "")}" alt="Imagem gerada: ${esc(pedido)}">
+      <div class="acoes">${btnBaixar}</div>`;
+  } else if (id === "audio") {
+    titulo = "Sua narração está pronta";
+    corpo = `<div class="ondas" id="audio-ondas" aria-hidden="true">${
+        Array.from({length: 42}, (_, i) =>
+          `<i style="height:${10 + Math.round(26 * Math.abs(Math.sin(i * 1.7)))}px;animation-delay:${(i % 9) * 0.09}s"></i>`).join("")}
+      </div>
+      <audio id="audio-player" controls src="${esc(d.audio_url || baixar || "")}"></audio>
+      <p class="ajuda" style="margin-top:10px">“${esc(pedido)}”${d.duracao ? " · " + d.duracao + " segundos" : ""}</p>
+      <div class="acoes">${btnBaixar}</div>`;
+  } else {
+    titulo = "Seu texto está pronto";
+    const texto = d.texto || d.codigo || "";
+    corpo = `<div class="texto-final">${texto.split(/\n{2,}/).map((p, i) =>
+        `<p style="animation-delay:${i * 0.12}s">${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</div>
+      <div class="acoes">
+        <button class="btn" id="texto-copiar">${ic("copiar")} Copiar texto</button>${btnBaixar}</div>`;
+  }
+  caixa.innerHTML = `<div class="cab"><span class="ok">${ic("check")}</span>
+      <div><h3>${titulo}</h3><p class="mut small">${esc(pedido)}</p></div></div>
+    ${corpo}
+    <p class="meta">Feito com: ${esc(d.fonte || "equipe da fábrica")}.</p>`;
+  caixa.classList.add("on");
+  const bc = $("#texto-copiar", caixa);
+  if (bc) bc.onclick = e => copiar(d.texto || d.codigo || "", e.currentTarget);
+  const player = $("#audio-player", caixa);
+  if (player) {
+    const ondas = $("#audio-ondas", caixa);
+    player.addEventListener("play", () => ondas.classList.add("tocando"));
+    player.addEventListener("pause", () => ondas.classList.remove("tocando"));
+    player.addEventListener("ended", () => ondas.classList.remove("tocando"));
+  }
+  caixa.scrollIntoView({behavior: reduzMovimento ? "auto" : "smooth", block: "start"});
+}
+
+/* ================= tela: código (tipos de projeto) ================= */
+const TIPOS_PROJETO = [
+  {id:"app", nome:"Aplicativo do zero", icone:"app", linguagem:"html", rodavel:true,
+   desc:"App que abre no navegador e instala na tela inicial",
+   especialista:"Especialista em aplicativos", funcao:"Montando telas, botões e salvamento no aparelho",
+   exemplos:["app de lista de compras da família", "app para controlar gastos do mês",
+     "app de treino com cronômetro"],
+   readme:["Baixe o projeto e abra o arquivo principal no navegador do celular ou do PC.",
+     "Para virar ícone na tela inicial: abra no Chrome, toque nos três pontinhos e escolha “Adicionar à tela inicial”.",
+     "Para publicar para outras pessoas, hospede a pasta em qualquer serviço de site estático e compartilhe o link."]},
+  {id:"site", nome:"Site", icone:"site", linguagem:"html", rodavel:true,
+   desc:"Página completa, responsiva, em um arquivo",
+   especialista:"Especialista em sites", funcao:"Montando a página com visual e textos",
+   exemplos:["site da minha barbearia com preços", "página de vendas de bolo caseiro"],
+   readme:["Baixe o projeto e abra o arquivo no navegador para conferir.",
+     "Para publicar, hospede o arquivo em qualquer serviço de site estático e compartilhe o link."]},
+  {id:"jogo-web", nome:"Jogo web", icone:"play", linguagem:"html", rodavel:true,
+   desc:"Jogo que roda direto no navegador, no celular e no PC",
+   especialista:"Especialista em jogos web", funcao:"Programando regras, controles e placar",
+   exemplos:["jogo da cobrinha com placar", "jogo de memória com cartas de frutas",
+     "jogo de desviar de obstáculos tocando na tela"],
+   readme:["Baixe o projeto e abra o arquivo no navegador — o jogo já roda, sem instalar nada.",
+     "Para compartilhar, hospede o arquivo e mande o link para os amigos."]},
+  {id:"python", nome:"Python e automação", icone:"codigo", linguagem:"python", rodavel:false,
+   desc:"Script para automatizar tarefa chata no computador",
+   especialista:"Especialista em automação", funcao:"Escrevendo o script comentado em português",
+   exemplos:["organizar minhas fotos por mês", "renomear arquivos de uma pasta em ordem",
+     "planilha de gastos a partir de uma lista"],
+   readme:["Instale o Python 3 no computador (python.org), se ainda não tiver.",
+     "Baixe o projeto, abra o terminal na pasta e rode: python3 programa.py",
+     "O código vem comentado em português: leia os comentários para ajustar ao seu caso."]},
+  {id:"bot-discord", nome:"Bot de Discord", icone:"agencia", linguagem:"python", rodavel:false,
+   desc:"Bot com comandos para o seu servidor",
+   especialista:"Especialista em bots", funcao:"Programando comandos e respostas do bot",
+   exemplos:["bot que dá boas-vindas e mostra regras", "bot de sorteio para o servidor",
+     "bot que avisa quando alguém entra na call"],
+   readme:["Crie o bot no Discord Developer Portal (discord.com/developers) e copie o token dele. Nunca compartilhe o token.",
+     "Instale a biblioteca: pip install discord.py",
+     "Cole o token no lugar indicado no código, convide o bot para o servidor pelo link OAuth2 do portal e rode: python3 programa.py",
+     "O bot só fica online enquanto o programa estiver rodando no seu computador ou em um servidor seu."]},
+  {id:"fivem", nome:"Script FiveM", icone:"video", linguagem:"lua", rodavel:false,
+   desc:"Recurso para servidor de GTA RP (FiveM)",
+   especialista:"Especialista em FiveM", funcao:"Escrevendo o recurso em Lua com fxmanifest",
+   exemplos:["emprego de entregador com pagamento", "menu de garagem para guardar carros",
+     "sistema de fome e sede simples"],
+   readme:["Coloque a pasta do recurso dentro da pasta resources do seu servidor FiveM.",
+     "Adicione a linha ensure nome-do-recurso no server.cfg.",
+     "Reinicie o servidor e teste no jogo. Ajuste valores e textos nos arquivos comentados."]},
+  {id:"javascript", nome:"JavaScript", icone:"codigo", linguagem:"javascript", rodavel:false,
+   desc:"Programa em JavaScript para navegador ou Node",
+   especialista:"Especialista em JavaScript", funcao:"Escrevendo o programa comentado em português",
+   exemplos:["calculadora de gorjeta", "contador regressivo para uma data",
+     "sorteador de nomes para rifa"],
+   readme:["Para rodar no navegador: cole o código em um arquivo .html dentro da tag script, ou abra o console do navegador (F12) e cole.",
+     "Para rodar no computador: instale o Node.js (nodejs.org) e rode: node programa.js"]},
+  {id:"roblox", nome:"Jogo Roblox", icone:"imagem", linguagem:"lua", rodavel:false,
+   desc:"Scripts Luau para o Roblox Studio",
+   especialista:"Especialista em Roblox", funcao:"Escrevendo os scripts Luau do jogo",
+   exemplos:["obby com fases e checkpoints", "simulador de coletar moedas",
+     "loja de itens com moedas do jogo"],
+   readme:["Abra o Roblox Studio e crie um lugar novo (Baseplate).",
+     "Cole cada script no lugar indicado nos comentários (ServerScriptService, StarterPlayerScripts etc.).",
+     "Aperte Play no Studio para testar. Para publicar: File → Publish to Roblox."]},
+];
+let tipoProjeto = TIPOS_PROJETO[0];
+function telaCodigo() {
+  const t = telaPorId("codigo");
+  return `<section class="screen" id="tela-codigo"><div class="stagger">
+    ${cabecalhoTela(t, "Que tipo de projeto você quer?",
+      "Escolha o tipo, conte a ideia em uma frase e o especialista daquele assunto escreve o código comentado em português, com passo a passo de como rodar.")}
+    <div class="passo feito"><div class="n">1</div><div class="corpo">
+      <span class="rotulo">Tipo de projeto</span>
+      <p class="ajuda">Cada tipo tem um especialista próprio no departamento.</p>
+      <div class="opcoes" id="codigo-tipos">${TIPOS_PROJETO.map((p, i) =>
+        `<button type="button" class="opcao ${i === 0 ? "sel" : ""}" data-tipo="${p.id}" aria-pressed="${i === 0}">
+          ${ic(p.icone, "lg")}<b>${esc(p.nome)}</b><span>${esc(p.desc)}</span></button>`).join("")}</div>
+    </div></div>
+    <div class="passo" id="codigo-p2"><div class="n">2</div><div class="corpo">
+      <label for="codigo-campo">Conte a ideia em uma frase</label>
+      <p class="ajuda" id="codigo-ajuda"></p>
+      <input type="text" id="codigo-campo" autocomplete="off">
+      <div class="chips" id="codigo-exemplos"></div>
+    </div></div>
+    <button class="btn grande" id="codigo-gerar">${ic("codigo")} Criar projeto</button>
+    ${caixaErro("codigo-erro")}
+    <div class="producao card" id="codigo-producao"></div>
+    <div class="resultado" id="codigo-resultado"></div>
+    <div id="funcoes-codigo"></div>
+  </div></section>`;
+}
+function atualizarCodigoExemplos() {
+  $("#codigo-ajuda").textContent = tipoProjeto.especialista + " cuida disso: " +
+    tipoProjeto.funcao.toLowerCase() + ". Exemplos para tocar e preencher:";
+  $("#codigo-campo").placeholder = "Ex.: " + tipoProjeto.exemplos[0];
+  $("#codigo-exemplos").innerHTML = tipoProjeto.exemplos.map((ex, i) =>
+    `<button type="button" class="chip" data-exemplo="${i}">${esc(ex)}</button>`).join("");
+  ligarExemplos($("#codigo-exemplos"), tipoProjeto.exemplos, $("#codigo-campo"), null);
+}
+function ligarCodigo() {
+  const campo = $("#codigo-campo");
+  campo.addEventListener("input", () =>
+    $("#codigo-p2").classList.toggle("feito", campo.value.trim().length > 2));
+  $$("#codigo-tipos [data-tipo]").forEach(b => b.onclick = () => {
+    tipoProjeto = TIPOS_PROJETO.find(p => p.id === b.dataset.tipo);
+    $$("#codigo-tipos [data-tipo]").forEach(x => {
+      x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b);
+    });
+    atualizarCodigoExemplos();
+  });
+  atualizarCodigoExemplos();
+  $("#codigo-gerar").onclick = gerarCodigo;
+}
+async function gerarCodigo() {
+  const pedido = $("#codigo-campo").value.trim();
+  esconderErro("codigo-erro");
+  if (!pedido) {
+    mostrarErro("codigo-erro", "Conte a ideia em uma frase — ou toque em um exemplo para preencher.");
+    $("#codigo-campo").focus(); return;
+  }
+  const btn = $("#codigo-gerar"), res = $("#codigo-resultado");
+  btn.disabled = true;
+  btn.innerHTML = `<span class="girando">${ic("refazer")}</span> ${esc(tipoProjeto.especialista)} trabalhando…`;
+  res.classList.remove("on"); res.innerHTML = "";
+  const prodCaixa = $("#codigo-producao");
+  const prod = producaoSimples(prodCaixa, [
+    {nome: tipoProjeto.especialista, funcao: tipoProjeto.funcao, dep: "Código · " + tipoProjeto.nome},
+    {nome: "Revisor de código", funcao: "Conferindo comentários e passo a passo", dep: "Código"},
+  ], "Departamento de Código trabalhando");
+  prodCaixa.scrollIntoView({behavior: reduzMovimento ? "auto" : "smooth", block: "start"});
+  try {
+    const d = await executarComEtapas("/api/modulo/codigo",
+      {pedido, tipo: tipoProjeto.id, linguagem: tipoProjeto.linguagem},
+      prodCaixa, "Departamento de Código trabalhando");
+    prod.pronto();
+    mostrarResultadoCodigo(d, pedido);
+    registrar("Código", tipoProjeto.nome + ": " + pedido, "pronto");
+  } catch (e) {
+    prod.erro();
+    mostrarErro("codigo-erro", mensagemHumana(e));
+    registrar("Código", tipoProjeto.nome + ": " + pedido, "erro");
+  }
+  btn.disabled = false;
+  btn.innerHTML = ic("codigo") + " Criar outro projeto";
+}
+function mostrarResultadoCodigo(d, pedido) {
+  const caixa = $("#codigo-resultado");
+  const baixar = d.zip_url || d.projeto_zip || d.pacote_url || d.download_url || d.arquivo_url || urlArquivo(d);
+  const arquivos = Array.isArray(d.arquivos) && d.arquivos.length ? d.arquivos
+    : (d.arquivo ? [{nome: d.arquivo}] : []);
+  const codigo = d.codigo || "";
+  const ehHtml = /<html|<!doctype/i.test(codigo);
+  let previa = "";
+  if (d.previa_url) {
+    previa = `<span class="rotulo">Prévia rodando</span>
+      <p class="ajuda">É o projeto de verdade, aberto aqui dentro da fábrica.</p>
+      <iframe class="previa" src="${esc(d.previa_url)}" title="Prévia do projeto" loading="lazy"
+        sandbox="allow-scripts"></iframe>`;
+  } else if (tipoProjeto.rodavel && ehHtml) {
+    previa = `<span class="rotulo">Prévia rodando</span>
+      <p class="ajuda">É o código gerado, executando aqui dentro da fábrica.</p>
+      <iframe class="previa" id="codigo-previa" title="Prévia do projeto"
+        sandbox="allow-scripts"></iframe>`;
+  } else if (!tipoProjeto.rodavel) {
+    previa = `<div class="aviso" style="margin-top:0">${ic("alerta")}<p>
+      <b>Este tipo não roda aqui dentro</b> — ${esc(tipoProjeto.nome)} precisa do ambiente dele
+      (${tipoProjeto.id === "bot-discord" ? "seu servidor do Discord" :
+         tipoProjeto.id === "fivem" ? "seu servidor FiveM" :
+         tipoProjeto.id === "roblox" ? "Roblox Studio" : "seu computador"}).
+      O código e o passo a passo abaixo são a entrega completa.</p></div>`;
+  }
+  const passos = (typeof d.readme === "string" && d.readme.trim())
+    ? null : tipoProjeto.readme;
+  caixa.innerHTML = `<div class="cab"><span class="ok">${ic("check")}</span>
+      <div><h3>Projeto pronto: ${esc(tipoProjeto.nome)}</h3>
+      <p class="mut small">${esc(pedido)} · feito pelo ${esc(tipoProjeto.especialista.toLowerCase())}</p></div></div>
+    ${previa}
+    ${arquivos.length ? `<span class="rotulo" style="margin-top:22px">Arquivos do projeto</span>
+      <ul class="titulos">${arquivos.map(a => {
+        const nome = typeof a === "string" ? a : (a.nome || a.arquivo || "arquivo");
+        const url = (typeof a === "object" && (a.url || a.download_url)) ||
+          (d.pasta ? "/output/" + String(d.pasta).split("/").pop() + "/" + nome : null);
+        return `<li>${ic("livro", "sm")}<span class="num" style="font-size:14px">${esc(nome)}</span>
+          ${url ? `<a class="copiar" href="${esc(url)}" download>${ic("baixar","sm")} Baixar</a>` : ""}</li>`;
+      }).join("")}</ul>` : ""}
+    ${d.execucao ? (d.execucao.executado
+      ? `<span class="rotulo" style="margin-top:22px">Teste real aqui na fábrica</span>
+         <p class="ajuda">O programa rodou de verdade, isolado, em ${d.execucao.segundos}s.
+           Saída capturada:</p>
+         <pre class="codigo">${esc(d.execucao.saida || "(sem saída)")}${d.execucao.erro ? "\n[erro]\n" + esc(d.execucao.erro) : ""}</pre>`
+      : `<div class="aviso" style="margin-top:22px">${ic("alerta")}<p>${esc(d.execucao.motivo || "Não executado aqui.")}</p></div>`) : ""}
+    ${codigo ? `<span class="rotulo" style="margin-top:22px">Código</span>
+      <pre class="codigo">${esc(codigo)}</pre>
+      <div class="acoes">
+        <button class="btn sec" id="codigo-copiar">${ic("copiar")} Copiar código</button>
+        ${baixar ? `<a class="btn" href="${esc(baixar)}" download>${ic("baixar")} Baixar projeto</a>` : ""}
+      </div>` : (baixar ? `<div class="acoes">
+        <a class="btn" href="${esc(baixar)}" download>${ic("baixar")} Baixar projeto</a></div>` : "")}
+    <span class="rotulo" style="margin-top:24px">Como rodar e publicar</span>
+    ${passos ? `<ol style="margin:8px 0 0;padding-left:22px;color:var(--muted);display:grid;gap:8px">
+        ${passos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>`
+      : `<div class="texto-final">${esc(d.readme).split(/\n{2,}/).map(p =>
+          `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</div>`}
+    <p class="meta">Feito com: ${esc(d.fonte || "equipe da fábrica")}.</p>`;
+  caixa.classList.add("on");
+  const iframe = $("#codigo-previa", caixa);
+  if (iframe) iframe.srcdoc = codigo;
+  const bc = $("#codigo-copiar", caixa);
+  if (bc) bc.onclick = e => copiar(codigo, e.currentTarget);
+  caixa.scrollIntoView({behavior: reduzMovimento ? "auto" : "smooth", block: "start"});
+}
+
+/* ================= tela: trader educacional ================= */
+const AVISO_TRADER = "Isto é estudo com dados passados e dinheiro fictício. Não é recomendação de " +
+  "investimento, não é previsão e não é sinal de compra ou venda. A maioria das pessoas perde " +
+  "dinheiro em day trade. Nenhuma ordem real é enviada daqui — nunca conecte conta de corretora a esta tela.";
+const ANALISTAS = [
+  {id:"tendencia", nome:"Analista de tendência", cargo:"Direção dos últimos pregões", icone:"trader"},
+  {id:"suporte", nome:"Analista de suporte e resistência", cargo:"Onde o preço parou antes", icone:"regua"},
+  {id:"rsi", nome:"Analista de RSI", cargo:"Força das subidas e quedas recentes", icone:"grafico"},
+  {id:"medias", nome:"Analista de médias móveis", cargo:"Preço comparado à média do período", icone:"onda"},
+  {id:"volatilidade", nome:"Analista de volatilidade", cargo:"Tamanho típico da oscilação diária", icone:"audio"},
+];
+function telaTrader() {
+  const t = telaPorId("trader");
+  const exemplos = ["PETR4.SA", "VALE3.SA", "ITUB4.SA", "BBAS3.SA", "TSLA", "AAPL"];
+  return `<section class="screen" id="tela-trader"><div class="stagger">
+    ${cabecalhoTela(t, "Estudar o mercado sem arriscar nada",
+      "Dados reais de pregões passados, uma equipe de análise que explica em português simples, backtest honesto e robôs treinando com dinheiro fictício.")}
+    <div class="aviso" role="note">${ic("escudo")}<p><b>Aviso educacional permanente.</b> ${AVISO_TRADER}</p></div>
+    <div class="passo" id="trader-p1" style="margin-top:28px"><div class="n">1</div><div class="corpo">
+      <label for="trader-ativo">Qual ativo você quer estudar?</label>
+      <p class="ajuda">Ações brasileiras terminam em .SA (PETR4.SA). Toque em um exemplo para preencher.</p>
+      <input type="text" id="trader-ativo" autocomplete="off" autocapitalize="characters"
+        placeholder="Ex.: PETR4.SA" value="PETR4.SA">
+      ${chipsExemplos(exemplos)}
+    </div></div>
+    <div class="passo feito"><div class="n">2</div><div class="corpo">
+      <span class="rotulo">Regra do estudo (backtest)</span>
+      <p class="ajuda">Simulação sobre o passado: entrar na abertura de cada pregão e sair se bater o alvo ou o stop. Serve para aprender como a regra se comportou — não prevê o futuro.</p>
+      <div class="controles">
+        <div><label for="trader-alvo">Alvo de ganho (%)</label>
+          <input type="number" id="trader-alvo" value="2" min="0.1" max="20" step="0.1"></div>
+        <div><label for="trader-stop">Stop de perda (%)</label>
+          <input type="number" id="trader-stop" value="1" min="0.1" max="20" step="0.1"></div>
+        <div><label for="trader-dias">Pregões estudados</label>
+          <input type="number" id="trader-dias" value="60" min="20" max="250" step="10"></div>
+      </div>
+    </div></div>
+    <button class="btn grande" id="trader-gerar">${ic("trader")} Estudar este ativo</button>
+    ${caixaErro("trader-erro")}
+    <div id="trader-analise"></div>
+    <div class="producao card" id="trader-producao"></div>
+    <div class="resultado" id="trader-resultado"></div>
+    <div id="funcoes-trader"></div>
+  </div></section>`;
+}
+function ligarTrader() {
+  const exemplos = ["PETR4.SA", "VALE3.SA", "ITUB4.SA", "BBAS3.SA", "TSLA", "AAPL"];
+  const campo = $("#trader-ativo");
+  const marcar = () => $("#trader-p1").classList.toggle("feito", campo.value.trim().length > 2);
+  campo.addEventListener("input", marcar); marcar();
+  ligarExemplos($("#tela-trader"), exemplos, campo, null);
+  $("#trader-gerar").onclick = estudarAtivo;
+}
+async function buscarAnalise(ativo) {
+  try {
+    const r = await fetch("/api/trader/analise?ativo=" + encodeURIComponent(ativo));
+    const d = await r.json().catch(() => null);
+    if (r.ok && d && !d.erro) return d;
+    if (d && d.erro) throw new Error(d.erro);
+  } catch (e) { if (e.message && !/failed to fetch/i.test(e.message)) throw e; }
+  return null;
+}
+function normalizarCandles(d) {
+  if (!d) return [];
+  const bruto = d.candles || d.serie || d.pregoes_detalhe || d.historico || [];
+  if (!Array.isArray(bruto)) return [];
+  return bruto.map(c => ({
+    data: c.data || c.date || c.dia || "",
+    abertura: Number(c.abertura != null ? c.abertura : (c.open != null ? c.open : c.o)),
+    maxima: Number(c.maxima != null ? c.maxima : (c.high != null ? c.high : c.h)),
+    minima: Number(c.minima != null ? c.minima : (c.low != null ? c.low : c.l)),
+    fechamento: Number(c.fechamento != null ? c.fechamento : (c.close != null ? c.close : c.c)),
+  })).filter(c => [c.abertura, c.maxima, c.minima, c.fechamento].every(isFinite));
+}
+function media(valores) { return valores.reduce((a, b) => a + b, 0) / valores.length; }
+function calcularRSI(fechamentos, periodo) {
+  periodo = periodo || 14;
+  if (fechamentos.length <= periodo) return null;
+  let ganhos = 0, perdas = 0;
+  for (let i = fechamentos.length - periodo; i < fechamentos.length; i++) {
+    const dif = fechamentos[i] - fechamentos[i - 1];
+    if (dif > 0) ganhos += dif; else perdas -= dif;
+  }
+  if (perdas === 0) return 100;
+  const rs = (ganhos / periodo) / (perdas / periodo);
+  return 100 - 100 / (1 + rs);
+}
+function desenharCandles(canvas, candles, progresso, extras) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const larguraCss = canvas.clientWidth || 900, alturaCss = Math.round(larguraCss * 0.52);
+  canvas.width = larguraCss * dpr; canvas.height = alturaCss * dpr;
+  canvas.style.height = alturaCss + "px";
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  const W = larguraCss, H = alturaCss, padL = 8, padR = 64, padT = 16, padB = 26;
+  const min = Math.min(...candles.map(c => c.minima));
+  const max = Math.max(...candles.map(c => c.maxima));
+  const margem = (max - min) * 0.08 || 1;
+  const y = v => padT + (max + margem - v) / (max - min + 2 * margem) * (H - padT - padB);
+  const passo = (W - padL - padR) / candles.length;
+  const corpo = Math.max(2, passo * 0.62);
+  ctx.font = "11px ui-monospace, monospace";
+  /* grade + preços */
+  ctx.strokeStyle = "rgba(178,193,255,.12)"; ctx.fillStyle = "#7c88b3"; ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const v = min + (max - min) * i / 4, yy = y(v);
+    ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(W - padR, yy); ctx.stroke();
+    ctx.fillText(v.toFixed(2), W - padR + 8, yy + 4);
+  }
+  const visiveis = Math.max(1, Math.floor(candles.length * progresso));
+  /* suporte e resistência (aparecem no fim da animação) */
+  if (extras && progresso > 0.85) {
+    ctx.save(); ctx.globalAlpha = Math.min(1, (progresso - 0.85) / 0.15);
+    [[extras.resistencia, "#ff6b7a", "resistência"], [extras.suporte, "#3ecf8e", "suporte"]]
+      .forEach(([v, cor, rotulo]) => {
+        if (!isFinite(v)) return;
+        ctx.strokeStyle = cor; ctx.setLineDash([6, 5]);
+        ctx.beginPath(); ctx.moveTo(padL, y(v)); ctx.lineTo(W - padR, y(v)); ctx.stroke();
+        ctx.setLineDash([]); ctx.fillStyle = cor;
+        ctx.fillText(rotulo + " " + v.toFixed(2), padL + 4, y(v) - 5);
+      });
+    ctx.restore();
+  }
+  /* candles */
+  candles.slice(0, visiveis).forEach((c, i) => {
+    const x = padL + passo * i + passo / 2;
+    const sobe = c.fechamento >= c.abertura;
+    ctx.strokeStyle = ctx.fillStyle = sobe ? "#3ecf8e" : "#ff6b7a";
+    ctx.beginPath(); ctx.moveTo(x, y(c.maxima)); ctx.lineTo(x, y(c.minima)); ctx.stroke();
+    const topo = y(Math.max(c.abertura, c.fechamento));
+    const altura = Math.max(1.5, Math.abs(y(c.abertura) - y(c.fechamento)));
+    ctx.fillRect(x - corpo / 2, topo, corpo, altura);
+  });
+  /* médias móveis desenhando junto */
+  if (extras && extras.medias) {
+    extras.medias.forEach(({periodo, cor}) => {
+      ctx.strokeStyle = cor; ctx.lineWidth = 1.8; ctx.beginPath();
+      let comecou = false;
+      for (let i = periodo - 1; i < visiveis; i++) {
+        const m = media(candles.slice(i - periodo + 1, i + 1).map(c => c.fechamento));
+        const x = padL + passo * i + passo / 2;
+        if (!comecou) { ctx.moveTo(x, y(m)); comecou = true; } else ctx.lineTo(x, y(m));
+      }
+      ctx.stroke(); ctx.lineWidth = 1;
+    });
+  }
+  /* último preço */
+  if (progresso >= 1 && candles.length) {
+    const ultimo = candles[candles.length - 1].fechamento;
+    ctx.fillStyle = "#f5b942";
+    ctx.fillRect(W - padR + 2, y(ultimo) - 10, 58, 20);
+    ctx.fillStyle = "#261b02";
+    ctx.fillText(ultimo.toFixed(2), W - padR + 8, y(ultimo) + 4);
+  }
+}
+function animarCandles(canvas, candles, extras) {
+  if (reduzMovimento) { desenharCandles(canvas, candles, 1, extras); return; }
+  const t0 = performance.now(), dur = 1700;
+  (function passo(t) {
+    const p = Math.min(1, (t - t0) / dur);
+    desenharCandles(canvas, candles, 1 - Math.pow(1 - p, 2), extras);
+    if (p < 1) requestAnimationFrame(passo);
+  })(t0);
+}
+function achadosAnalise(d, candles) {
+  const fech = candles.map(c => c.fechamento);
+  const primeiro = fech[0], ultimo = fech[fech.length - 1];
+  const variacao = (ultimo / primeiro - 1) * 100;
+  const ind = (d && d.indicadores) || {};
+  const suporte = Number(ind.suporte_20_pregoes || (d && d.suporte)) ||
+    Math.min(...candles.map(c => c.minima));
+  const resistencia = Number(ind.resistencia_20_pregoes || (d && d.resistencia)) ||
+    Math.max(...candles.map(c => c.maxima));
+  const rsi = Number(ind.rsi14 || (d && d.rsi)) || calcularRSI(fech);
+  const mmCurta = media(fech.slice(-9)), mmLonga = media(fech.slice(-21));
+  const retornos = fech.slice(1).map((v, i) => v / fech[i] - 1);
+  const mRet = media(retornos);
+  const volatilidade = Number(ind.volatilidade_diaria_pct || (d && d.volatilidade)) ||
+    Math.sqrt(media(retornos.map(r => (r - mRet) ** 2))) * 100;
+  const textoServidor = id => {
+    const v = d && (d[id] && typeof d[id] === "object" ? d[id].explicacao || d[id].texto : null);
+    return typeof v === "string" && v ? v : null;
+  };
+  return {
+    suporte, resistencia,
+    tendencia: {valor: variacao, texto: textoServidor("tendencia") ||
+      `Nos últimos <strong>${candles.length} pregões</strong>, o preço saiu de
+       <strong>${primeiro.toFixed(2)}</strong> para <strong>${ultimo.toFixed(2)}</strong>
+       (<strong>${pctFmt(variacao)}</strong>). Isso descreve o passado recente — o próximo
+       pregão pode ir para qualquer lado.`},
+    suporteTxt: textoServidor("suporte") ||
+      `O menor preço do período foi <strong>${suporte.toFixed(2)}</strong> (suporte) e o maior,
+       <strong>${resistencia.toFixed(2)}</strong> (resistência). São marcas de onde o preço já
+       esteve, não barreiras garantidas.`,
+    rsi: {valor: rsi, texto: textoServidor("rsi") || (rsi == null
+      ? "Poucos pregões para calcular o RSI com confiança."
+      : `RSI de 14 pregões em <strong>${rsi.toFixed(0)}</strong> (escala de 0 a 100).
+         ${rsi >= 70 ? "Acima de 70, os livros chamam de sobrecompra: as subidas recentes foram bem mais fortes que as quedas." :
+           rsi <= 30 ? "Abaixo de 30, os livros chamam de sobrevenda: as quedas recentes foram bem mais fortes que as subidas." :
+           "Na faixa do meio: nem subidas nem quedas dominaram as últimas semanas."}
+         O RSI descreve o ritmo recente; ele não acerta o próximo movimento.`)},
+    medias: {curta: mmCurta, longa: mmLonga, texto: textoServidor("medias") ||
+      `Média dos últimos 9 pregões: <strong>${mmCurta.toFixed(2)}</strong>. Dos últimos 21:
+       <strong>${mmLonga.toFixed(2)}</strong>. A curta está
+       <strong>${mmCurta >= mmLonga ? "acima" : "abaixo"}</strong> da longa, ou seja, o preço
+       recente está ${mmCurta >= mmLonga ? "mais alto" : "mais baixo"} que o preço médio do mês.
+       Cruzamentos de média acontecem depois do movimento, não antes.`},
+    volatilidade: {valor: volatilidade, texto: textoServidor("volatilidade") ||
+      `Oscilação típica de <strong>${volatilidade.toFixed(2)}% por pregão</strong> no período.
+       ${volatilidade >= 2.5 ? "É um ativo que balança bastante: dias de 3% ou mais não são raros aqui." :
+         volatilidade >= 1.2 ? "Balanço moderado, comum em ações grandes." :
+         "Balanço pequeno no período — o que não garante dias calmos no futuro."}
+       Quanto maior a volatilidade, maior o tombo possível em um dia ruim.`},
+    resumo: (d && (d.explicacao || d.resumo)) || null,
+    leitura: (d && Array.isArray(d.leitura)) ? d.leitura : null,
+    estatisticas: (d && d.estatisticas_historicas) || null,
+    precoAtual: d && d.preco_atual, moeda: d && d.moeda,
+  };
+}
+async function estudarAtivo() {
+  const ativo = $("#trader-ativo").value.trim().toUpperCase();
+  esconderErro("trader-erro");
+  if (!ativo) {
+    mostrarErro("trader-erro", "Escreva o código do ativo — por exemplo PETR4.SA — ou toque em um exemplo.");
+    $("#trader-ativo").focus(); return;
+  }
+  const btn = $("#trader-gerar");
+  btn.disabled = true;
+  btn.innerHTML = `<span class="girando">${ic("refazer")}</span> Equipe de análise estudando ${esc(ativo)}…`;
+  const caixaAnalise = $("#trader-analise"), caixaRes = $("#trader-resultado");
+  caixaRes.classList.remove("on"); caixaRes.innerHTML = "";
+  caixaAnalise.innerHTML = `<div class="secao">
+    <h2>Equipe de análise educacional</h2>
+    <p class="sub">Cada analista olha um pedaço do passado de <b>${esc(ativo)}</b> e explica em
+      português simples. Nenhum deles dá sinal de compra ou venda.</p>
+    <div id="trader-grafico-caixa"></div>
+    <div class="analistas">${ANALISTAS.map(a => `
+      <article class="analista trabalhando" id="analista-${a.id}">
+        <div class="cab"><div class="avatar">${ic(a.icone)}</div>
+          <div><b>${esc(a.nome)}</b><span class="cargo">${esc(a.cargo)}</span></div></div>
+        <p class="achado">Olhando os pregões…</p>
+      </article>`).join("")}
+    </div></div>`;
+  caixaAnalise.scrollIntoView({behavior: reduzMovimento ? "auto" : "smooth", block: "start"});
+
+  const clamp = (v, min, max, padrao) => isFinite(v) && v > 0 ? Math.min(max, Math.max(min, v)) : padrao;
+  const alvo = clamp(Number($("#trader-alvo").value), 0.1, 20, 2);
+  const stop = clamp(Number($("#trader-stop").value), 0.1, 20, 1);
+  const dias = Math.round(clamp(Number($("#trader-dias").value), 20, 250, 60));
+  $("#trader-alvo").value = alvo; $("#trader-stop").value = stop; $("#trader-dias").value = dias;
+  try {
+    const [analise, sim] = await Promise.all([
+      buscarAnalise(ativo),
+      executarComEtapas("/api/trader",
+        {ativo, alvo_pct: alvo, stop_pct: stop, dias},
+        $("#trader-producao"), "Departamento de Estudos de Mercado trabalhando"),
+    ]);
+    const candles = normalizarCandles(analise).slice(-60);
+
+    /* gráfico vivo (candles reais) ou imagem do servidor como reserva */
+    const caixaGrafico = $("#trader-grafico-caixa");
+    if (candles.length >= 5) {
+      const achados = achadosAnalise(analise, candles);
+      caixaGrafico.innerHTML = `<div class="card" style="padding:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <b>${esc(ativo)} · últimos ${candles.length} pregões</b>
+          <span class="small mut"><span style="color:#f5b942">—</span> média 9 ·
+            <span style="color:#5ec8d8">—</span> média 21</span>
+          <button class="copiar" id="grafico-rever">${ic("refazer","sm")} Rever animação</button>
+        </div>
+        <canvas class="grafico" id="grafico-candles" role="img"
+          aria-label="Gráfico de candles de ${esc(ativo)} nos últimos ${candles.length} pregões"></canvas>
+        <p class="tiny" style="margin-top:10px">Cada vela é um pregão: verde fechou acima da abertura,
+          vermelha abaixo. Linhas tracejadas: maior e menor preço do período.</p></div>`;
+      const extras = {suporte: achados.suporte, resistencia: achados.resistencia,
+        medias: [{periodo: 9, cor: "#f5b942"}, {periodo: 21, cor: "#5ec8d8"}]};
+      const canvas = $("#grafico-candles");
+      requestAnimationFrame(() => animarCandles(canvas, candles, extras));
+      $("#grafico-rever").onclick = () => animarCandles(canvas, candles, extras);
+      revelarAnalistas(achados);
+      if (achados.leitura || achados.resumo)
+        caixaGrafico.insertAdjacentHTML("beforeend",
+          `<div class="card" style="margin-top:14px"><h3>Leitura da equipe, em português simples</h3>
+           ${achados.precoAtual ? `<p class="mut small" style="margin-top:6px">Último preço público:
+             <b class="num">${Number(achados.precoAtual).toFixed(2)} ${esc(achados.moeda || "")}</b>
+             · dado de estudo, não é cotação para operar.</p>` : ""}
+           <ul style="margin:12px 0 0;padding-left:20px;color:var(--muted);display:grid;gap:8px">
+             ${(achados.leitura || [achados.resumo]).map(l => `<li>${esc(l)}</li>`).join("")}
+           </ul>
+           ${achados.estatisticas ? `<p class="tiny" style="margin-top:14px">
+             Estatística histórica (amostra de ${achados.estatisticas.pregoes_analisados} pregões):
+             ${esc(achados.estatisticas.descricao || "")}</p>` : ""}
+           </div>`);
+    } else {
+      caixaGrafico.innerHTML = `<div class="card" style="padding:16px">
+        <b>${esc(ativo)} · gráfico do estudo</b>
+        <img class="previa" style="margin-top:12px" src="${esc(sim.grafico_url || "")}"
+          alt="Gráfico gerado do estudo de ${esc(ativo)}">
+        <p class="tiny" style="margin-top:10px">O gráfico de candles animado aparece quando o
+          servidor entrega a série de pregões; por enquanto, vale o gráfico do backtest abaixo.</p></div>`;
+      ANALISTAS.forEach(a => {
+        const el = $("#analista-" + a.id);
+        el.classList.remove("trabalhando"); el.classList.add("pronto");
+        el.querySelector(".achado").textContent =
+          "Sem a série de pregões nesta resposta, não vou inventar número. O backtest e o escritório abaixo usam os dados reais do estudo.";
+      });
+    }
+    mostrarResultadoTrader(sim, ativo);
+    registrar("Estudos de Mercado", "Estudo de " + ativo, "pronto");
+    carregarEscritorio(ativo);
+  } catch (e) {
+    $$(".analista").forEach(el => el.classList.remove("trabalhando"));
+    mostrarErro("trader-erro", mensagemHumana(e) +
+      " Confira o código do ativo (ações brasileiras terminam em .SA).");
+    registrar("Estudos de Mercado", "Estudo de " + ativo, "erro");
+  }
+  btn.disabled = false;
+  btn.innerHTML = ic("trader") + " Estudar de novo";
+}
+function revelarAnalistas(achados) {
+  const textos = {tendencia: achados.tendencia.texto, suporte: achados.suporteTxt,
+    rsi: achados.rsi.texto, medias: achados.medias.texto,
+    volatilidade: achados.volatilidade.texto};
+  ANALISTAS.forEach((a, i) => {
+    setTimeout(() => {
+      const el = $("#analista-" + a.id);
+      if (!el) return;
+      el.classList.remove("trabalhando"); el.classList.add("pronto");
+      let extra = "";
+      if (a.id === "rsi" && achados.rsi.valor != null)
+        extra = `<div class="medidor"><i style="width:0" data-largura="${Math.round(achados.rsi.valor)}"></i>
+            <span class="agulha" style="left:0" data-esquerda="${Math.round(achados.rsi.valor)}"></span></div>
+          <div class="escala"><span>0 · quedas dominam</span><span>50</span><span>100 · subidas dominam</span></div>`;
+      if (a.id === "volatilidade")
+        extra = `<div class="medidor"><i style="width:0;background:var(--amber)"
+            data-largura="${Math.min(100, Math.round(achados.volatilidade.valor / 4 * 100))}"></i></div>
+          <div class="escala"><span>calmo</span><span>oscilação diária típica</span><span>agitado</span></div>`;
+      el.querySelector(".achado").innerHTML = textos[a.id] + extra;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        $$("[data-largura]", el).forEach(b => b.style.width = b.dataset.largura + "%");
+        $$("[data-esquerda]", el).forEach(b => b.style.left = "calc(" + b.dataset.esquerda + "% - 1px)");
+      }));
+    }, reduzMovimento ? 0 : 350 * i);
+  });
+}
+function mostrarResultadoTrader(sim, ativo) {
+  const caixa = $("#trader-resultado");
+  const baixar = urlArquivo(sim);
+  const esp = Number(sim.esperanca_bruta_pct_por_operacao);
+  caixa.innerHTML = `
+    <div class="cab"><span class="ok">${ic("check")}</span>
+      <div><h3>Backtest honesto de ${esc(sim.ativo || ativo)}</h3>
+      <p class="mut small">Amostra: ${sim.pregoes} pregões passados · alvo +${sim.alvo_pct}% ·
+        stop −${sim.stop_pct}% · sem custos, impostos nem derrapagem</p></div></div>
+    <div class="stats">
+      <div class="stat"><span>Último fechamento da amostra</span>
+        <b class="num" data-contar="${sim.ultimo_fechamento}" data-formato="preco">0</b></div>
+      <div class="stat"><span>Pregões em que bateu o alvo</span>
+        <b class="num pos" data-contar="${sim.pct.alvo}" data-formato="pct">0</b></div>
+      <div class="stat"><span>Pregões em que bateu o stop</span>
+        <b class="num neg" data-contar="${sim.pct.stop}" data-formato="pct">0</b></div>
+      <div class="stat"><span>Esperança bruta por operação (sem custos)</span>
+        <b class="num ${esp >= 0 ? "pos" : "neg"}" data-contar="${esp}" data-formato="pct2">0</b></div>
+    </div>
+    <span class="rotulo" style="margin-top:24px">Como os ${sim.pregoes} pregões se dividiram</span>
+    <div class="pilha" role="img" aria-label="Alvo ${sim.pct.alvo}%, stop ${sim.pct.stop}%, nenhum dos dois ${sim.pct.nada}%">
+      <i data-largura="${sim.pct.alvo}" style="background:var(--green)"></i>
+      <i data-largura="${sim.pct.stop}" style="background:var(--red)"></i>
+      <i data-largura="${sim.pct.nada}" style="background:var(--surface3)"></i>
+    </div>
+    <div class="legenda-pilha">
+      <span><i style="background:var(--green)"></i>alvo ${sim.pct.alvo}%</span>
+      <span><i style="background:var(--red)"></i>stop ${sim.pct.stop}%</span>
+      <span><i style="background:var(--surface3)"></i>nenhum dos dois ${sim.pct.nada}%</span>
+      ${sim.monte_carlo_10000 ? `<span>Monte Carlo (10 mil dias sorteados dos mesmos pregões):
+        alvo ${sim.monte_carlo_10000.alvo}% · stop ${sim.monte_carlo_10000.stop}%</span>` : ""}
+    </div>
+    <p class="ajuda" style="margin-top:14px">Leitura simples: mesmo quando o alvo bate mais vezes que o
+      stop, custos reais (corretagem, imposto, diferença entre preço pedido e executado) comem a
+      diferença. Resultado passado não prevê resultado futuro.</p>
+    ${sim.grafico_url ? `<img class="previa" src="${esc(sim.grafico_url)}"
+      alt="Gráfico do backtest de ${esc(sim.ativo || ativo)}">` : ""}
+    <div class="acoes">
+      ${baixar ? `<a class="btn sec" href="${esc(baixar)}" download>${ic("baixar")} Baixar gráfico</a>` : ""}
+    </div>
+    <div class="aviso">${ic("escudo")}<p><b>Continue estudando, sem dinheiro real.</b>
+      ${esc(sim.aviso || AVISO_TRADER)}</p></div>
+    <div class="secao">
+      <h2>Escritório dos robôs — paper trading</h2>
+      <p class="sub">Três estratégias treinando com <b>R$ 10.000 fictícios</b> cada, sobre os últimos
+        180 pregões. Placar passado não prevê o futuro, e robô nenhum garante ganho.</p>
+      <div id="trader-escritorio"><p class="mut">Subindo os andares e conferindo o placar…</p></div>
+    </div>
+    <p class="meta">Fonte: ${esc(sim.fonte || "dados públicos + simulação local")}.</p>`;
+  caixa.classList.add("on");
+  $$("[data-contar]", caixa).forEach(el => {
+    const v = Number(el.dataset.contar);
+    const fmt = el.dataset.formato === "preco" ? x => x.toFixed(2) :
+      el.dataset.formato === "pct2" ? x => pctFmt(x) :
+      x => x.toLocaleString("pt-BR", {maximumFractionDigits: 1}) + "%";
+    contarAte(el, v, fmt);
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() =>
+    $$(".pilha i", caixa).forEach(b => b.style.width = b.dataset.largura + "%")));
+}
+async function carregarEscritorio(ativo) {
+  const caixa = $("#trader-escritorio");
+  if (!caixa) return;
+  try {
+    const e = await executarComEtapas("/api/trader/escritorio", {ativo},
+      $("#trader-producao"), "Robôs em paper trading");
+    caixa.innerHTML = `<div class="andares">${e.andares.map((a, i) => {
+      const saldo = 10000 * (1 + a.retorno_total_pct / 100);
+      return `<article class="andar ${a.retorno_total_pct >= 0 ? "pos" : "neg"}" style="animation-delay:${i * 0.14}s">
+        <div class="topo"><h4>${esc(a.andar)}</h4>
+          <span class="saldo">R$ 10.000 fictícios → <b data-saldo="${saldo}">R$ 10.000</b></span></div>
+        <p>${esc(a.descricao)} <b>${esc(a.posicao_agora)}</b> (posição simulada no passado, sem ordem real).</p>
+        <div class="nums">
+          <span>Resultado simulado <b style="color:${a.retorno_total_pct >= 0 ? "var(--green)" : "var(--red)"}">${pctFmt(a.retorno_total_pct)}</b></span>
+          <span>Pior queda no caminho (drawdown) <b>${pctFmt(a.pior_queda_pct)}</b></span>
+          <span>Operações simuladas <b>${a.operacoes}</b></span>
+          <span>Último pregão <b>${pctFmt(a.ultimo_pregao_pct)}</b></span>
+        </div></article>`;
+    }).join("")}</div>
+    <p class="ajuda" style="margin-top:14px">Comparando: só comprar e segurar ${esc(e.ativo)} no mesmo
+      período teria dado <b>${pctFmt(e.comprar_e_segurar_pct)}</b> (também no passado, também sem custos).
+      ${esc(e.aviso || "")}</p>`;
+    $$("[data-saldo]", caixa).forEach(el => contarAte(el, Number(el.dataset.saldo), reais));
+  } catch (err) {
+    caixa.innerHTML = `<p class="mut">O escritório não respondeu agora (${esc(String(err.message || err))}).
+      O estudo acima continua válido; tente estudar de novo em instantes.</p>`;
+  }
+}
+
+/* ================= tela: agência ================= */
+function telaAgencia() {
+  const t = telaPorId("agencia");
+  return `<section class="screen" id="tela-agencia"><div class="stagger">
+    ${cabecalhoTela(t, "Quem trabalha em cada assunto",
+      "Um comandante coordena a casa. Cada departamento tem chefe, agentes especializados, ferramentas próprias e um histórico de entregas.")}
+    <div id="agencia-corpo">
+      <div class="depgrid" style="margin-top:28px">
+        <div class="skel"></div><div class="skel"></div><div class="skel"></div>
+      </div>
+      <p class="mut" style="margin-top:14px">Chamando o comandante e os chefes…</p>
+    </div>
+  </div></section>`;
+}
+function iconeDepartamento(dep) {
+  const conhecido = telaPorId(dep.id);
+  if (dep.icone && /^[a-z-]+$/.test(dep.icone) && document.getElementById("i-" + dep.icone))
+    return ic(dep.icone, "lg");
+  if (dep.icone && dep.icone.length <= 3) return esc(dep.icone); /* emoji vindo do servidor */
+  return ic(conhecido ? conhecido.icone : "agencia", "lg");
+}
+const DEP_MARKETING = {id:"marketing", nome:"Marketing", icone:"grafico",
+  descricao:"Semana da loja, kit comenta-a-palavra e calendário de posts",
+  chefe:"Chefe de Marketing",
+  agentes:[{nome:"Planejadora de conteúdo", funcao:"Monta a semana de posts com chamada para o WhatsApp", skills:["calendário"]},
+           {nome:"Redatora de comentários", funcao:"Escreve o post, o direct e o material do kit comenta-a-palavra", skills:["copy"]}],
+  skills:["semana da loja","comenta a palavra"], ferramentas:[], entregas:[]};
+function renderAgencia() {
+  const caixa = $("#agencia-corpo");
+  if (!caixa || !agencia) return;
+  if (!agencia.departamentos.some(d => d.id === "marketing"))
+    agencia = Object.assign({}, agencia,
+      {departamentos: [...agencia.departamentos, DEP_MARKETING]});
+  const cmd = agencia.comandante || {};
+  const historico = historicoUnificado();
+  const entregasDe = dep => {
+    const doDep = Array.isArray(dep.entregas) ? dep.entregas
+      : (typeof dep.entregas === "number" ? Array(dep.entregas).fill(0) : []);
+    const doHist = historico.filter(h => h.departamento === dep.id ||
+      (h.departamento || "").toLowerCase().includes((dep.nome || "").split(" ")[0].toLowerCase()));
+    return {total: doDep.length || doHist.length, itens: doHist.slice(0, 3)};
+  };
+  caixa.innerHTML = `
+    <div style="margin-top:28px">
+      <div class="comandante">
+        <div class="medalha">${esc((cmd.nome || "C").trim()[0] || "C")}</div>
+        <h3>${esc(cmd.nome || "Comandante da Fábrica")}</h3>
+        <div class="cargo">Comandante</div>
+        <p>${esc(cmd.funcao || "Recebe o seu pedido, escolhe o departamento certo e só entrega depois de conferir.")}</p>
+      </div>
+      <div class="tronco" aria-hidden="true"></div>
+    </div>
+    ${agenciaDoServidor ? "" : `<p class="tiny" style="text-align:center;margin-bottom:16px">
+      Estrutura conhecida da agência — a lista oficial do servidor entra aqui assim que ele responder.</p>`}
+    <div class="depgrid">
+      ${agencia.departamentos.map(dep => {
+        const ent = entregasDe(dep);
+        const cor = CORES[dep.id] || "#f5b942";
+        const agentes = Array.isArray(dep.agentes) ? dep.agentes : [];
+        const skills = [...(dep.skills || []), ...agentes.flatMap(a => a.skills || [])]
+          .filter((v, i, arr) => v && arr.indexOf(v) === i).slice(0, 8);
+        return `<article class="dep" style="--dept:${cor}">
+          <div class="placa"><div class="icone">${iconeDepartamento(dep)}</div>
+            <div><h3>${esc(dep.nome)}</h3><p>${esc(dep.descricao || "")}</p></div></div>
+          <div class="dentro">
+            ${dep.chefe ? `<div class="chefe-linha">
+              <span class="medalha">${esc(String(dep.chefe).trim()[0] || "?")}</span>
+              <div><b>${esc(dep.chefe)}</b><span>chefe do departamento</span></div></div>` : ""}
+            <ul class="agentes">${agentes.map(a => `
+              <li><span class="medalha">${esc(String(a.nome || "?").trim()[0] || "?")}</span>
+                <div><b>${esc(a.nome)}</b><span>${esc(a.funcao || "")}</span></div></li>`).join("")}
+            </ul>
+            ${skills.length || (dep.ferramentas || []).length ? `<div class="tags">
+              ${skills.map(s => `<span class="tag">${esc(s)}</span>`).join("")}
+              ${(dep.ferramentas || []).map(f => `<span class="tag ferr">${esc(f)}</span>`).join("")}
+            </div>` : ""}
+            ${ent.itens.length ? `<ul class="hist" style="margin-top:12px">
+              ${ent.itens.map(itemHistorico).join("")}</ul>` : ""}
+            <div class="rodape">
+              <span class="entregas"><b>${ent.total}</b> entrega${ent.total === 1 ? "" : "s"} registrada${ent.total === 1 ? "" : "s"}</span>
+              ${telaPorId(dep.id) ? `<button class="ir" data-ir="${esc(dep.id)}">Fazer pedido ${ic("seta","sm")}</button>` : ""}
+            </div>
+          </div>
+        </article>`;
+      }).join("")}
+    </div>
+    <div class="secao">
+      <h2>Histórico de entregas</h2>
+      <p class="sub">Tudo que a agência produziu, do mais recente para o mais antigo. Filtre por departamento:</p>
+      <div class="chips" id="agencia-filtros">
+        <button class="chip sel" data-filtro="">Todos</button>
+        ${agencia.departamentos.map(d =>
+          `<button class="chip" data-filtro="${esc(d.nome)}">${esc(d.nome)}</button>`).join("")}
+      </div>
+      <div class="card" style="margin-top:16px"><ul class="hist" id="agencia-historico"></ul></div>
+    </div>`;
+  const desenharHist = filtro => {
+    const itens = historico.filter(h => !filtro ||
+      (NOME_DEPARTAMENTO[h.departamento] || h.departamento || "") === filtro ||
+      (h.departamento || "").toLowerCase().includes(filtro.split(" ")[0].toLowerCase()));
+    $("#agencia-historico").innerHTML = itens.length ? itens.slice(0, 30).map(itemHistorico).join("") :
+      `<li class="vazio">Nenhuma entrega registrada aqui ainda. Faça um pedido em qualquer departamento e ele aparece nesta lista.</li>`;
+  };
+  desenharHist("");
+  $$("#agencia-filtros [data-filtro]").forEach(b => b.onclick = () => {
+    $$("#agencia-filtros .chip").forEach(x => x.classList.toggle("sel", x === b));
+    desenharHist(b.dataset.filtro);
+  });
+}
+
+/* ================= tela: app (em breve, honesto) ================= */
+function telaApp() {
+  const t = telaPorId("app");
+  return `<section class="screen" id="tela-app"><div class="stagger">
+    ${cabecalhoTela(t, "Aplicativo instalável, em breve",
+      "Este departamento ainda está sendo montado. Sem botão falso: aqui está o plano e o que já dá para fazer hoje.")}
+    <div class="passos3" style="margin-top:28px">
+      <div class="card"><div class="n">1</div><h3>Você descreve</h3>
+        <p>A ideia em uma frase, igual aos outros departamentos.</p></div>
+      <div class="card"><div class="n">2</div><h3>A fábrica monta</h3>
+        <p>App instalável no Android e no PC a partir de um código só — o mesmo caminho deste app aqui.</p></div>
+      <div class="card"><div class="n">3</div><h3>Você baixa o projeto</h3>
+        <p>Arquivos completos, com passo a passo de publicação.</p></div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>Enquanto isso, já funciona hoje</h3>
+      <p class="mut" style="margin:8px 0 16px">O departamento de Código já cria aplicativo do zero
+        com prévia rodando na tela, e o de Sites gera páginas que funcionam no celular.</p>
+      <div class="acoes" style="margin-top:0">
+        <button class="btn" data-ir="codigo">${ic("app")} Criar aplicativo no Código</button>
+        <button class="btn sec" data-ir="site">${ic("site")} Criar site</button>
+      </div>
+    </div>
+  </div></section>`;
+}
+
+/* ================= funções novas (pesquisa de nichos) =================
+   Cada função tem entrada guiada no departamento certo e chama
+   /api/novos/<rota> (job assíncrono com etapas quando o servidor
+   oferece; resposta síncrona também é aceita). Se a rota ainda não
+   existir, o erro é humano e honesto — nada de botão falso.        */
+const NOVAS_FUNCOES = [
+  {id:"novelinha", rota:"novelinha", tela:"video", icone:"livro",
+   nome:"Novelinha em série",
+   desc:"Personagens fixos em Parte 1, 2 e 3, com memória da história e capa numerada. É o formato que faz o público pedir continuação.",
+   agentes:[{nome:"Roteirista de série", funcao:"Escrevendo os capítulos com gancho no fim de cada parte", dep:"Vídeo"},
+            {nome:"Narrador", funcao:"Gravando a voz dos capítulos", dep:"Áudio"},
+            {nome:"Designer", funcao:"Capas numeradas Parte 1, 2 e 3", dep:"Imagem"}],
+   campos:[
+     {chave:"titulo_serie", rotulo:"Nome da novelinha", tipo:"texto",
+      placeholder:"Ex.: A vizinha da parede",
+      exemplos:["A vizinha da parede","O menino sem poder","A herança do vô Zé"]},
+     {chave:"premissa", rotulo:"Qual é a história?", tipo:"texto",
+      placeholder:"Ex.: toda noite ela ouve um segredo novo pela parede",
+      exemplos:["toda noite ela ouve um segredo novo pela parede",
+        "um menino sem poder encontra uma espada que fala",
+        "a família disputa a herança do sítio"]}]},
+  {id:"editar-video", rota:"editar-video", tela:"video", icone:"tesoura",
+   nome:"Editar meu vídeo",
+   desc:"Envie um vídeo seu: a fábrica corta os silêncios, coloca legenda palavra a palavra e faz a capa.",
+   agentes:[{nome:"Editor", funcao:"Cortando silêncios e respiros longos", dep:"Vídeo"},
+            {nome:"Legendador", funcao:"Legenda palavra a palavra no ritmo da fala", dep:"Vídeo"},
+            {nome:"Designer", funcao:"Capa a partir do melhor quadro", dep:"Imagem"}],
+   campos:[{chave:"arquivo", rotulo:"Seu vídeo", tipo:"arquivo", aceita:"video/*",
+     ajuda:"Toque para escolher da galeria. O vídeo sobe só para a sua fábrica."}]},
+  {id:"quiz", rota:"quiz", tela:"video", icone:"grafico",
+   nome:"Quiz pronto",
+   desc:"10 perguntas com pausa para pensar e resposta animada. Você testa aqui na tela e baixa o vídeo.",
+   agentes:[{nome:"Roteirista de quiz", funcao:"Escrevendo perguntas e alternativas", dep:"Vídeo"},
+            {nome:"Editor", funcao:"Montando pausa e revelação da resposta", dep:"Vídeo"}],
+   campos:[{chave:"tema", rotulo:"Quiz sobre o quê?", tipo:"texto",
+     placeholder:"Ex.: capitais do Brasil",
+     exemplos:["capitais do Brasil","curiosidades do corpo humano","futebol brasileiro","frutas do cerrado"]}]},
+  {id:"por-dentro", rota:"por-dentro", tela:"video", icone:"lupa",
+   nome:"Por dentro em 60 segundos",
+   desc:"Zoom em camadas explicando qualquer tema por dentro, em um minuto narrado.",
+   agentes:[{nome:"Pesquisador", funcao:"Separando as camadas do tema", dep:"Vídeo"},
+            {nome:"Desenhista de cenas", funcao:"Desenhando o zoom camada por camada", dep:"Vídeo"}],
+   campos:[{chave:"assunto", rotulo:"Por dentro de quê?", tipo:"texto",
+     placeholder:"Ex.: por dentro de um vulcão",
+     exemplos:["por dentro de um vulcão","por dentro do corpo humano","por dentro de um celular","por dentro da Terra"]}]},
+  {id:"semana-conteudo", rota:"semana-conteudo", tela:"video", icone:"relogio",
+   nome:"Semana de conteúdo",
+   desc:"De 5 a 7 peças de uma vez a partir de um tema: a semana inteira pronta para postar.",
+   agentes:[{nome:"Planejadora de conteúdo", funcao:"Distribuindo os temas pelos dias", dep:"Marketing"},
+            {nome:"Equipe de vídeo", funcao:"Produzindo cada peça da semana", dep:"Vídeo"}],
+   campos:[{chave:"tema", rotulo:"Tema da semana", tipo:"texto",
+     placeholder:"Ex.: curiosidades da roça",
+     exemplos:["curiosidades da roça","mistérios sem explicação","dicas para marmita saudável"]}]},
+  {id:"semana-loja", rota:"semana-loja", tela:"marketing", icone:"grafico",
+   nome:"Semana da loja",
+   desc:"7 dias de posts para o seu negócio, com chamada para o WhatsApp e carrossel salvável.",
+   agentes:[{nome:"Planejadora de conteúdo", funcao:"Montando os 7 dias de posts", dep:"Marketing"},
+            {nome:"Redatora", funcao:"Textos curtos com chamada para o WhatsApp", dep:"Marketing"}],
+   campos:[
+     {chave:"loja", rotulo:"Qual é o seu negócio?", tipo:"texto",
+      placeholder:"Ex.: marmitas saudáveis da Dona Ana",
+      exemplos:["marmitas saudáveis da Dona Ana","barbearia do bairro","loja de bolos sob encomenda"]},
+     {chave:"oferta", rotulo:"Oferta da semana", tipo:"texto",
+      placeholder:"Ex.: marmita fitness a partir de R$ 15",
+      exemplos:["marmita fitness a partir de R$ 15","corte + barba com desconto","bolo de cenoura sob encomenda"]},
+     {chave:"whatsapp", rotulo:"WhatsApp da loja (opcional)", tipo:"texto",
+      placeholder:"Ex.: (65) 99999-0000", exemplos:[]}]},
+  {id:"kit-comenta", rota:"kit-comenta", tela:"marketing", icone:"texto",
+   nome:"Kit comenta a palavra",
+   desc:"O kit completo do formato que mais gera comentários: post, mensagem de direct e material de entrega.",
+   agentes:[{nome:"Redatora de comentários", funcao:"Escrevendo post, direct e material", dep:"Marketing"}],
+   campos:[
+     {chave:"material", rotulo:"O que você vai entregar?", tipo:"texto",
+      placeholder:"Ex.: lista de fornecedores de marmita",
+      exemplos:["lista de fornecedores de marmita","cardápio da semana em PDF","roteiro de vídeo pronto"]},
+     {chave:"palavra", rotulo:"Palavra que a pessoa comenta", tipo:"texto",
+      placeholder:"Ex.: LISTA", exemplos:["LISTA","QUERO","EU QUERO"]}]},
+  {id:"finalizar-arte", rota:"finalizar-arte", tela:"imagem", icone:"paleta",
+   nome:"Finalizar minha arte ou foto",
+   desc:"Envie a arte ou a foto do produto: a fábrica limpa o fundo, ajusta luz e enquadra sem distorcer o produto.",
+   agentes:[{nome:"Designer", funcao:"Limpando fundo e enquadrando sem distorcer", dep:"Imagem"}],
+   campos:[{chave:"arquivo", rotulo:"Sua arte ou foto", tipo:"arquivo", aceita:"image/*",
+     ajuda:"Toque para escolher da galeria. O produto não é deformado — só fundo, luz e enquadramento."}]},
+  {id:"bots-discord", rota:"bots-discord", tela:"codigo", icone:"agencia",
+   nome:"Bot servidor vivo e bot de loja",
+   desc:"Bot de Discord para manter o servidor ativo e vender sem você estar online. Código + passo a passo.",
+   agentes:[{nome:"Especialista em bots", funcao:"Programando comandos, boas-vindas e loja", dep:"Código"}],
+   campos:[
+     {chave:"servidor", rotulo:"Nome do servidor", tipo:"texto",
+      placeholder:"Ex.: Minha Comunidade", exemplos:["Minha Comunidade","Galera do Jogo"]},
+     {chave:"loja", rotulo:"Nome da loja", tipo:"texto",
+      placeholder:"Ex.: Minha Loja", exemplos:["Minha Loja","Loja de Itens"]}]},
+  {id:"juros-compostos", rota:"juros-compostos", tela:"trader", icone:"trader",
+   nome:"Juros compostos animado",
+   desc:"Veja o dinheiro crescendo mês a mês no gráfico animado e receba a aula de 60 segundos. Só educação financeira.",
+   agentes:[{nome:"Analista educacional", funcao:"Calculando mês a mês e preparando a aula", dep:"Estudos de Mercado"}],
+   campos:[
+     {chave:"inicial", rotulo:"Começa com quanto? (R$)", tipo:"numero", valor:"500"},
+     {chave:"mensal", rotulo:"Guarda por mês (R$)", tipo:"numero", valor:"200"},
+     {chave:"taxa", rotulo:"Rendimento ao mês (%)", tipo:"numero", valor:"0.8"},
+     {chave:"anos", rotulo:"Por quantos anos?", tipo:"numero", valor:"10"}],
+   local: true},
+];
+function telaMarketing() {
+  const t = telaPorId("marketing");
+  return `<section class="screen" id="tela-marketing"><div class="stagger">
+    ${cabecalhoTela(t, "A semana da sua loja, pronta",
+      "Departamento novo da agência: posts da semana com chamada para o WhatsApp e o kit comenta-a-palavra completo. Você aprova e posta — nada sai sozinho.")}
+    <div id="funcoes-marketing"></div>
+  </div></section>`;
+}
+function montarFuncoes() {
+  const porTela = {};
+  NOVAS_FUNCOES.forEach(f => (porTela[f.tela] = porTela[f.tela] || []).push(f));
+  Object.entries(porTela).forEach(([tela, funcoes]) => {
+    const caixa = $("#funcoes-" + tela);
+    if (!caixa) return;
+    caixa.innerHTML = `<div class="secao">
+      <h2>${tela === "marketing" ? "Funções do departamento" : "Funções novas, pedidas pelo público"}</h2>
+      <p class="sub">Formatos que a pesquisa de nichos mostrou funcionando. Toque em um para abrir o pedido guiado.</p>
+      <div class="funcgrid">${funcoes.map(f => `
+        <button class="funccard" data-funcao="${f.id}">
+          <div class="icone">${ic(f.icone, "lg")}</div>
+          <h3>${esc(f.nome)}</h3><p>${esc(f.desc)}</p>
+          <span class="selo-custo">grátis · roda aqui na fábrica</span>
+        </button>`).join("")}
+      </div>
+      <div id="painel-${tela}"></div>
+    </div>`;
+    $$("[data-funcao]", caixa).forEach(b => b.onclick = () => {
+      $$("[data-funcao]", caixa).forEach(x => x.classList.toggle("sel", x === b));
+      abrirFuncao(NOVAS_FUNCOES.find(f => f.id === b.dataset.funcao), $("#painel-" + tela));
+    });
+  });
+}
+function abrirFuncao(f, painel) {
+  painel.innerHTML = `<div class="painel-funcao on card" id="painel-${f.id}">
+    <h3 style="font-size:22px">${esc(f.nome)}</h3>
+    <p class="mut" style="margin:6px 0 4px">${esc(f.desc)}</p>
+    <p class="tiny">Quem trabalha: ${f.agentes.map(a => esc(a.nome)).join(" · ")}</p>
+    ${f.campos.map(c => {
+      if (c.tipo === "arquivo") return `
+        <span class="rotulo" style="margin-top:20px">${esc(c.rotulo)}</span>
+        <label class="upload" id="${f.id}-upload">${ic("baixar")}
+          <span style="display:block;margin-top:8px"><b>Toque para escolher o arquivo</b></span>
+          <span class="small">${esc(c.ajuda || "")}</span>
+          <input type="file" id="${f.id}-${c.chave}" accept="${esc(c.aceita || "*/*")}">
+        </label>
+        <span id="${f.id}-previa-upload"></span>`;
+      if (c.tipo === "select") return `
+        <label class="rotulo" style="margin-top:20px" for="${f.id}-${c.chave}">${esc(c.rotulo)}</label>
+        <select id="${f.id}-${c.chave}">${c.opcoes.map(([v, n]) =>
+          `<option value="${esc(v)}">${esc(n)}</option>`).join("")}</select>`;
+      return `
+        <label class="rotulo" style="margin-top:20px" for="${f.id}-${c.chave}">${esc(c.rotulo)}</label>
+        <input type="${c.tipo === "numero" ? "number" : "text"}" id="${f.id}-${c.chave}"
+          autocomplete="off" ${c.valor ? `value="${esc(c.valor)}"` : ""}
+          ${c.tipo === "numero" ? 'min="0" step="any"' : ""}
+          placeholder="${esc(c.placeholder || "")}">
+        ${c.exemplos && c.exemplos.length ? chipsExemplos(c.exemplos) : ""}`;
+    }).join("")}
+    <button class="btn grande" id="${f.id}-gerar">${ic(f.icone)} Gerar ${esc(f.nome.toLowerCase())}</button>
+    ${caixaErro(f.id + "-erro")}
+    <div class="producao" id="${f.id}-producao" style="margin-top:20px"></div>
+    <div class="resultado" id="${f.id}-resultado"></div>
+  </div>`;
+  painel.scrollIntoView({behavior: reduzMovimento ? "auto" : "smooth", block: "start"});
+  f.campos.forEach(c => {
+    const campo = $("#" + f.id + "-" + c.chave);
+    if (c.exemplos && c.exemplos.length) {
+      const caixaChips = campo.parentElement.querySelectorAll(".chips");
+      /* chips logo após o campo */
+      let irmao = campo.nextElementSibling;
+      if (irmao && irmao.classList.contains("chips"))
+        ligarExemplos(irmao, c.exemplos, campo, null);
+    }
+    if (c.tipo === "arquivo") campo.addEventListener("change", () => {
+      const arq = campo.files[0];
+      const previa = $("#" + f.id + "-previa-upload");
+      if (!arq) { previa.innerHTML = ""; return; }
+      const url = URL.createObjectURL(arq);
+      previa.innerHTML = arq.type.startsWith("video/")
+        ? `<video src="${url}" controls playsinline></video><span class="small" style="display:block;margin-top:8px">${esc(arq.name)}</span>`
+        : `<img src="${url}" alt="Prévia do arquivo escolhido"><span class="small" style="display:block;margin-top:8px">${esc(arq.name)}</span>`;
+    });
+  });
+  $("#" + f.id + "-gerar").onclick = () => gerarFuncao(f);
+}
+async function gerarFuncao(f) {
+  esconderErro(f.id + "-erro");
+  const valores = {};
+  for (const c of f.campos) {
+    const campo = $("#" + f.id + "-" + c.chave);
+    if (c.tipo === "arquivo") {
+      if (!campo.files[0]) {
+        mostrarErro(f.id + "-erro", "Escolha o arquivo primeiro — toque na caixa tracejada.");
+        return;
+      }
+      valores[c.chave] = campo.files[0];
+    } else {
+      valores[c.chave] = campo.value.trim();
+      if (c.tipo === "numero" && valores[c.chave] &&
+          (!isFinite(Number(valores[c.chave])) || Number(valores[c.chave]) < 0)) {
+        mostrarErro(f.id + "-erro", "“" + c.rotulo + "” precisa ser um número de 0 pra cima.");
+        campo.focus(); return;
+      }
+      if (!valores[c.chave] && !/opcional/i.test(c.rotulo)) {
+        mostrarErro(f.id + "-erro", "Preencha “" + c.rotulo + "” — ou toque em um exemplo.");
+        campo.focus(); return;
+      }
+    }
+  }
+  const btn = $("#" + f.id + "-gerar"), res = $("#" + f.id + "-resultado");
+  const prodCaixa = $("#" + f.id + "-producao");
+  btn.disabled = true;
+  btn.innerHTML = `<span class="girando">${ic("refazer")}</span> Equipe trabalhando…`;
+  res.classList.remove("on"); res.innerHTML = "";
+  const prod = producaoSimples(prodCaixa, f.agentes, f.nome + " em produção");
+  prodCaixa.scrollIntoView({behavior: reduzMovimento ? "auto" : "smooth", block: "start"});
+  try {
+    let d;
+    if (f.local) d = await jurosCompostos(valores, prodCaixa);
+    else d = await chamarNovos(f, valores, prodCaixa);
+    prod.pronto();
+    mostrarResultadoFuncao(f, d, valores);
+    registrar(telaPorId(f.tela).dep.replace("Departamento de ", ""), f.nome, "pronto");
+  } catch (e) {
+    prod.erro();
+    mostrarErro(f.id + "-erro", /404|rota|not found/i.test(String(e.message))
+      ? "Esta função ainda está sendo ligada no servidor da fábrica. O pedido guiado já está pronto aqui; tente de novo em instantes."
+      : mensagemHumana(e));
+    registrar(telaPorId(f.tela).dep.replace("Departamento de ", ""), f.nome, "erro");
+  }
+  btn.disabled = false;
+  btn.innerHTML = ic(f.icone) + " Gerar de novo";
+}
+async function chamarNovos(f, valores, prodCaixa) {
+  const corpo = Object.assign({}, valores);
+  const campoArquivo = f.campos.find(c => c.tipo === "arquivo");
+  if (campoArquivo) {
+    const arq = valores[campoArquivo.chave];
+    if (arq.size > 58 * 1024 * 1024)
+      throw new Error("arquivo grande demais para subir (limite de 60 MB). Corte um trecho menor e tente de novo.");
+    corpo.arquivo_base64 = await new Promise((resolve, reject) => {
+      const leitor = new FileReader();
+      leitor.onload = () => resolve(String(leitor.result).split(",")[1] || "");
+      leitor.onerror = reject;
+      leitor.readAsDataURL(arq);
+    });
+    corpo.nome_arquivo = arq.name;
+    delete corpo[campoArquivo.chave];
+  }
+  if (f.id === "novelinha" && valores.serie_id) corpo.serie_id = valores.serie_id;
+  return executarComEtapas("/api/novos/" + f.rota, corpo, prodCaixa,
+    f.nome + " em produção");
+}
+async function acompanharJob(jobId, container, titulo) {
+  for (;;) {
+    await new Promise(s => setTimeout(s, 1000));
+    const jr = await fetch("/api/job/" + jobId);
+    const job = await jr.json().catch(() => ({}));
+    if (!jr.ok) throw new Error(job.erro || "perdi o rastro da produção");
+    if (Array.isArray(job.etapas) && job.etapas.length)
+      renderEtapas(container, job.etapas, titulo);
+    if (job.status === "erro") throw new Error(job.detalhe || "a produção parou no meio");
+    if (job.status === "pronto") return job.resultado || {};
+  }
+}
+
+function mostrarResultadoFuncao(f, d, valores) {
+  const caixa = $("#" + f.id + "-resultado");
+  d = d || {};
+  const baixar = d.zip_url || d.download_url || d.arquivo_url || urlArquivo(d);
+  const partes = d.partes || d.capitulos || d.videos || null;
+  const dias = d.dias || d.itens || d.pecas || d.posts || null;
+  const perguntas = d.perguntas || d.questoes || null;
+  let corpo = "";
+  if (f.id === "juros-compostos" && d.serie) {
+    corpo = `<div class="stats">
+        <div class="stat"><span>Total guardado do bolso</span>
+          <b class="num" data-contar="${d.total_guardado}" data-formato="reais">R$ 0</b></div>
+        <div class="stat"><span>Juros acumulados no período</span>
+          <b class="num pos" data-contar="${d.juros}" data-formato="reais">R$ 0</b></div>
+        <div class="stat"><span>Saldo final simulado</span>
+          <b class="num" data-contar="${d.saldo_final}" data-formato="reais">R$ 0</b></div>
+      </div>
+      <canvas class="grafico" id="juros-grafico" style="margin-top:18px" role="img"
+        aria-label="Gráfico animado do saldo crescendo mês a mês"></canvas>
+      <div class="legenda-pilha">
+        <span><i style="background:var(--amber)"></i>saldo total</span>
+        <span><i style="background:var(--surface3)"></i>o que saiu do bolso</span>
+        <span>a distância entre as linhas é o juro sobre juro</span></div>
+      <p class="ajuda" style="margin-top:14px">Leitura simples: no começo, quase tudo é o seu
+        depósito. Com o tempo, o rendimento de cada mês rende também — é a curva acelerando.
+        Taxa fixa é simulação educacional: rendimento real varia e pode ser negativo.</p>`;
+  }
+  if (Array.isArray(partes) && partes.length) {
+    corpo += `<div class="partes">${partes.map((p, i) => `
+      <div class="dia-card" style="animation-delay:${i * 0.12}s">
+        <h4>Parte ${p.parte || i + 1}${p.titulo ? " · " + esc(p.titulo) : ""}</h4>
+        ${p.video_url ? `<video class="player" controls playsinline preload="metadata"
+          ${p.capa_url ? `poster="${esc(p.capa_url)}"` : ""} src="${esc(p.video_url)}"></video>` : ""}
+        ${p.capa_url && !p.video_url ? `<img class="capa-img" src="${esc(p.capa_url)}" alt="Capa da parte ${i + 1}">` : ""}
+        ${p.legenda || p.legenda_post ? `<p style="margin-top:10px">${esc(p.legenda || p.legenda_post)}</p>
+          <button class="copiar" style="margin-top:8px" data-copiar="${esc(p.legenda || p.legenda_post)}">${ic("copiar","sm")} Copiar legenda</button>` : ""}
+        <div class="acoes">
+          ${p.video_url ? `<a class="btn sec" href="${esc(p.video_url)}" download>${ic("baixar")} Baixar parte ${i + 1}</a>` : ""}
+          ${p.capa_url ? `<a class="btn sec" href="${esc(p.capa_url)}" download>${ic("imagem")} Capa</a>` : ""}
+        </div>
+      </div>`).join("")}</div>`;
+  }
+  if (Array.isArray(perguntas) && perguntas.length) {
+    corpo += `<p class="ajuda">Teste o quiz aqui: toque na alternativa e veja a resposta acender.</p>
+      <div class="dias">${perguntas.map((q, i) => {
+        const alts = q.alternativas || q.opcoes || [];
+        const certa = q.resposta != null ? q.resposta : q.correta;
+        return `<div class="quiz-card" style="animation-delay:${i * 0.07}s">
+          <b>${i + 1}. ${esc(q.pergunta || q.texto || "")}</b>
+          <div class="alts">${alts.map((a, j) =>
+            `<button class="alt" data-certa="${(typeof certa === "number" ? j === certa : String(a) === String(certa)) ? "1" : ""}">${esc(a)}</button>`).join("")}
+          </div></div>`;
+      }).join("")}</div>`;
+  }
+  if (Array.isArray(dias) && dias.length && !partes) {
+    corpo += `<div class="dias">${dias.map((dia, i) => {
+      const titulo = dia.dia || dia.titulo || ("Item " + (i + 1));
+      const texto = dia.texto || dia.legenda || dia.conteudo || dia.descricao || "";
+      return `<div class="dia-card" style="animation-delay:${i * 0.09}s">
+        <h4>${esc(titulo)}${dia.titulo && dia.dia ? " · " + esc(dia.titulo) : ""}</h4>
+        ${dia.imagem_url ? `<img class="capa-img" src="${esc(dia.imagem_url)}" alt="${esc(titulo)}">` : ""}
+        ${dia.video_url ? `<video class="player" controls playsinline preload="metadata" src="${esc(dia.video_url)}"></video>` : ""}
+        ${texto ? `<p>${esc(texto)}</p>
+          <button class="copiar" style="margin-top:10px" data-copiar="${esc(texto)}">${ic("copiar","sm")} Copiar texto</button>` : ""}
+      </div>`;
+    }).join("")}</div>`;
+  }
+  if (d.video_url && !partes)
+    corpo += `<video class="player" controls playsinline preload="metadata"
+      ${d.capa_url ? `poster="${esc(d.capa_url)}"` : ""} src="${esc(d.video_url)}"></video>`;
+  if (d.imagem_url && !dias)
+    corpo += `<img class="previa" src="${esc(d.imagem_url)}" alt="Resultado de ${esc(f.nome)}">`;
+  if (d.audio_url)
+    corpo += `<audio controls src="${esc(d.audio_url)}" style="width:100%"></audio>`;
+  if (d.previa_url)
+    corpo += `<iframe sandbox="allow-scripts" class="previa" src="${esc(d.previa_url)}" title="Prévia de ${esc(f.nome)}" loading="lazy"></iframe>`;
+  const textoSolto = d.texto || d.legenda_post || d.legenda || d.roteiro || d.direct || d.material;
+  if (textoSolto && !dias)
+    corpo += `<div class="texto-final" style="margin-top:16px">${String(textoSolto)
+      .split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</div>
+      <div class="acoes"><button class="btn sec" data-copiar="${esc(textoSolto)}">${ic("copiar")} Copiar</button></div>`;
+  if (Array.isArray(d.arquivos) && d.arquivos.length)
+    corpo += `<span class="rotulo" style="margin-top:20px">Arquivos entregues</span>
+      <ul class="titulos">${d.arquivos.map(a => {
+        const nome = typeof a === "string" ? a : (a.nome || a.arquivo || "arquivo");
+        const url = (typeof a === "object" && (a.url || a.download_url)) ||
+          (d.pasta ? "/output/" + String(d.pasta).split("/").pop() + "/" + nome : null);
+        return `<li>${ic("livro","sm")}<span class="num" style="font-size:14px">${esc(nome)}</span>
+          ${url ? `<a class="copiar" href="${esc(url)}" download>${ic("baixar","sm")} Baixar</a>` : ""}</li>`;
+      }).join("")}</ul>`;
+  /* mídia derivada da lista de arquivos do servidor */
+  const arqs = Array.isArray(d.arquivos) ? d.arquivos : [];
+  const arqPorNome = nome => arqs.find(a => (a.nome || "") === nome);
+  const videoArq = arqs.find(a => /\.mp4$/i.test(a.nome || ""));
+  const capaArq = arqPorNome("capa.jpg") || arqPorNome("post.jpg");
+  const htmlArq = arqs.find(a => /\.html$/i.test(a.nome || ""));
+  if (videoArq && !d.video_url && !partes)
+    corpo = `<video class="player" controls playsinline preload="metadata"
+      ${capaArq ? `poster="${esc(capaArq.url)}"` : ""} src="${esc(videoArq.url)}"></video>` + corpo;
+  if (capaArq && !videoArq && !d.imagem_url && !dias)
+    corpo += `<img class="previa" src="${esc(capaArq.url)}" alt="Capa gerada">`;
+  if (Array.isArray(d.carrossel_urls) && d.carrossel_urls.length)
+    corpo += `<span class="rotulo" style="margin-top:20px">Carrossel salvável</span>
+      <div class="partes">${d.carrossel_urls.map((u, i) =>
+        `<img class="capa-img" src="${esc(u)}" alt="Slide ${i + 1} do carrossel">`).join("")}</div>`;
+  if (htmlArq)
+    corpo += `<div class="acoes"><a class="btn sec" href="${esc(htmlArq.url)}" target="_blank" rel="noopener">
+      ${ic("externo")} Abrir página interativa</a></div>`;
+  if (Array.isArray(d.projetos) && d.projetos.length)
+    corpo += `<div class="dias">${d.projetos.map(pr => `
+      <div class="dia-card"><h4>${esc(pr.nome)}</h4>
+        <p>Comandos: ${(pr.comandos || []).map(esc).join(" · ")}</p>
+        <div class="acoes"><a class="btn" href="${esc(pr.zip_url)}" download>${ic("baixar")} Baixar ${esc(pr.nome)}</a></div>
+      </div>`).join("")}</div>`;
+  if (Array.isArray(d.camadas) && d.camadas.length)
+    corpo += `<span class="rotulo" style="margin-top:20px">Camadas explicadas</span>
+      <ol style="margin:8px 0 0;padding-left:22px;color:var(--muted);display:grid;gap:8px">
+      ${d.camadas.map(c => `<li>${esc(typeof c === "string" ? c : (c.titulo || c.nome || "") +
+        (c.texto || c.descricao ? " — " + (c.texto || c.descricao) : ""))}</li>`).join("")}</ol>`;
+  const notas = [d.resumo, d.gancho_proxima_parte && ("Gancho da próxima parte: " + d.gancho_proxima_parte),
+    d.como_continuar, d.como_usar, d.nota, d.aviso, d.honestidade,
+    d.cta_whatsapp && ("Chamada de WhatsApp: " + d.cta_whatsapp),
+    d.silencio_cortado_s != null && (`Silêncio cortado: ${d.silencio_cortado_s}s · duração ${d.duracao_antes_s}s → ${d.duracao_depois_s}s · ${d.palavras_legendadas} palavras legendadas`),
+    d.transcricao && ("Transcrição: " + d.transcricao)].filter(Boolean);
+  if (notas.length)
+    corpo += `<div class="card" style="margin-top:18px"><h3>Detalhes da entrega</h3>
+      ${notas.map(n => `<p class="mut" style="margin-top:8px">${esc(n)}</p>`).join("")}</div>`;
+  if (f.id === "novelinha" && d.serie_id)
+    corpo += `<div class="acoes"><button class="btn" id="novelinha-continuar">
+      ${ic("play")} Gerar a Parte ${(d.parte || 1) + 1}</button></div>`;
+  if (!corpo)
+    corpo = `<p class="mut">A equipe concluiu e registrou a entrega no histórico da agência.</p>`;
+  caixa.innerHTML = `<div class="cab"><span class="ok">${ic("check")}</span>
+      <div><h3>${esc(f.nome)}: pronto</h3>
+      <p class="mut small">Confira, baixe e poste quando aprovar. Nada sai sem você.</p></div></div>
+    ${corpo}
+    ${baixar ? `<div class="acoes"><a class="btn" href="${esc(baixar)}" download>${ic("baixar")} Baixar entrega</a></div>` : ""}
+    <p class="meta">Feito com: ${esc(d.fonte || "equipe da fábrica")}.</p>`;
+  caixa.classList.add("on");
+  $$("[data-copiar]", caixa).forEach(b => b.onclick = () => copiar(b.dataset.copiar, b));
+  $$(".quiz-card .alt", caixa).forEach(b => b.onclick = () => {
+    const card = b.closest(".quiz-card");
+    $$(".alt", card).forEach(x => {
+      x.classList.toggle("certa", x.dataset.certa === "1");
+      x.classList.toggle("errada", x === b && x.dataset.certa !== "1");
+    });
+  });
+  $$("[data-contar]", caixa).forEach(el =>
+    contarAte(el, Number(el.dataset.contar), reais));
+  if (d.serie) {
+    const canvas = $("#juros-grafico", caixa);
+    requestAnimationFrame(() => animarJuros(canvas, d.serie));
+  }
+  const continuar = $("#novelinha-continuar", caixa);
+  if (continuar) continuar.onclick = async () => {
+    continuar.disabled = true;
+    continuar.innerHTML = `<span class="girando">${ic("refazer")}</span> Escrevendo a próxima parte…`;
+    try {
+      const prodCaixa = $("#novelinha-producao");
+      const prod = producaoSimples(prodCaixa, f.agentes, "Novelinha em produção");
+      const d2 = await chamarNovos(f, {serie_id: d.serie_id,
+        titulo_serie: valores.titulo_serie, premissa: valores.premissa}, prodCaixa);
+      prod.pronto();
+      mostrarResultadoFuncao(f, d2, valores);
+      registrar("Vídeo", "Novelinha parte " + (d2.parte || ""), "pronto");
+    } catch (e) {
+      continuar.disabled = false;
+      continuar.textContent = "Tentar a próxima parte de novo";
+      toast(mensagemHumana(e));
+    }
+  };
+  caixa.scrollIntoView({behavior: reduzMovimento ? "auto" : "smooth", block: "start"});
+}
+/* juros compostos: cálculo real no aparelho + aula do servidor se houver */
+async function jurosCompostos(valores, prodCaixa) {
+  const inicial = Number(valores.inicial) || 0;
+  const mensal = Number(valores.mensal) || 0;
+  const taxa = (Number(valores.taxa) || 0) / 100;
+  const meses = Math.max(1, Math.min(60, Number(valores.anos) || 1)) * 12;
+  let saldo = inicial;
+  const serie = [{mes: 0, saldo, guardado: inicial}];
+  for (let m = 1; m <= meses; m++) {
+    saldo = saldo * (1 + taxa) + mensal;
+    serie.push({mes: m, saldo, guardado: inicial + mensal * m});
+  }
+  const totalGuardado = inicial + mensal * meses;
+  const resultado = {serie, saldo_final: saldo, total_guardado: totalGuardado,
+    juros: saldo - totalGuardado, fonte: "cálculo local mês a mês (educacional)"};
+  try { /* aula de 60s do servidor, se a rota já existir */
+    const taxaAnual = (Math.pow(1 + taxa, 12) - 1) * 100;
+    const d = await executarComEtapas("/api/novos/juros-compostos",
+      {aporte_inicial: inicial, aporte_mensal: mensal,
+       anos: Number(valores.anos), taxa_anual_pct: Math.round(taxaAnual * 100) / 100,
+       taxa_comparacao_pct: 6},
+      prodCaixa, "Aula de juros compostos em produção");
+    Object.assign(resultado, d, {serie});
+    resultado.saldo_final = saldo; resultado.total_guardado = totalGuardado;
+    resultado.juros = saldo - totalGuardado;
+  } catch (e) { /* o gráfico local já entrega o estudo */ }
+  return resultado;
+}
+function animarJuros(canvas, serie) {
+  const desenhar = progresso => {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = canvas.clientWidth || 900, H = Math.round(W * 0.46);
+    canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.height = H + "px";
+    const ctx = canvas.getContext("2d"); ctx.scale(dpr, dpr);
+    const padL = 10, padR = 76, padT = 18, padB = 28;
+    const max = Math.max(...serie.map(p => p.saldo)) * 1.05 || 1;
+    const x = m => padL + (W - padL - padR) * m / serie[serie.length - 1].mes;
+    const y = v => H - padB - (H - padT - padB) * v / max;
+    ctx.font = "11px ui-monospace, monospace"; ctx.fillStyle = "#7c88b3";
+    ctx.strokeStyle = "rgba(178,193,255,.12)";
+    for (let i = 0; i <= 4; i++) {
+      const v = max * i / 4, yy = y(v);
+      ctx.beginPath(); ctx.moveTo(padL, yy); ctx.lineTo(W - padR, yy); ctx.stroke();
+      ctx.fillText(v >= 1000 ? "R$ " + Math.round(v/1000) + " mil" : reais(v).replace(",00",""), W - padR + 6, yy + 4);
+    }
+    const limite = serie[serie.length - 1].mes * progresso;
+    const visiveis = serie.filter(p => p.mes <= limite);
+    const linha = (chave, cor, largura) => {
+      ctx.strokeStyle = cor; ctx.lineWidth = largura; ctx.beginPath();
+      visiveis.forEach((p, i) => i ? ctx.lineTo(x(p.mes), y(p[chave]))
+        : ctx.moveTo(x(p.mes), y(p[chave])));
+      ctx.stroke(); ctx.lineWidth = 1;
+    };
+    /* área entre guardado e saldo = juros */
+    ctx.fillStyle = "rgba(245,185,66,.16)"; ctx.beginPath();
+    visiveis.forEach((p, i) => i ? ctx.lineTo(x(p.mes), y(p.saldo))
+      : ctx.moveTo(x(p.mes), y(p.saldo)));
+    [...visiveis].reverse().forEach(p => ctx.lineTo(x(p.mes), y(p.guardado)));
+    ctx.closePath(); ctx.fill();
+    linha("guardado", "#5a6a9e", 2);
+    linha("saldo", "#f5b942", 2.6);
+    const ultimo = visiveis[visiveis.length - 1];
+    if (ultimo) {
+      ctx.fillStyle = "#f5b942";
+      ctx.beginPath(); ctx.arc(x(ultimo.mes), y(ultimo.saldo), 4.5, 0, 7); ctx.fill();
+      ctx.fillStyle = "#eef1ff";
+      ctx.fillText("ano " + (ultimo.mes / 12).toFixed(ultimo.mes % 12 ? 1 : 0),
+        Math.min(x(ultimo.mes), W - padR - 44), H - 8);
+    }
+  };
+  if (reduzMovimento) { desenhar(1); return; }
+  const t0 = performance.now(), dur = 2000;
+  (function passo(t) {
+    const p = Math.min(1, (t - t0) / dur);
+    desenhar(1 - Math.pow(1 - p, 2));
+    if (p < 1) requestAnimationFrame(passo);
+  })(t0);
+}
+
+/* ================= montagem ================= */
+function montar() {
+  $("#telas").innerHTML = [
+    telaInicio(), telaVideo(), telaModulo("site"), telaCodigo(), telaModulo("texto"),
+    telaModulo("audio"), telaModulo("imagem"), telaTrader(), telaMarketing(), telaAgencia(), telaApp(),
+  ].join("");
+  montarNavegacao();
+  ligarVideo();
+  ["site", "texto", "audio", "imagem"].forEach(ligarModulo);
+  ligarCodigo();
+  ligarTrader();
+  montarFuncoes();
+  const exemplosRapidos = ["o farol que ninguém acende", "por que o pequi tem espinho",
+    "a cidade que dorme de dia"];
+  $("#rapido-exemplos").innerHTML = exemplosRapidos.map((ex, i) =>
+    `<button type="button" class="chip" data-exemplo="${i}">${esc(ex)}</button>`).join("");
+  ligarExemplos($("#rapido-exemplos"), exemplosRapidos, $("#rapido-tema"), () => {
+    $("#video-tema").value = $("#rapido-tema").value;
+    $("#video-tema").dispatchEvent(new Event("input"));
+    irPara("video");
+    setTimeout(gerarVideo, 350);
+  });
+  $("#form-rapido").onsubmit = e => {
+    e.preventDefault();
+    const tema = $("#rapido-tema").value.trim();
+    if (!tema) { $("#rapido-tema").focus(); toast("Escreva o assunto ou toque em um exemplo."); return; }
+    $("#video-tema").value = tema;
+    $("#video-tema").dispatchEvent(new Event("input"));
+    irPara("video");
+    setTimeout(gerarVideo, 350);
+  };
+  renderInicioDepartamentos();
+  renderHistoricoInicio();
+  mostrarTela(location.hash.replace("#/", "") || "inicio");
+  carregarAgencia();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+montar();
+</script>
+</body>
+</html>

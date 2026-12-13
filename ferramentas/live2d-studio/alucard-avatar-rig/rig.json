@@ -1,0 +1,1072 @@
+{
+ "schema": 2,
+ "modelName": "Alucard (avatar do assistente, camadas)",
+ "version": "1.0.0-avatar",
+ "canvasWidth": 864,
+ "canvasHeight": 1152,
+ "headPivot": [
+  418,
+  205
+ ],
+ "neckPivot": [
+  418,
+  235
+ ],
+ "eyeLCenter": [
+  449,
+  129
+ ],
+ "eyeRCenter": [
+  391,
+  129
+ ],
+ "mouthCenter": [
+  419,
+  176
+ ],
+ "bust": false,
+ "parts": [
+  {
+   "id": "back_hair",
+   "name": "back_hair",
+   "nameZh": "back_hair",
+   "group": "hair",
+   "zIndex": 0,
+   "pivot": [
+    418,
+    120
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/back_hair.png",
+   "bounds": {
+    "x": 174,
+    "y": 105,
+    "w": 395,
+    "h": 459
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "back_hair_sheen",
+   "name": "back_hair_sheen",
+   "nameZh": "back_hair_sheen",
+   "group": "hair",
+   "zIndex": 1,
+   "pivot": [
+    418,
+    120
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/back_hair_sheen.png",
+   "bounds": {
+    "x": 269,
+    "y": 238,
+    "w": 262,
+    "h": 277
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "arm_R",
+   "name": "arm_R",
+   "nameZh": "arm_R",
+   "group": "body",
+   "zIndex": 2,
+   "pivot": [
+    300,
+    270
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/arm_R.png",
+   "bounds": {
+    "x": 190,
+    "y": 258,
+    "w": 121,
+    "h": 527
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "arm_L",
+   "name": "arm_L",
+   "nameZh": "arm_L",
+   "group": "body",
+   "zIndex": 3,
+   "pivot": [
+    545,
+    270
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/arm_L.png",
+   "bounds": {
+    "x": 520,
+    "y": 249,
+    "w": 114,
+    "h": 544
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "body_inner",
+   "name": "body_inner",
+   "nameZh": "body_inner",
+   "group": "body",
+   "zIndex": 4,
+   "pivot": [
+    418,
+    235
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/body_inner.png",
+   "bounds": {
+    "x": 258,
+    "y": 213,
+    "w": 329,
+    "h": 939
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "body_pocket",
+   "name": "body_pocket",
+   "nameZh": "body_pocket",
+   "group": "body",
+   "zIndex": 5,
+   "pivot": [
+    418,
+    235
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/body_pocket.png",
+   "bounds": {
+    "x": 337,
+    "y": 213,
+    "w": 167,
+    "h": 489
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "body_hem",
+   "name": "body_hem",
+   "nameZh": "body_hem",
+   "group": "body",
+   "zIndex": 6,
+   "pivot": [
+    418,
+    235
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/body_hem.png",
+   "bounds": {
+    "x": 153,
+    "y": 732,
+    "w": 540,
+    "h": 420
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "body_neck",
+   "name": "body_neck",
+   "nameZh": "body_neck",
+   "group": "body",
+   "zIndex": 7,
+   "pivot": [
+    418,
+    235
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/body_neck.png",
+   "bounds": {
+    "x": 378,
+    "y": 176,
+    "w": 85,
+    "h": 71
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "collar_hoodie",
+   "name": "collar_hoodie",
+   "nameZh": "collar_hoodie",
+   "group": "body",
+   "zIndex": 8,
+   "pivot": [
+    418,
+    235
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/collar_hoodie.png",
+   "bounds": {
+    "x": 272,
+    "y": 203,
+    "w": 301,
+    "h": 278
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "strap_R",
+   "name": "strap_R",
+   "nameZh": "strap_R",
+   "group": "accessory",
+   "zIndex": 9,
+   "pivot": [
+    418,
+    235
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/strap_R.png",
+   "bounds": {
+    "x": 281,
+    "y": 415,
+    "w": 81,
+    "h": 103
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "strap_L",
+   "name": "strap_L",
+   "nameZh": "strap_L",
+   "group": "accessory",
+   "zIndex": 10,
+   "pivot": [
+    418,
+    235
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/strap_L.png",
+   "bounds": {
+    "x": 484,
+    "y": 415,
+    "w": 80,
+    "h": 103
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "brooch_pendant",
+   "name": "brooch_pendant",
+   "nameZh": "brooch_pendant",
+   "group": "accessory",
+   "zIndex": 11,
+   "pivot": [
+    418,
+    235
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/brooch_pendant.png",
+   "bounds": {
+    "x": 392,
+    "y": 213,
+    "w": 57,
+    "h": 167
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "ear_R",
+   "name": "ear_R",
+   "nameZh": "ear_R",
+   "group": "head",
+   "zIndex": 12,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/ear_R.png",
+   "bounds": {
+    "x": 362,
+    "y": 121,
+    "w": 17,
+    "h": 34
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "ear_L",
+   "name": "ear_L",
+   "nameZh": "ear_L",
+   "group": "head",
+   "zIndex": 13,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/ear_L.png",
+   "bounds": {
+    "x": 465,
+    "y": 125,
+    "w": 12,
+    "h": 23
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "ear_L_earring",
+   "name": "ear_L_earring",
+   "nameZh": "ear_L_earring",
+   "group": "head",
+   "zIndex": 14,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/ear_L_earring.png",
+   "bounds": {
+    "x": 473,
+    "y": 147,
+    "w": 16,
+    "h": 129
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "face_base",
+   "name": "face_base",
+   "nameZh": "face_base",
+   "group": "head",
+   "zIndex": 15,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/face_base.png",
+   "bounds": {
+    "x": 342,
+    "y": 103,
+    "w": 156,
+    "h": 143
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "blush",
+   "name": "blush",
+   "nameZh": "blush",
+   "group": "face",
+   "zIndex": 16,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/blush.png",
+   "bounds": {
+    "x": 357,
+    "y": 129,
+    "w": 125,
+    "h": 34
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "nose",
+   "name": "nose",
+   "nameZh": "nose",
+   "group": "face",
+   "zIndex": 17,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/nose.png",
+   "bounds": {
+    "x": 414,
+    "y": 136,
+    "w": 11,
+    "h": 31
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_R_sclera",
+   "name": "eye_R_sclera",
+   "nameZh": "eye_R_sclera",
+   "group": "face",
+   "zIndex": 18,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_R_sclera.png",
+   "bounds": {
+    "x": 364,
+    "y": 119,
+    "w": 54,
+    "h": 18
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_R_iris",
+   "name": "eye_R_iris",
+   "nameZh": "eye_R_iris",
+   "group": "face",
+   "zIndex": 19,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_R_iris.png",
+   "bounds": {
+    "x": 380,
+    "y": 118,
+    "w": 21,
+    "h": 21
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_R_sclera"
+  },
+  {
+   "id": "eye_R_highlight_main",
+   "name": "eye_R_highlight_main",
+   "nameZh": "eye_R_highlight_main",
+   "group": "face",
+   "zIndex": 20,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_R_highlight_main.png",
+   "bounds": {
+    "x": 383,
+    "y": 120,
+    "w": 7,
+    "h": 7
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_R_sclera"
+  },
+  {
+   "id": "eye_R_highlight_sub",
+   "name": "eye_R_highlight_sub",
+   "nameZh": "eye_R_highlight_sub",
+   "group": "face",
+   "zIndex": 21,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_R_highlight_sub.png",
+   "bounds": {
+    "x": 393,
+    "y": 130,
+    "w": 5,
+    "h": 5
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_R_sclera"
+  },
+  {
+   "id": "eye_R_lashes_lower",
+   "name": "eye_R_lashes_lower",
+   "nameZh": "eye_R_lashes_lower",
+   "group": "face",
+   "zIndex": 22,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_R_lashes_lower.png",
+   "bounds": {
+    "x": 368,
+    "y": 132,
+    "w": 46,
+    "h": 8
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_R_lashes_upper",
+   "name": "eye_R_lashes_upper",
+   "nameZh": "eye_R_lashes_upper",
+   "group": "face",
+   "zIndex": 23,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_R_lashes_upper.png",
+   "bounds": {
+    "x": 361,
+    "y": 116,
+    "w": 60,
+    "h": 17
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_R_crease",
+   "name": "eye_R_crease",
+   "nameZh": "eye_R_crease",
+   "group": "face",
+   "zIndex": 24,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_R_crease.png",
+   "bounds": {
+    "x": 366,
+    "y": 110,
+    "w": 49,
+    "h": 7
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_R_closed",
+   "name": "eye_R_closed",
+   "nameZh": "eye_R_closed",
+   "group": "face",
+   "zIndex": 25,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_R_closed.png",
+   "bounds": {
+    "x": 365,
+    "y": 126,
+    "w": 52,
+    "h": 11
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_sclera",
+   "name": "eye_L_sclera",
+   "nameZh": "eye_L_sclera",
+   "group": "face",
+   "zIndex": 26,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_L_sclera.png",
+   "bounds": {
+    "x": 422,
+    "y": 119,
+    "w": 54,
+    "h": 18
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_iris",
+   "name": "eye_L_iris",
+   "nameZh": "eye_L_iris",
+   "group": "face",
+   "zIndex": 27,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_L_iris.png",
+   "bounds": {
+    "x": 438,
+    "y": 118,
+    "w": 21,
+    "h": 21
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_L_sclera"
+  },
+  {
+   "id": "eye_L_highlight_main",
+   "name": "eye_L_highlight_main",
+   "nameZh": "eye_L_highlight_main",
+   "group": "face",
+   "zIndex": 28,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_L_highlight_main.png",
+   "bounds": {
+    "x": 441,
+    "y": 120,
+    "w": 7,
+    "h": 7
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_L_sclera"
+  },
+  {
+   "id": "eye_L_highlight_sub",
+   "name": "eye_L_highlight_sub",
+   "nameZh": "eye_L_highlight_sub",
+   "group": "face",
+   "zIndex": 29,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_L_highlight_sub.png",
+   "bounds": {
+    "x": 451,
+    "y": 130,
+    "w": 5,
+    "h": 5
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "eye_L_sclera"
+  },
+  {
+   "id": "eye_L_lashes_lower",
+   "name": "eye_L_lashes_lower",
+   "nameZh": "eye_L_lashes_lower",
+   "group": "face",
+   "zIndex": 30,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_L_lashes_lower.png",
+   "bounds": {
+    "x": 426,
+    "y": 132,
+    "w": 46,
+    "h": 8
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_lashes_upper",
+   "name": "eye_L_lashes_upper",
+   "nameZh": "eye_L_lashes_upper",
+   "group": "face",
+   "zIndex": 31,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_L_lashes_upper.png",
+   "bounds": {
+    "x": 419,
+    "y": 116,
+    "w": 60,
+    "h": 17
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_crease",
+   "name": "eye_L_crease",
+   "nameZh": "eye_L_crease",
+   "group": "face",
+   "zIndex": 32,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_L_crease.png",
+   "bounds": {
+    "x": 424,
+    "y": 110,
+    "w": 49,
+    "h": 7
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "eye_L_closed",
+   "name": "eye_L_closed",
+   "nameZh": "eye_L_closed",
+   "group": "face",
+   "zIndex": 33,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/eye_L_closed.png",
+   "bounds": {
+    "x": 423,
+    "y": 126,
+    "w": 52,
+    "h": 11
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "mouth_cavity",
+   "name": "mouth_cavity",
+   "nameZh": "mouth_cavity",
+   "group": "face",
+   "zIndex": 34,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/mouth_cavity.png",
+   "bounds": {
+    "x": 385,
+    "y": 168,
+    "w": 72,
+    "h": 33
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "mouth_tongue",
+   "name": "mouth_tongue",
+   "nameZh": "mouth_tongue",
+   "group": "face",
+   "zIndex": 35,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/mouth_tongue.png",
+   "bounds": {
+    "x": 399,
+    "y": 184,
+    "w": 43,
+    "h": 19
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "mouth_cavity"
+  },
+  {
+   "id": "mouth_teeth",
+   "name": "mouth_teeth",
+   "nameZh": "mouth_teeth",
+   "group": "face",
+   "zIndex": 36,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/mouth_teeth.png",
+   "bounds": {
+    "x": 386,
+    "y": 168,
+    "w": 70,
+    "h": 29
+   },
+   "visible": true,
+   "opacity": 1,
+   "clipBy": "mouth_cavity"
+  },
+  {
+   "id": "mouth_lip_open",
+   "name": "mouth_lip_open",
+   "nameZh": "mouth_lip_open",
+   "group": "face",
+   "zIndex": 37,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/mouth_lip_open.png",
+   "bounds": {
+    "x": 384,
+    "y": 164,
+    "w": 73,
+    "h": 41
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "mouth_pout",
+   "name": "mouth_pout",
+   "nameZh": "mouth_pout",
+   "group": "face",
+   "zIndex": 38,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/mouth_pout.png",
+   "bounds": {
+    "x": 406,
+    "y": 170,
+    "w": 27,
+    "h": 19
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "mouth_closed",
+   "name": "mouth_closed",
+   "nameZh": "mouth_closed",
+   "group": "face",
+   "zIndex": 39,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/mouth_closed.png",
+   "bounds": {
+    "x": 400,
+    "y": 170,
+    "w": 41,
+    "h": 12
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "brow_R",
+   "name": "brow_R",
+   "nameZh": "brow_R",
+   "group": "face",
+   "zIndex": 40,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/brow_R.png",
+   "bounds": {
+    "x": 365,
+    "y": 106,
+    "w": 51,
+    "h": 10
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "brow_L",
+   "name": "brow_L",
+   "nameZh": "brow_L",
+   "group": "face",
+   "zIndex": 41,
+   "pivot": [
+    418,
+    205
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/brow_L.png",
+   "bounds": {
+    "x": 426,
+    "y": 107,
+    "w": 40,
+    "h": 9
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "hair_side_R",
+   "name": "hair_side_R",
+   "nameZh": "hair_side_R",
+   "group": "hair",
+   "zIndex": 42,
+   "pivot": [
+    418,
+    120
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/hair_side_R.png",
+   "bounds": {
+    "x": 314,
+    "y": 107,
+    "w": 59,
+    "h": 292
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "hair_side_L",
+   "name": "hair_side_L",
+   "nameZh": "hair_side_L",
+   "group": "hair",
+   "zIndex": 43,
+   "pivot": [
+    418,
+    120
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/hair_side_L.png",
+   "bounds": {
+    "x": 467,
+    "y": 108,
+    "w": 65,
+    "h": 291
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "hair_bangs",
+   "name": "hair_bangs",
+   "nameZh": "hair_bangs",
+   "group": "hair",
+   "zIndex": 44,
+   "pivot": [
+    418,
+    120
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/hair_bangs.png",
+   "bounds": {
+    "x": 227,
+    "y": 31,
+    "w": 377,
+    "h": 111
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "hair_bangs_sheen",
+   "name": "hair_bangs_sheen",
+   "nameZh": "hair_bangs_sheen",
+   "group": "hair",
+   "zIndex": 45,
+   "pivot": [
+    418,
+    120
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/hair_bangs_sheen.png",
+   "bounds": {
+    "x": 353,
+    "y": 78,
+    "w": 142,
+    "h": 8
+   },
+   "visible": true,
+   "opacity": 1
+  },
+  {
+   "id": "ahoge",
+   "name": "ahoge",
+   "nameZh": "ahoge",
+   "group": "hair",
+   "zIndex": 46,
+   "pivot": [
+    418,
+    120
+   ],
+   "meshCols": 10,
+   "meshRows": 12,
+   "src": "./characters/alucard-avatar/parts/ahoge.png",
+   "bounds": {
+    "x": 140,
+    "y": 300,
+    "w": 162,
+    "h": 188
+   },
+   "visible": true,
+   "opacity": 1
+  }
+ ]
+}

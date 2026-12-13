@@ -6,6 +6,7 @@ Biblioteca pessoal de skills do Thiago para usar no Claude (app iPhone, claude.a
 - `inventario-skills.md` — lista completa agrupada por família
 - `prompt-instalar-skills-claude.md` — prompt pronto para colar numa conversa com o Claude
 - `skills-mcp/` — servidor MCP somente leitura para o Claude ler/buscar as skills pelo conector
+- `ferramentas/` — ferramentas autorais do Thiago (código), cada uma com skill `skills/ferramenta-<nome>/`
 
 ## Como usar no Claude
 

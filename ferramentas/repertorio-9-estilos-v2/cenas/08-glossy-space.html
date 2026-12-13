@@ -1,0 +1,351 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { clamp,lerp,smooth,easeInOut,rng,rotulo,baseCSS,vinhetaCSS } from '../lib/comum.js';
+baseCSS('#05071a');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(1080,1920);
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,1080/1920,.1,300);
+const R=rng(80808);
+
+// ---------- texturas procedurais ----------
+function canvasTex(w,h,draw){
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  draw(c.getContext('2d'),w,h);
+  const tex=new THREE.CanvasTexture(c);
+  tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=4;
+  return tex;
+}
+// planeta: oceano em bandas + continentes + nuvens + calotas
+const planetTex=canvasTex(1024,512,(g,w,h)=>{
+  const og=g.createLinearGradient(0,0,0,h);
+  og.addColorStop(0,'#bfeef2');og.addColorStop(.18,'#2fb3b8');og.addColorStop(.42,'#0f86ad');
+  og.addColorStop(.62,'#0e7fae');og.addColorStop(.85,'#2aa7a0');og.addColorStop(1,'#cdeef0');
+  g.fillStyle=og;g.fillRect(0,0,w,h);
+  // bandas sutis de latitude
+  for(let i=0;i<14;i++){g.fillStyle=i%2?'rgba(255,255,255,.07)':'rgba(4,60,90,.10)';
+    g.fillRect(0,i*h/14,w,h/28);}
+  const RR=rng(4242);
+  // continentes: aglomerados de blobs com costa clara
+  const landCols=['#2f9e5f','#3fae6a','#278a52','#57bd7a','#37995e'];
+  for(let c=0;c<11;c++){
+    const cx=RR()*w, cy=h*(.2+RR()*.6), base=20+RR()*42;
+    const blobs=[];
+    for(let i=0;i<24;i++){const a=RR()*Math.PI*2,d=Math.pow(RR(),.6)*base;
+      blobs.push({x:cx+Math.cos(a)*d*1.55,y:cy+Math.sin(a)*d*.62,r:7+RR()*21,rot:RR()*3,col:landCols[(RR()*landCols.length)|0]});}
+    for(const b of blobs){g.beginPath();g.ellipse((b.x+w)%w,b.y,b.r*1.09,b.r*.79,b.rot,0,7);
+      g.fillStyle='rgba(238,226,175,.55)';g.fill();}               // costa arenosa
+    for(const b of blobs){g.beginPath();g.ellipse((b.x+w)%w,b.y,b.r,b.r*.72,b.rot,0,7);
+      g.fillStyle=b.col;g.fill();}
+    for(const b of blobs){if(RR()<.5)continue;
+      g.beginPath();g.ellipse((b.x+w)%w-b.r*.25,b.y-b.r*.2,b.r*.5,b.r*.34,b.rot,0,7);
+      g.fillStyle='rgba(18,84,46,.4)';g.fill();}                   // relevo
+  }
+  // ilhas
+  for(let i=0;i<60;i++){g.beginPath();g.ellipse(RR()*w,h*(.14+RR()*.72),3+RR()*9,2+RR()*6,0,0,7);
+    g.fillStyle=landCols[(RR()*landCols.length)|0];g.fill();}
+  // nuvens em faixas espirais
+  for(let i=0;i<130;i++){
+    const cy=RR()*h, cx=RR()*w, len=30+RR()*95;
+    g.beginPath();g.ellipse(cx,cy,len,4+RR()*8,(RR()-.5)*.22,0,7);
+    g.fillStyle=`rgba(255,255,255,${.10+RR()*.26})`;g.fill();
+  }
+  for(let i=0;i<7;i++){ // redemoinhos
+    const cx=RR()*w,cy=h*(.22+RR()*.56);
+    for(let k=0;k<3;k++){g.beginPath();g.arc(cx,cy,7+k*8,RR()*3,RR()*3+3.2);
+      g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=4;g.stroke();}
+  }
+  // calotas polares
+  const cap=g.createLinearGradient(0,0,0,58);cap.addColorStop(0,'rgba(255,255,255,.98)');cap.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=cap;g.fillRect(0,0,w,58);
+  const cap2=g.createLinearGradient(0,h,0,h-58);cap2.addColorStop(0,'rgba(255,255,255,.98)');cap2.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=cap2;g.fillRect(0,h-58,w,58);
+});
+const moonTex=canvasTex(256,256,(g,w,h)=>{
+  const mg=g.createRadialGradient(90,90,10,128,128,190);
+  mg.addColorStop(0,'#e8e4da');mg.addColorStop(1,'#9a958c');g.fillStyle=mg;g.fillRect(0,0,w,h);
+  const RR=rng(777);
+  for(let i=0;i<70;i++){const r=3+RR()*20,cx=RR()*w,cy=RR()*h;
+    g.beginPath();g.arc(cx,cy,r,0,7);g.fillStyle='rgba(110,105,98,.55)';g.fill();
+    g.beginPath();g.arc(cx-r*.3,cy-r*.3,r*.75,0,7);g.fillStyle='rgba(240,236,228,.5)';g.fill();}
+});
+const ringTex=canvasTex(512,64,(g,w,h)=>{
+  g.clearRect(0,0,w,h);
+  const bands=[[0,'rgba(190,220,235,0)'],[.08,'rgba(190,220,235,.55)'],[.2,'rgba(240,225,190,.9)'],
+    [.34,'rgba(200,180,150,.55)'],[.42,'rgba(120,110,130,.12)'],[.5,'rgba(245,235,205,.95)'],
+    [.66,'rgba(215,195,165,.7)'],[.78,'rgba(160,200,225,.5)'],[.9,'rgba(200,225,240,.28)'],[1,'rgba(200,225,240,0)']];
+  const rg=g.createLinearGradient(0,0,w,0);
+  for(const[s,c]of bands)rg.addColorStop(s,c);
+  g.fillStyle=rg;g.fillRect(0,0,w,h);
+  const RR=rng(99);
+  for(let i=0;i<900;i++){g.fillStyle=`rgba(255,255,255,${RR()*.5})`;
+    g.fillRect(RR()*w,RR()*h,1.6,1.6);}
+});
+function glowSprite(inner,outer){
+  return canvasTex(256,256,(g)=>{
+    const rg=g.createRadialGradient(128,128,2,128,128,128);
+    rg.addColorStop(0,inner);rg.addColorStop(.4,outer);rg.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=rg;g.fillRect(0,0,256,256);
+  });
+}
+const nebTexA=glowSprite('rgba(120,80,220,.55)','rgba(70,40,160,.22)');
+const nebTexB=glowSprite('rgba(40,180,200,.5)','rgba(20,90,160,.2)');
+const nebTexC=glowSprite('rgba(240,110,170,.45)','rgba(150,50,120,.18)');
+const starTex=glowSprite('rgba(255,255,255,1)','rgba(190,215,255,.35)');
+const flameTex=glowSprite('rgba(255,240,200,1)','rgba(255,140,40,.4)');
+
+// ---------- luz ----------
+const sun=new THREE.DirectionalLight(0xfff1d6,3.4); sun.position.set(14,7,10); scene.add(sun);
+scene.add(new THREE.HemisphereLight(0x8fb8ff,0x1a1430,.42));
+const rim=new THREE.DirectionalLight(0x66d9ff,1.5); rim.position.set(-12,3,-9); scene.add(rim);
+const fill=new THREE.PointLight(0xffc98a,24,60,1.8); fill.position.set(-7,-6,9); scene.add(fill);
+
+// ---------- fundo: nebulosas + estrelas assadas numa textura ----------
+scene.background=canvasTex(1080,1920,(g,w,h)=>{
+  const bg=g.createLinearGradient(0,0,0,h);
+  bg.addColorStop(0,'#070a26');bg.addColorStop(.5,'#05071c');bg.addColorStop(1,'#03040f');
+  g.fillStyle=bg;g.fillRect(0,0,w,h);
+  const blob=(cx,cy,r,col)=>{const rg=g.createRadialGradient(cx,cy,0,cx,cy,r);
+    rg.addColorStop(0,col);rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;
+    g.fillRect(cx-r,cy-r,r*2,r*2);};
+  blob(180,340,560,'rgba(110,70,210,.34)'); blob(920,1500,620,'rgba(30,140,190,.30)');
+  blob(940,300,460,'rgba(220,90,160,.22)'); blob(120,1620,520,'rgba(40,110,180,.24)');
+  blob(540,900,760,'rgba(70,50,160,.16)');
+  const RR=rng(31337);
+  for(let i=0;i<900;i++){const a=.25+RR()*.75;
+    g.beginPath();g.arc(RR()*w,RR()*h,.6+RR()*1.7,0,7);
+    g.fillStyle=`rgba(${200+RR()*55|0},${215+RR()*40|0},255,${a})`;g.fill();}
+});
+
+// ---------- estrelas em camadas ----------
+const starLayers=[];
+for(let L=0;L<3;L++){
+  const n=[380,240,120][L], pos=new Float32Array(n*3), col=new Float32Array(n*3);
+  const cTint=[new THREE.Color(0xbfd4ff),new THREE.Color(0xffffff),new THREE.Color(0xffe6bb)][L];
+  for(let i=0;i<n;i++){
+    const a=R()*Math.PI*2, rad=26+R()*46, y=(R()-.5)*72;
+    pos.set([Math.cos(a)*rad,y,Math.sin(a)*rad-16],i*3);
+    const c=cTint.clone().offsetHSL((R()-.5)*.05,0,(R()-.5)*.25);
+    col.set([c.r,c.g,c.b],i*3);
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const mat=new THREE.PointsMaterial({size:[.3,.42,.6][L],map:starTex,transparent:true,
+    depthWrite:false,vertexColors:true,blending:THREE.AdditiveBlending,sizeAttenuation:true});
+  const pts=new THREE.Points(geo,mat); scene.add(pts);
+  starLayers.push({pts,mat,ph:L*2.1,base:[.75,.9,1][L]});
+}
+// estrelas cadentes ocasionais (determinísticas)
+const shooters=[];
+for(let i=0;i<3;i++){
+  const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(-2.6,.9,0)]);
+  const mat=new THREE.LineBasicMaterial({color:0xcfe6ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending});
+  const line=new THREE.Line(geo,mat); scene.add(line);
+  shooters.push({line,mat,off:i*.37,x0:-9+i*8,y0:11-i*3.5});
+}
+
+// ---------- planeta glossy ----------
+const planetGroup=new THREE.Group(); planetGroup.position.set(-.3,-.85,0); scene.add(planetGroup);
+const planet=new THREE.Mesh(new THREE.SphereGeometry(3.35,56,40),
+  new THREE.MeshStandardMaterial({map:planetTex,roughness:.3,metalness:.05,
+    emissive:0x0a2e3a,emissiveIntensity:.35}));
+planet.rotation.z=.16; planetGroup.add(planet);
+// atmosfera: casca fresnel
+const atmo=new THREE.Mesh(new THREE.SphereGeometry(3.62,48,32),new THREE.ShaderMaterial({
+  transparent:true,depthWrite:false,side:THREE.BackSide,blending:THREE.AdditiveBlending,
+  uniforms:{c:{value:new THREE.Color(0x4fc8e8)}},
+  vertexShader:`varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec3 vN;uniform vec3 c;
+    void main(){float i=pow(.72-dot(vN,vec3(0.,0.,1.)),3.2);
+    gl_FragColor=vec4(c,1.)*i*.8;}`
+}));
+planetGroup.add(atmo);
+// halo sprite atrás
+const halo={material:{opacity:.85}}; // (halo assado no fundo; rim vem da atmosfera)
+
+// anéis com faixas alfa (UV radial corrigido)
+function makeRing(inner,outer){
+  const geo=new THREE.RingGeometry(inner,outer,160,1);
+  const pos=geo.attributes.position, uv=geo.attributes.uv, v=new THREE.Vector3();
+  for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i);
+    uv.setXY(i,(v.length()-inner)/(outer-inner),.5);}
+  const mat=new THREE.MeshStandardMaterial({map:ringTex,transparent:true,side:THREE.DoubleSide,
+    roughness:.45,metalness:.08,depthWrite:false,emissive:0x2a3448,emissiveIntensity:.35});
+  return new THREE.Mesh(geo,mat);
+}
+const rings=makeRing(4.1,6.35);
+rings.rotation.x=-Math.PI/2+.42; rings.rotation.y=.10;
+planetGroup.add(rings);
+const rings2=makeRing(6.5,7.05);
+rings2.rotation.copy(rings.rotation); rings2.material.opacity=.5;
+planetGroup.add(rings2);
+// pedrinhas orbitando nos anéis
+const rockGeo=new THREE.IcosahedronGeometry(.05,0);
+const rockMat=new THREE.MeshStandardMaterial({color:0xcbbfa8,roughness:.6,flatShading:true});
+const rocks=new THREE.InstancedMesh(rockGeo,rockMat,130);
+const rockData=[];for(let i=0;i<130;i++)rockData.push({r:4.35+R()*1.85,a:R()*Math.PI*2,s:.45+R()*1.0,sp:.5+R()*.8});
+planetGroup.add(rocks);
+
+// ---------- luas ----------
+function moon(rad,tex,tint){
+  const m=new THREE.Mesh(new THREE.SphereGeometry(rad,32,24),
+    new THREE.MeshStandardMaterial({map:tex,color:tint,roughness:.42,metalness:.05}));
+  scene.add(m); return m;
+}
+const moon1=moon(.78,moonTex,0xffffff);
+const moon2=moon(.44,moonTex,0xffd9c2);
+const moon3=moon(.30,moonTex,0xbfe0ff);
+// mini planeta distante com anelzinho
+const farPlanet=new THREE.Group();
+const fp=new THREE.Mesh(new THREE.SphereGeometry(.85,32,24),
+  new THREE.MeshStandardMaterial({color:0xb58ae0,roughness:.32,metalness:.05}));
+farPlanet.add(fp);
+const fpRing=makeRing(1.1,1.75); fpRing.rotation.x=-Math.PI/2+.5; farPlanet.add(fpRing);
+farPlanet.position.set(-5.6,8.6,-14); scene.add(farPlanet);
+
+// ---------- foguete detalhado ----------
+const rocket=new THREE.Group(); rocket.scale.setScalar(1.18); scene.add(rocket);
+const gloss=(color,rough=.22)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:.12});
+{
+  const body=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.95,10,28),gloss(0xf4f6fa)); rocket.add(body);
+  const nose=new THREE.Mesh(new THREE.ConeGeometry(.34,.62,28),gloss(0xe94f37,.18));
+  nose.position.y=.98; rocket.add(nose);
+  const band=new THREE.Mesh(new THREE.CylinderGeometry(.355,.355,.2,28),gloss(0xe94f37,.2));
+  band.position.y=-.42; rocket.add(band);
+  const band2=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.1,28),gloss(0xffc94d,.2));
+  band2.position.y=.42; rocket.add(band2);
+  // janela glossy com aro
+  const winRing=new THREE.Mesh(new THREE.TorusGeometry(.17,.045,14,32),gloss(0xffc94d,.18));
+  winRing.position.set(0,.28,.31); rocket.add(winRing);
+  const win=new THREE.Mesh(new THREE.SphereGeometry(.165,28,18),
+    new THREE.MeshStandardMaterial({color:0x9fe0f2,roughness:.08,metalness:.15,
+      emissive:0x2a6a8a,emissiveIntensity:.7}));
+  win.scale.set(1,1,.45); win.position.set(0,.28,.30); rocket.add(win);
+  const winGlint=new THREE.Mesh(new THREE.CircleGeometry(.05,16),
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9}));
+  winGlint.position.set(-.06,.36,.335); rocket.add(winGlint);
+  // barbatanas
+  for(let i=0;i<3;i++){
+    const a=i/3*Math.PI*2+.5;
+    const finShape=new THREE.Shape();
+    finShape.moveTo(0,0);finShape.quadraticCurveTo(.34,-.1,.4,-.55);finShape.lineTo(.06,-.62);finShape.lineTo(0,-.2);finShape.closePath();
+    const fin=new THREE.Mesh(new THREE.ExtrudeGeometry(finShape,{depth:.07,bevelEnabled:true,bevelSize:.02,bevelThickness:.02}),
+      gloss(0xe94f37,.25));
+    fin.position.set(Math.cos(a)*.3,-.28,Math.sin(a)*.3);
+    fin.rotation.y=-a+Math.PI/2; rocket.add(fin);
+  }
+  // bocal
+  const nozzle=new THREE.Mesh(new THREE.CylinderGeometry(.17,.3,.34,24,1,true),gloss(0x8a93a6,.3));
+  nozzle.position.y=-.86; rocket.add(nozzle);
+}
+// chama (cone aditivo + sprite)
+const flame=new THREE.Mesh(new THREE.ConeGeometry(.21,.82,24,1,true),
+  new THREE.MeshBasicMaterial({color:0xff7a1f,transparent:true,opacity:.62,
+    blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+flame.rotation.x=Math.PI; flame.position.y=-1.34; rocket.add(flame);
+const flameCore=new THREE.Mesh(new THREE.ConeGeometry(.11,.55,20,1,true),
+  new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:.8,
+    blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+flameCore.rotation.x=Math.PI; flameCore.position.y=-1.2; rocket.add(flameCore);
+const flameGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:flameTex,transparent:true,
+  depthWrite:false,blending:THREE.AdditiveBlending,opacity:.9}));
+flameGlow.scale.set(1.15,1.15,1); flameGlow.position.y=-1.25; rocket.add(flameGlow);
+const rocketLight=new THREE.PointLight(0xffa63d,26,12,1.9); rocketLight.position.y=-1.3; rocket.add(rocketLight);
+
+// trilha de partículas (posições derivadas do passado da órbita)
+const TRAIL=150, trailPos=new Float32Array(TRAIL*3), trailCol=new Float32Array(TRAIL*3);
+const trailGeo=new THREE.BufferGeometry();
+trailGeo.setAttribute('position',new THREE.BufferAttribute(trailPos,3));
+trailGeo.setAttribute('color',new THREE.BufferAttribute(trailCol,3));
+const trail=new THREE.Points(trailGeo,new THREE.PointsMaterial({size:.42,map:starTex,transparent:true,
+  depthWrite:false,vertexColors:true,blending:THREE.AdditiveBlending}));
+scene.add(trail);
+const trailSeed=[];for(let i=0;i<TRAIL;i++)trailSeed.push({a:R()*Math.PI*2,d:R()*.3});
+
+function rocketPos(t,out){
+  // arco de passagem à frente dos anéis, subindo da esquerda para a direita
+  const u=t/5.6;
+  out.set(-7.6+15.2*u, -5.6+3.1*Math.sin(clamp(u,0,1)*Math.PI)+u*1.1, 4.6-Math.sin(clamp(u,0,1)*Math.PI)*.7);
+  return out;
+}
+const _p=new THREE.Vector3(),_p2=new THREE.Vector3(),_m=new THREE.Matrix4(),
+      _q=new THREE.Quaternion(),_s=new THREE.Vector3(),_up=new THREE.Vector3(0,1,0),_dir=new THREE.Vector3();
+
+rotulo('8/9','GLOSSY SPACE','planeta com anéis · three.js');
+vinhetaCSS(.34);
+window.DURATION=5.6;
+window.seek=(t)=>{
+  const p=easeInOut(clamp(t/5.6,0,1));
+  // planeta gira devagar, grupo flutua
+  planet.rotation.y=t*.14;
+  planetGroup.position.y=-.85+Math.sin(t*.8)*.12;
+  planetGroup.rotation.z=Math.sin(t*.5)*.015;
+  halo.material.opacity=.75+.18*Math.sin(t*1.7);
+  // pedrinhas dos anéis orbitam no plano dos anéis
+  const tiltQ=new THREE.Quaternion().setFromEuler(new THREE.Euler(rings.rotation.x,rings.rotation.y,0));
+  for(let i=0;i<rockData.length;i++){
+    const d=rockData[i], a=d.a+t*.09*d.sp*(5.4/d.r);
+    _p.set(Math.cos(a)*d.r,Math.sin(a)*d.r,0).applyQuaternion(tiltQ);
+    _q.setFromAxisAngle(_up,a*2+t);
+    _s.setScalar(d.s); _m.compose(_p,_q,_s);
+    rocks.setMatrixAt(i,_m);
+  }
+  rocks.instanceMatrix.needsUpdate=true;
+  // luas em órbitas próprias
+  moon1.position.set(3.55+Math.sin(t*.22)*.5, 5.9+Math.cos(t*.3)*.35, -4.5);
+  moon1.rotation.y=t*.1;
+  moon2.position.set(-3.9+Math.cos(t*.26)*.45, -5.6+Math.sin(t*.34)*.3, -3.5);
+  moon2.rotation.y=-t*.13;
+  moon3.position.set(-4.15+Math.sin(t*.3+2)*.4, 3.4+Math.cos(t*.42)*.3, -5.5);
+  farPlanet.rotation.y=t*.08;
+  farPlanet.position.y=8.6+Math.sin(t*.55)*.22;
+  // foguete: posição + orientação pela tangente
+  rocketPos(t,_p); rocketPos(t+.06,_p2);
+  rocket.position.copy(_p);
+  _dir.subVectors(_p2,_p).normalize();
+  rocket.quaternion.setFromUnitVectors(_up,_dir);
+  rocket.rotateY(Math.sin(t*1.4)*.14);
+  const flick=.88+.2*Math.sin(t*31)+.1*Math.sin(t*47+1.3);
+  flame.scale.set(flick,1.15*flick,flick);
+  flameCore.scale.set(flick,1.1*flick,flick);
+  flameGlow.material.opacity=.5+.18*Math.sin(t*29);
+  rocketLight.intensity=11+4*Math.sin(t*33);
+  // trilha: amostras do passado recente + dispersão
+  for(let i=0;i<TRAIL;i++){
+    const back=i/TRAIL*.85;
+    rocketPos(t-back,_p2);
+    const sd=trailSeed[i], spread=sd.d*(0.3+back*2.4);
+    trailPos[i*3]=_p2.x+Math.cos(sd.a+t*2)*spread;
+    trailPos[i*3+1]=_p2.y+Math.sin(sd.a+t*2)*spread-back*.55;
+    trailPos[i*3+2]=_p2.z+Math.sin(sd.a*2)*spread*.6;
+    const fade=Math.pow(1-i/TRAIL,1.6);
+    trailCol[i*3]=fade*1.0; trailCol[i*3+1]=fade*.62; trailCol[i*3+2]=fade*.3;
+  }
+  trailGeo.attributes.position.needsUpdate=true;
+  trailGeo.attributes.color.needsUpdate=true;
+  // estrelas piscando + parallax por camada
+  for(const L of starLayers){
+    L.mat.opacity=L.base*(.72+.28*Math.sin(t*2.2+L.ph));
+    L.pts.rotation.y=t*.004*(1+L.ph);
+  }
+  for(const sh of shooters){
+    const ph=((t*.22+sh.off)%1);
+    const on=ph<.16?Math.sin(ph/.16*Math.PI):0;
+    sh.mat.opacity=on*.9;
+    sh.line.position.set(sh.x0+ph*46,sh.y0-ph*15,-20);
+  }
+  // câmera: dolly-in + órbita lenta
+  const ang=lerp(-.09,.11,p), dist=lerp(23.8,20.4,p);
+  cam.position.set(Math.sin(ang)*dist, lerp(1.2,2.4,p)+Math.sin(t*.6)*.14, Math.cos(ang)*dist);
+  cam.lookAt(-.25,.1,0);
+  renderer.render(scene,cam);
+};
+window.seek(0); window.__ready=true;
+</script></body></html>

@@ -1,0 +1,1072 @@
+{
+  "schema": 2,
+  "modelName": "Alucard (versao anime, original nosso)",
+  "version": "1.0.0-alucard",
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "headPivot": [
+    432,
+    537.24
+  ],
+  "neckPivot": [
+    432,
+    586.2
+  ],
+  "eyeLCenter": [
+    494.56,
+    355
+  ],
+  "eyeRCenter": [
+    369.44,
+    355
+  ],
+  "mouthCenter": [
+    432,
+    469.24
+  ],
+  "bust": false,
+  "parts": [
+    {
+      "id": "back_hair",
+      "name": "Back Hair",
+      "nameZh": "Back Hair",
+      "group": "hair",
+      "zIndex": 0,
+      "pivot": [
+        432.0,
+        178.2
+      ],
+      "meshCols": 14,
+      "meshRows": 16,
+      "src": "./characters/alucard/parts/back_hair.png",
+      "bounds": {
+        "x": 263,
+        "y": 155,
+        "w": 346,
+        "h": 759
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "back_hair_sheen",
+      "name": "Back Hair Sheen",
+      "nameZh": "Back Hair Sheen",
+      "group": "hair",
+      "zIndex": 1,
+      "pivot": [
+        432.0,
+        178.2
+      ],
+      "meshCols": 10,
+      "meshRows": 14,
+      "src": "./characters/alucard/parts/back_hair_sheen.png",
+      "bounds": {
+        "x": 271,
+        "y": 190,
+        "w": 322,
+        "h": 544
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_R",
+      "name": "Right Arm & Sleeve",
+      "nameZh": "Right Arm & Sleeve",
+      "group": "body",
+      "zIndex": 2,
+      "pivot": [
+        228.0,
+        674.6
+      ],
+      "meshCols": 8,
+      "meshRows": 16,
+      "src": "./characters/alucard/parts/arm_R.png",
+      "bounds": {
+        "x": 134,
+        "y": 664,
+        "w": 147,
+        "h": 459
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "arm_L",
+      "name": "Left Arm & Sleeve",
+      "nameZh": "Left Arm & Sleeve",
+      "group": "body",
+      "zIndex": 3,
+      "pivot": [
+        636.0,
+        674.6
+      ],
+      "meshCols": 8,
+      "meshRows": 16,
+      "src": "./characters/alucard/parts/arm_L.png",
+      "bounds": {
+        "x": 583,
+        "y": 664,
+        "w": 147,
+        "h": 459
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_inner",
+      "name": "Long Coat Torso",
+      "nameZh": "Long Coat Torso",
+      "group": "body",
+      "zIndex": 4,
+      "pivot": [
+        432.0,
+        627.0
+      ],
+      "meshCols": 14,
+      "meshRows": 18,
+      "src": "./characters/alucard/parts/body_inner.png",
+      "bounds": {
+        "x": 210,
+        "y": 589,
+        "w": 444,
+        "h": 560
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_pocket",
+      "name": "Shirt & Vest",
+      "nameZh": "Shirt & Vest",
+      "group": "body",
+      "zIndex": 5,
+      "pivot": [
+        432.0,
+        647.4
+      ],
+      "meshCols": 10,
+      "meshRows": 10,
+      "src": "./characters/alucard/parts/body_pocket.png",
+      "bounds": {
+        "x": 369,
+        "y": 643,
+        "w": 126,
+        "h": 165
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_hem",
+      "name": "Coat Hem Trim",
+      "nameZh": "Coat Hem Trim",
+      "group": "body",
+      "zIndex": 6,
+      "pivot": [
+        432.0,
+        1115.24
+      ],
+      "meshCols": 12,
+      "meshRows": 2,
+      "src": "./characters/alucard/parts/body_hem.png",
+      "bounds": {
+        "x": 211,
+        "y": 1100,
+        "w": 442,
+        "h": 31
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "body_neck",
+      "name": "Neck",
+      "nameZh": "Neck",
+      "group": "body",
+      "zIndex": 7,
+      "pivot": [
+        432.0,
+        531.8
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/alucard/parts/body_neck.png",
+      "bounds": {
+        "x": 395,
+        "y": 496,
+        "w": 74,
+        "h": 105
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "collar_hoodie",
+      "name": "High Coat Collar",
+      "nameZh": "High Coat Collar",
+      "group": "body",
+      "zIndex": 8,
+      "pivot": [
+        432.0,
+        579.4
+      ],
+      "meshCols": 12,
+      "meshRows": 10,
+      "src": "./characters/alucard/parts/collar_hoodie.png",
+      "bounds": {
+        "x": 268,
+        "y": 497,
+        "w": 328,
+        "h": 189
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_R",
+      "name": "Right Vest Chain",
+      "nameZh": "Right Vest Chain",
+      "group": "accessory",
+      "zIndex": 9,
+      "pivot": [
+        384.4,
+        708.6
+      ],
+      "meshCols": 4,
+      "meshRows": 12,
+      "src": "./characters/alucard/parts/strap_R.png",
+      "bounds": {
+        "x": 361,
+        "y": 702,
+        "w": 36,
+        "h": 190
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "strap_L",
+      "name": "Left Vest Chain",
+      "nameZh": "Left Vest Chain",
+      "group": "accessory",
+      "zIndex": 10,
+      "pivot": [
+        479.6,
+        708.6
+      ],
+      "meshCols": 4,
+      "meshRows": 12,
+      "src": "./characters/alucard/parts/strap_L.png",
+      "bounds": {
+        "x": 467,
+        "y": 702,
+        "w": 36,
+        "h": 190
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brooch_pendant",
+      "name": "Cravat & Red Gem",
+      "nameZh": "Cravat & Red Gem",
+      "group": "accessory",
+      "zIndex": 11,
+      "pivot": [
+        432.0,
+        637.2
+      ],
+      "meshCols": 6,
+      "meshRows": 10,
+      "src": "./characters/alucard/parts/brooch_pendant.png",
+      "bounds": {
+        "x": 401,
+        "y": 632,
+        "w": 62,
+        "h": 119
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_R",
+      "name": "Right Ear",
+      "nameZh": "Right Ear",
+      "group": "head",
+      "zIndex": 12,
+      "pivot": [
+        317.76,
+        368.6
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/alucard/parts/ear_R.png",
+      "bounds": {
+        "x": 276,
+        "y": 335,
+        "w": 59,
+        "h": 78
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L",
+      "name": "Left Ear",
+      "nameZh": "Left Ear",
+      "group": "head",
+      "zIndex": 13,
+      "pivot": [
+        546.24,
+        368.6
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/alucard/parts/ear_L.png",
+      "bounds": {
+        "x": 529,
+        "y": 335,
+        "w": 59,
+        "h": 78
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ear_L_earring",
+      "name": "Red Drop Earring",
+      "nameZh": "Red Drop Earring",
+      "group": "accessory",
+      "zIndex": 14,
+      "pivot": [
+        570.72,
+        401.24
+      ],
+      "meshCols": 4,
+      "meshRows": 6,
+      "src": "./characters/alucard/parts/ear_L_earring.png",
+      "bounds": {
+        "x": 554,
+        "y": 396,
+        "w": 33,
+        "h": 79
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "face_base",
+      "name": "Face Base",
+      "nameZh": "Face Base",
+      "group": "head",
+      "zIndex": 15,
+      "pivot": [
+        432.0,
+        537.24
+      ],
+      "meshCols": 14,
+      "meshRows": 14,
+      "src": "./characters/alucard/parts/face_base.png",
+      "bounds": {
+        "x": 315,
+        "y": 154,
+        "w": 234,
+        "h": 381
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "blush",
+      "name": "Blush",
+      "nameZh": "Blush",
+      "group": "face",
+      "zIndex": 16,
+      "pivot": [
+        432.0,
+        428.44
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/alucard/parts/blush.png",
+      "bounds": {
+        "x": 320,
+        "y": 412,
+        "w": 224,
+        "h": 33
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "nose",
+      "name": "Nose",
+      "nameZh": "Nose",
+      "group": "face",
+      "zIndex": 17,
+      "pivot": [
+        432.0,
+        412.12
+      ],
+      "meshCols": 2,
+      "meshRows": 2,
+      "src": "./characters/alucard/parts/nose.png",
+      "bounds": {
+        "x": 425,
+        "y": 393,
+        "w": 20,
+        "h": 40
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_sclera",
+      "name": "R Sclera",
+      "nameZh": "R Sclera",
+      "group": "face",
+      "zIndex": 18,
+      "pivot": [
+        369.44,
+        355.0
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/alucard/parts/eye_R_sclera.png",
+      "bounds": {
+        "x": 328,
+        "y": 333,
+        "w": 81,
+        "h": 40
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_iris",
+      "name": "R Red Iris & Pupil",
+      "nameZh": "R Red Iris & Pupil",
+      "group": "face",
+      "zIndex": 19,
+      "pivot": [
+        369.44,
+        355.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/alucard/parts/eye_R_iris.png",
+      "bounds": {
+        "x": 344,
+        "y": 326,
+        "w": 51,
+        "h": 56
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "name": "R Main Highlight",
+      "nameZh": "R Main Highlight",
+      "group": "face",
+      "zIndex": 20,
+      "pivot": [
+        369.44,
+        355.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/alucard/parts/eye_R_highlight_main.png",
+      "bounds": {
+        "x": 352,
+        "y": 334,
+        "w": 21,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "name": "R Sub Highlight",
+      "nameZh": "R Sub Highlight",
+      "group": "face",
+      "zIndex": 21,
+      "pivot": [
+        369.44,
+        355.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/alucard/parts/eye_R_highlight_sub.png",
+      "bounds": {
+        "x": 369,
+        "y": 356,
+        "w": 17,
+        "h": 17
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_R_sclera"
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "name": "R Lower Lash",
+      "nameZh": "R Lower Lash",
+      "group": "face",
+      "zIndex": 22,
+      "pivot": [
+        369.44,
+        355.0
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/alucard/parts/eye_R_lashes_lower.png",
+      "bounds": {
+        "x": 329,
+        "y": 352,
+        "w": 80,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "name": "R Upper Lash",
+      "nameZh": "R Upper Lash",
+      "group": "face",
+      "zIndex": 23,
+      "pivot": [
+        369.44,
+        355.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/alucard/parts/eye_R_lashes_upper.png",
+      "bounds": {
+        "x": 312,
+        "y": 325,
+        "w": 105,
+        "h": 41
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_crease",
+      "name": "R Eyelid Crease",
+      "nameZh": "R Eyelid Crease",
+      "group": "face",
+      "zIndex": 24,
+      "pivot": [
+        369.44,
+        355.0
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/alucard/parts/eye_R_crease.png",
+      "bounds": {
+        "x": 332,
+        "y": 321,
+        "w": 74,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_R_closed",
+      "name": "R Closed Eye",
+      "nameZh": "R Closed Eye",
+      "group": "face",
+      "zIndex": 25,
+      "pivot": [
+        369.44,
+        355.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/alucard/parts/eye_R_closed.png",
+      "bounds": {
+        "x": 324,
+        "y": 337,
+        "w": 89,
+        "h": 25
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_sclera",
+      "name": "L Sclera",
+      "nameZh": "L Sclera",
+      "group": "face",
+      "zIndex": 26,
+      "pivot": [
+        494.56,
+        355.0
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/alucard/parts/eye_L_sclera.png",
+      "bounds": {
+        "x": 455,
+        "y": 333,
+        "w": 81,
+        "h": 40
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_iris",
+      "name": "L Red Iris & Pupil",
+      "nameZh": "L Red Iris & Pupil",
+      "group": "face",
+      "zIndex": 27,
+      "pivot": [
+        494.56,
+        355.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/alucard/parts/eye_L_iris.png",
+      "bounds": {
+        "x": 469,
+        "y": 326,
+        "w": 51,
+        "h": 56
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "name": "L Main Highlight",
+      "nameZh": "L Main Highlight",
+      "group": "face",
+      "zIndex": 28,
+      "pivot": [
+        494.56,
+        355.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/alucard/parts/eye_L_highlight_main.png",
+      "bounds": {
+        "x": 477,
+        "y": 334,
+        "w": 21,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "name": "L Sub Highlight",
+      "nameZh": "L Sub Highlight",
+      "group": "face",
+      "zIndex": 29,
+      "pivot": [
+        494.56,
+        355.0
+      ],
+      "meshCols": 4,
+      "meshRows": 4,
+      "src": "./characters/alucard/parts/eye_L_highlight_sub.png",
+      "bounds": {
+        "x": 494,
+        "y": 356,
+        "w": 17,
+        "h": 17
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "eye_L_sclera"
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "name": "L Lower Lash",
+      "nameZh": "L Lower Lash",
+      "group": "face",
+      "zIndex": 30,
+      "pivot": [
+        494.56,
+        355.0
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/alucard/parts/eye_L_lashes_lower.png",
+      "bounds": {
+        "x": 455,
+        "y": 352,
+        "w": 80,
+        "h": 22
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "name": "L Upper Lash",
+      "nameZh": "L Upper Lash",
+      "group": "face",
+      "zIndex": 31,
+      "pivot": [
+        494.56,
+        355.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/alucard/parts/eye_L_lashes_upper.png",
+      "bounds": {
+        "x": 447,
+        "y": 326,
+        "w": 105,
+        "h": 40
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_crease",
+      "name": "L Eyelid Crease",
+      "nameZh": "L Eyelid Crease",
+      "group": "face",
+      "zIndex": 32,
+      "pivot": [
+        494.56,
+        355.0
+      ],
+      "meshCols": 6,
+      "meshRows": 2,
+      "src": "./characters/alucard/parts/eye_L_crease.png",
+      "bounds": {
+        "x": 458,
+        "y": 321,
+        "w": 74,
+        "h": 20
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "eye_L_closed",
+      "name": "L Closed Eye",
+      "nameZh": "L Closed Eye",
+      "group": "face",
+      "zIndex": 33,
+      "pivot": [
+        494.56,
+        355.0
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/alucard/parts/eye_L_closed.png",
+      "bounds": {
+        "x": 451,
+        "y": 337,
+        "w": 89,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "Mouth Cavity",
+      "nameZh": "Mouth Cavity",
+      "group": "face",
+      "zIndex": 34,
+      "pivot": [
+        432.0,
+        469.24
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/alucard/parts/mouth_cavity.png",
+      "bounds": {
+        "x": 396,
+        "y": 441,
+        "w": 72,
+        "h": 56
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_tongue",
+      "name": "Tongue",
+      "nameZh": "Tongue",
+      "group": "face",
+      "zIndex": 35,
+      "pivot": [
+        432.0,
+        469.24
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/alucard/parts/mouth_tongue.png",
+      "bounds": {
+        "x": 411,
+        "y": 468,
+        "w": 42,
+        "h": 30
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_teeth",
+      "name": "Upper Teeth & Fangs",
+      "nameZh": "Upper Teeth & Fangs",
+      "group": "face",
+      "zIndex": 36,
+      "pivot": [
+        432.0,
+        469.24
+      ],
+      "meshCols": 6,
+      "meshRows": 4,
+      "src": "./characters/alucard/parts/mouth_teeth.png",
+      "bounds": {
+        "x": 407,
+        "y": 443,
+        "w": 50,
+        "h": 39
+      },
+      "visible": true,
+      "opacity": 1,
+      "clipBy": "mouth_cavity"
+    },
+    {
+      "id": "mouth_lip_open",
+      "name": "Open Lip Outline",
+      "nameZh": "Open Lip Outline",
+      "group": "face",
+      "zIndex": 37,
+      "pivot": [
+        432.0,
+        469.24
+      ],
+      "meshCols": 8,
+      "meshRows": 6,
+      "src": "./characters/alucard/parts/mouth_lip_open.png",
+      "bounds": {
+        "x": 396,
+        "y": 441,
+        "w": 72,
+        "h": 56
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_pout",
+      "name": "Rounded Pout O/U",
+      "nameZh": "Rounded Pout O/U",
+      "group": "face",
+      "zIndex": 38,
+      "pivot": [
+        432.0,
+        469.24
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/alucard/parts/mouth_pout.png",
+      "bounds": {
+        "x": 414,
+        "y": 448,
+        "w": 36,
+        "h": 42
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "mouth_closed",
+      "name": "Closed Smile",
+      "nameZh": "Closed Smile",
+      "group": "face",
+      "zIndex": 39,
+      "pivot": [
+        432.0,
+        469.24
+      ],
+      "meshCols": 8,
+      "meshRows": 4,
+      "src": "./characters/alucard/parts/mouth_closed.png",
+      "bounds": {
+        "x": 395,
+        "y": 452,
+        "w": 77,
+        "h": 37
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_R",
+      "name": "R Eyebrow",
+      "nameZh": "R Eyebrow",
+      "group": "face",
+      "zIndex": 40,
+      "pivot": [
+        369.44,
+        295.16
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/alucard/parts/brow_R.png",
+      "bounds": {
+        "x": 323,
+        "y": 286,
+        "w": 89,
+        "h": 25
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "brow_L",
+      "name": "L Eyebrow",
+      "nameZh": "L Eyebrow",
+      "group": "face",
+      "zIndex": 41,
+      "pivot": [
+        494.56,
+        295.16
+      ],
+      "meshCols": 8,
+      "meshRows": 2,
+      "src": "./characters/alucard/parts/brow_L.png",
+      "bounds": {
+        "x": 452,
+        "y": 285,
+        "w": 89,
+        "h": 26
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_R",
+      "name": "Right Side Hair",
+      "nameZh": "Right Side Hair",
+      "group": "hair",
+      "zIndex": 42,
+      "pivot": [
+        309.6,
+        219.0
+      ],
+      "meshCols": 8,
+      "meshRows": 16,
+      "src": "./characters/alucard/parts/hair_side_R.png",
+      "bounds": {
+        "x": 299,
+        "y": 204,
+        "w": 50,
+        "h": 617
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_side_L",
+      "name": "Left Side Hair",
+      "nameZh": "Left Side Hair",
+      "group": "hair",
+      "zIndex": 43,
+      "pivot": [
+        554.4,
+        219.0
+      ],
+      "meshCols": 8,
+      "meshRows": 16,
+      "src": "./characters/alucard/parts/hair_side_L.png",
+      "bounds": {
+        "x": 515,
+        "y": 204,
+        "w": 50,
+        "h": 617
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs",
+      "name": "Bangs & Wide-Brim Hat",
+      "nameZh": "Bangs & Wide-Brim Hat",
+      "group": "hair",
+      "zIndex": 44,
+      "pivot": [
+        432.0,
+        130.6
+      ],
+      "meshCols": 14,
+      "meshRows": 12,
+      "src": "./characters/alucard/parts/hair_bangs.png",
+      "bounds": {
+        "x": 223,
+        "y": 2,
+        "w": 418,
+        "h": 302
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "hair_bangs_sheen",
+      "name": "Hat Band & Sheen",
+      "nameZh": "Hat Band & Sheen",
+      "group": "hair",
+      "zIndex": 45,
+      "pivot": [
+        432.0,
+        130.6
+      ],
+      "meshCols": 12,
+      "meshRows": 6,
+      "src": "./characters/alucard/parts/hair_bangs_sheen.png",
+      "bounds": {
+        "x": 309,
+        "y": 114,
+        "w": 239,
+        "h": 44
+      },
+      "visible": true,
+      "opacity": 1
+    },
+    {
+      "id": "ahoge",
+      "name": "Loose Strand",
+      "nameZh": "Loose Strand",
+      "group": "hair",
+      "zIndex": 46,
+      "pivot": [
+        404.8,
+        151.0
+      ],
+      "meshCols": 6,
+      "meshRows": 6,
+      "src": "./characters/alucard/parts/ahoge.png",
+      "bounds": {
+        "x": 313,
+        "y": 109,
+        "w": 102,
+        "h": 53
+      },
+      "visible": true,
+      "opacity": 1
+    }
+  ]
+}
