@@ -1,0 +1,7 @@
+name: "canary-watch"
+title: "canary-watch"
+description: >-
+  Monitors and verifies deployed URLs after releases by checking HTTP endpoints, SSE streams, static assets, console errors, and performance regressions after deploys, merges, or dependency upgrades. Smoke, canary, and post-deploy verification.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

@@ -1,0 +1,6 @@
+name: "caveman-discover"
+title: "caveman-discover"
+description: "Find and label every LLM workflow in the repository so Caveman Cloud groups spend by workflow instead of one bucket. Use for \"discover workflows\" or breaking LLM spend down by workflow."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/juliusbrussee/caveman"

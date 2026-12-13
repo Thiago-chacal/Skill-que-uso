@@ -1,0 +1,6 @@
+name: "caveman-manage"
+title: "caveman-manage"
+description: "Inspect Caveman Cloud's experiment lifecycle and block unsafe execution. Use when asked to start, approve, cancel, promote or roll back a Caveman experiment."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/juliusbrussee/caveman"

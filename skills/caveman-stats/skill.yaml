@@ -1,0 +1,6 @@
+name: "caveman-stats"
+title: "caveman-stats"
+description: "Show recorded output and cache-read token usage and mode attribution for the current Claude Code session, or locate the host's native usage report. Trigger: /caveman-stats."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/juliusbrussee/caveman"

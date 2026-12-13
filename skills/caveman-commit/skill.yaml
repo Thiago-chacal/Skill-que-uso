@@ -1,0 +1,6 @@
+name: "caveman-commit"
+title: "caveman-commit"
+description: "Write a Conventional Commits message compressed to intent only. Use for \"write a commit\", \"commit message\", /commit or /caveman-commit."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/juliusbrussee/caveman"

@@ -1,0 +1,6 @@
+name: "canvas-procedural-animation"
+title: "canvas-procedural-animation"
+description: "Use p5.js/canvas for local procedural character effects: particles, weather, squash/stretch, walk cycles, and environmental motion."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/OpenMontageInc/OpenMontage"

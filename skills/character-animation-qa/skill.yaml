@@ -1,0 +1,6 @@
+name: "character-animation-qa"
+title: "character-animation-qa"
+description: "Review local character animation with schema checks, Playwright browser previews, frame sampling, and FFmpeg/ffprobe final output checks."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/OpenMontageInc/OpenMontage"
