@@ -1,0 +1,7 @@
+name: "kg-traverse"
+title: "kg-traverse"
+description: >-
+  Pathfinder traversal of the knowledge graph starting from a seed entity
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-knowledge-graph/skills/kg-traverse/SKILL.md"

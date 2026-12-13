@@ -1,0 +1,7 @@
+name: "i18n-sync"
+title: "i18n-sync"
+description: >-
+  Translate and synchronize application JSON locale files using source-key usage, project terminology, and focused validation. Use when adding keys or languages, updating source copy, or reviewing missing and stale translations.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

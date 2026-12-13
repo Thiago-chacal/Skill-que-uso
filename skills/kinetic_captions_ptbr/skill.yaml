@@ -1,0 +1,6 @@
+name: kinetic_captions_ptbr
+title: Legendas kinetic pt-BR palavra a palavra
+description: Gerar legendas animadas e kinetic typography em português sincronizadas por palavra com HyperFrames/Remotion/GSAP e fallback ASS no ffmpeg.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de modelos de animação atuais 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/modelos-*.md)

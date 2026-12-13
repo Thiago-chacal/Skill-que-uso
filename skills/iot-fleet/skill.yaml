@@ -1,0 +1,7 @@
+name: "iot-fleet"
+title: "iot-fleet"
+description: >-
+  Create and manage Cognitum Seed device fleets with firmware policies
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-iot-cognitum/skills/iot-fleet/SKILL.md"

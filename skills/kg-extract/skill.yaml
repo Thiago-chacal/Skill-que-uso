@@ -1,0 +1,7 @@
+name: "kg-extract"
+title: "kg-extract"
+description: >-
+  Extract entities and relations from source files to build a knowledge graph
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-knowledge-graph/skills/kg-extract/SKILL.md"

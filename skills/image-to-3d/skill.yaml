@@ -1,0 +1,7 @@
+name: image-to-3d
+title: image-to-3d
+description: Turn a still (or 4 views) into a GLB mesh with open-weights TRELLIS.2
+  or Pixal3D in ComfyUI. Use for previs props, set pieces and turnaround references.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

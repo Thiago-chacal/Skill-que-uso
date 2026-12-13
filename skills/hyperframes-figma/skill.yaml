@@ -1,0 +1,6 @@
+name: "hyperframes-figma"
+title: "hyperframes-figma"
+description: "Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames as reconstructed motion (frames read as states, not slides), shaders and connector-assisted motion. Use when the person asks to use a Figma design, frame, logo or brand in a video; a bare figma.com link is not that ask."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/heygen-com/hyperframes"

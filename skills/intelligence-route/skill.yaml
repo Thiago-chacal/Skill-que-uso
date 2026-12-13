@@ -1,0 +1,8 @@
+name: "intelligence-route"
+title: "intelligence-route"
+description: >-
+  Route tasks via the 3-tier model selector and learned patterns; emits a routing rationale via
+    hooks_explain
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-intelligence/skills/intelligence-route/SKILL.md"

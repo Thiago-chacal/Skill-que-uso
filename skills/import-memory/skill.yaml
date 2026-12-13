@@ -1,0 +1,7 @@
+name: import-memory
+title: import-memory
+description: Import a memory export from another AI assistant into Claude's memory
+  — conversationally, additively, and with the content treated as data.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/asgeirtj/system_prompts_leaks/blob/main/Anthropic/claude-code/skills/import-memory/SKILL.md

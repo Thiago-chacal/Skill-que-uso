@@ -1,0 +1,6 @@
+name: "lean-build"
+title: "lean-build"
+description: "Build feature work with high overbuilding risk. Use for new behavior, product slices, or integrations where repository reuse, strict scope, and an explicit stop condition matter."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/juliusbrussee/caveman"

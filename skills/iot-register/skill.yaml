@@ -1,0 +1,7 @@
+name: "iot-register"
+title: "iot-register"
+description: >-
+  Register a Cognitum Seed device by endpoint and establish agent bridge
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-iot-cognitum/skills/iot-register/SKILL.md"

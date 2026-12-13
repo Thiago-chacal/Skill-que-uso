@@ -1,0 +1,9 @@
+name: "intelligence-transfer"
+title: "intelligence-transfer"
+description: >-
+  Copy learned patterns from another local project, or browse, download and publish patterns through
+    the IPFS pattern marketplace. Use when a new project should start with patterns an older one
+    already learned, or when sharing patterns with a peer.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-intelligence/skills/intelligence-transfer/SKILL.md"

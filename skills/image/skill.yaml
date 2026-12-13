@@ -1,0 +1,6 @@
+name: "image"
+title: "Image"
+description: "When the user wants to create, generate, edit, or optimize marketing images, or asks which approach to take (generate, design, or photograph): blog heroes, social graphics, product mockups, banners, OG images. For ad images, see ad-creative. For video, see video."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/coreyhaines31/marketingskills"

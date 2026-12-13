@@ -1,0 +1,7 @@
+name: "kotlin-ktor-patterns"
+title: "kotlin-ktor-patterns"
+description: >-
+  Ktor server patterns including routing DSL, plugins, authentication, Koin DI, kotlinx.serialization, WebSockets, and testApplication testing. Use when building a Ktor server — routing, plugins, auth, DI, serialization, or tests.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

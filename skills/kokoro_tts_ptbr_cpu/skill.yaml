@@ -1,0 +1,6 @@
+name: kokoro_tts_ptbr_cpu
+title: Kokoro TTS pt-BR em CPU
+description: Narração pt-BR gratuita e comercial com Kokoro-82M (Apache-2.0) rodando em CPU na VM, vozes pf_dora/pm_alex/pm_santa e mistura de timbres.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de repositórios open-source de animação 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/repos-*.md)

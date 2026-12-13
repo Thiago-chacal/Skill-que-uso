@@ -1,0 +1,7 @@
+name: "jira-integration"
+title: "jira-integration"
+description: >-
+  Retrieves Jira tickets, analyzes requirements, updates ticket status, adds comments, or transitions issues via MCP or direct REST API patterns.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

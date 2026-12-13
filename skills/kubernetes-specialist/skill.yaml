@@ -1,0 +1,11 @@
+name: "kubernetes-specialist"
+title: "kubernetes-specialist"
+description: >-
+  Use when deploying or managing Kubernetes workloads. Invoke to create deployment manifests,
+  configure pod security policies, set up service accounts, define network isolation rules, debug pod
+  crashes, analyze resource limits, inspect container logs, or right-size workloads. Use for Helm
+  charts, RBAC policies, NetworkPolicies, storage configuration, performance optimization, GitOps
+  pipelines, and multi-cluster management.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/Jeffallan/claude-skills/blob/main/plugin/skills/kubernetes-specialist/SKILL.md"

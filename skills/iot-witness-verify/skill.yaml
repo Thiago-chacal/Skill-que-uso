@@ -1,0 +1,7 @@
+name: "iot-witness-verify"
+title: "iot-witness-verify"
+description: >-
+  Verify witness chain integrity and detect provenance gaps
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-iot-cognitum/skills/iot-witness-verify/SKILL.md"

@@ -1,0 +1,7 @@
+name: "kotlin-coroutines-flows"
+title: "kotlin-coroutines-flows"
+description: >-
+  Kotlin Coroutines and Flow patterns for Android and KMP — structured concurrency, Flow operators, StateFlow, error handling, and testing. Use when writing coroutines or Flow code on Android or KMP, or debugging cancellation and concurrency.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"
