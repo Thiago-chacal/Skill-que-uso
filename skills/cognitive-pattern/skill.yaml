@@ -1,0 +1,7 @@
+name: "cognitive-pattern"
+title: "cognitive-pattern"
+description: >-
+  Define and manage cognitive patterns for agent reasoning and decision-making
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-daa/skills/cognitive-pattern/SKILL.md"

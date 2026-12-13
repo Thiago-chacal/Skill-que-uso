@@ -1,0 +1,6 @@
+name: cinematic-video-prompt
+title: Cinematic Video Prompt
+description: Cinematic vocabulary for AI video/image prompts (Veo 3, Google Flow, Kling, Runway, Midjourney, Hailuo, Luma): 700+ terms for camera angles, camera movement, lighting, composition, style, color grading and mood, a prompt formula, and real-world lessons on common AI video model failures.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/Rylaispirit/cinematic-video-prompt-skill

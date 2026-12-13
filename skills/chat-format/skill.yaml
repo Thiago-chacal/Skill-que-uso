@@ -1,0 +1,9 @@
+name: "chat-format"
+title: "chat-format"
+description: >-
+  Format chat messages in a local model's template (llama3, mistral, chatml, phi, gemma, or a model
+    id) and route queries over a small WASM HNSW pattern index (about 11 patterns). Use when
+    preparing prompts for local runtimes.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-ruvllm/skills/chat-format/SKILL.md"

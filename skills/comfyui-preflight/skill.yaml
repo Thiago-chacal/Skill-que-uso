@@ -1,0 +1,9 @@
+name: comfyui-preflight
+title: comfyui-preflight
+description: Check, before submitting, that a ComfyUI server has every node type and
+  model weight file a workflow needs. Reads /object_info only; submits nothing. Use
+  before the first run of any workflow on a new or changed server (local, Google Colab,
+  or hosted).
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

@@ -1,0 +1,9 @@
+name: "clickhouse-best-practices"
+title: "clickhouse-best-practices"
+description: >-
+  MUST USE when reviewing ClickHouse schemas, queries, native full-text search, or configurations.
+  Contains 36 rules that MUST be checked before providing recommendations. Always read relevant rule
+  files and cite specific rules in responses.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ClickHouse/agent-skills/blob/main/skills/clickhouse-best-practices/SKILL.md"

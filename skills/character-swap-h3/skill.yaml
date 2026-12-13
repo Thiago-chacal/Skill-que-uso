@@ -1,0 +1,9 @@
+name: character-swap-h3
+title: character-swap-h3
+description: Swap a person, face or object in an existing clip for a reference image
+  using open-weights MiniMax H3 (local weights) with D3voz's one-click swap nodes,
+  or an open LTX-2.3 motion-swap fallback. Use for recasting, outfit/product swaps
+  and face fixes.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

@@ -1,0 +1,8 @@
+name: comfyui-connect
+title: comfyui-connect
+description: Submit ComfyUI API-format workflows to any ComfyUI server (local, a Google
+  Colab tunnel, or a hosted instance), poll for completion, download outputs, upload
+  inputs, and cancel jobs. Use whenever another skill needs to run a ComfyUI workflow.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills
