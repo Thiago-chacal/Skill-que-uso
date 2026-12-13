@@ -1,0 +1,7 @@
+name: "react-native-skills"
+title: "react-native-skills"
+description: >-
+  React Native and Expo best practices for building performant mobile apps. Use
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/vercel-labs/agent-skills"
