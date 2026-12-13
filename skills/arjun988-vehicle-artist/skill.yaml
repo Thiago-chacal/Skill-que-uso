@@ -1,0 +1,6 @@
+name: arjun988-vehicle-artist
+title: Blender Skills — vehicle-artist
+description: "Dedicated vehicle modeling for cars, trucks, aircraft, ships, boats, mechs, and transit assets with proportion, panel flow, and game LOD awareness in Blender via MCP."
+category: Creation
+include_in_prompt: false
+source: https://github.com/arjun988/blender-skills (MIT, v1.3.0) via Reel @devjuniors7 DgLKLU7B1oc; nome original vehicle-artist, prefixado arjun988- p/ nao colidir com a biblioteca

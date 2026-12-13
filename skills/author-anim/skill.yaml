@@ -1,0 +1,9 @@
+name: author-anim
+title: author-anim
+description: Create an "anim", a single YAML module that animates a song's lyrics
+  and beats in the browser (canvas2d, SVG, DOM or three.js), from a short brief. Use
+  when asked to make, port, restyle or fix an anim / lyric visualiser / lyric animation
+  module. Works from this skill alone; no example library or catalog is needed.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/prjctg/animr-skill

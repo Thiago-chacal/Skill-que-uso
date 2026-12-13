@@ -1,0 +1,8 @@
+name: "arsallls-cisco-ios-patterns"
+title: "arsallls-cisco-ios-patterns"
+description: >-
+  Cisco IOS and IOS-XE configuration syntax, show commands, privilege levels, config mode navigation,
+  wildcard masks, and the most common operational gotchas.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/arsallls/claude-network-skills/blob/main/skills/cisco-ios-patterns/SKILL.md"

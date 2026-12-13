@@ -1,0 +1,8 @@
+name: "browser-extract"
+title: "browser-extract"
+description: >-
+  Extract structured data via stored browser-templates or one-shot DOM queries, with mandatory
+    AIDefence PII + prompt-injection gates before content reaches the model
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-browser/skills/browser-extract/SKILL.md"

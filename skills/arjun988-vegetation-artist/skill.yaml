@@ -1,0 +1,6 @@
+name: arjun988-vegetation-artist
+title: Blender Skills — vegetation-artist
+description: "Vegetation and foliage authoring for Blender including trees, plants, grass cards, canopy LODs, and game-friendly leaf atlases via MCP."
+category: Creation
+include_in_prompt: false
+source: https://github.com/arjun988/blender-skills (MIT, v1.3.0) via Reel @devjuniors7 DgLKLU7B1oc; nome original vegetation-artist, prefixado arjun988- p/ nao colidir com a biblioteca

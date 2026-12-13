@@ -1,0 +1,6 @@
+name: arjun988-lod-pipeline
+title: Blender Skills — lod-pipeline
+description: "Dedicated LOD generation, naming, screen-size targets, and validation for game meshes in Blender via MCP."
+category: Creation
+include_in_prompt: false
+source: https://github.com/arjun988/blender-skills (MIT, v1.3.0) via Reel @devjuniors7 DgLKLU7B1oc; nome original lod-pipeline, prefixado arjun988- p/ nao colidir com a biblioteca

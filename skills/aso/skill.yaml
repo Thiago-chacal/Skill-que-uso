@@ -1,0 +1,6 @@
+name: "aso"
+title: "ASO Audit"
+description: "When the user wants to audit or optimize an App Store or Google Play listing, or asks which title, keywords, or screenshots to pick or why downloads are low: subtitle, description, ratings, and comparing listings with competitors."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/coreyhaines31/marketingskills"

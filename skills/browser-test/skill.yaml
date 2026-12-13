@@ -1,0 +1,8 @@
+name: "browser-test"
+title: "browser-test"
+description: >-
+  UI test recipe -- composes browser-record (capture) + browser-replay (verify) so every test
+    produces a replayable RVF artifact, not an ephemeral run
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-browser/skills/browser-test/SKILL.md"

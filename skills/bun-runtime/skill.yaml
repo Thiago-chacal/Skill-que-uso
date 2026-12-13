@@ -1,0 +1,7 @@
+name: "bun-runtime"
+title: "bun-runtime"
+description: >-
+  Bun as runtime, package manager, bundler, and test runner. When to choose Bun vs Node, migration notes, and Vercel support.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

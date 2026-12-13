@@ -1,0 +1,6 @@
+name: battle3d_formacoes
+title: Battle 3D: formações e multidões em código
+description: Exércitos como formações instanciadas (círculos, fileiras, ponte) com lanças, escudos, bandeiras e cavaleiros, legíveis em vertical sem rig individual.
+category: Creation
+include_in_prompt: false
+source: Repertório 9 estilos em código 2026-12-11 (relatório em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/files/repertorio-9-estilos-2026-12-11.md; templates em ~/workspace/repertorio-9-estilos/)

@@ -1,0 +1,6 @@
+name: arjun988-materials
+title: Blender Skills — materials
+description: "Blender PBR and stylized material creation for metal, wood, concrete, fabric, glass, dirt, rust, and procedural shaders. Use for look development, material reuse, and production shading in Blender via MCP."
+category: Creation
+include_in_prompt: false
+source: https://github.com/arjun988/blender-skills (MIT, v1.3.0) via Reel @devjuniors7 DgLKLU7B1oc; nome original materials, prefixado arjun988- p/ nao colidir com a biblioteca

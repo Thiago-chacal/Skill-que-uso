@@ -1,0 +1,8 @@
+name: "browser-form-fill"
+title: "browser-form-fill"
+description: >-
+  Fill a web form by mapping field-name → value, with optional template lookup from browser-
+    templates for known forms
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-browser/skills/browser-form-fill/SKILL.md"

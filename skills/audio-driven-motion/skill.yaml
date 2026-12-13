@@ -1,0 +1,9 @@
+name: audio-driven-motion
+title: audio-driven-motion
+description: Make video whose motion is driven by an audio track (a talking or singing
+  avatar with body motion, or music-reactive motion) using open-weights LTX-2 audio-to-video,
+  LTX-2.3 image+audio-to-video, Wan 2.2 S2V, InfiniteTalk or HuMo in ComfyUI. Use
+  for presenters, singers and audio-synced performance beyond mouth-only lip-sync.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

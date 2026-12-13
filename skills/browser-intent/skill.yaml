@@ -1,0 +1,9 @@
+name: "browser-intent"
+title: "browser-intent"
+description: >-
+  Execute a natural-language browser intent via page-agent (browser_act) when the target is easier
+    to describe than to select — degrades gracefully when page-agent or an OpenAI-compatible LLM
+    provider isn't configured
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-browser/skills/browser-intent/SKILL.md"

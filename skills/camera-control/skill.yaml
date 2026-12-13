@@ -1,0 +1,9 @@
+name: camera-control
+title: camera-control
+description: Animate a still with an explicit, repeatable camera move (named trajectories
+  such as orbit, dolly or crane, or drawn ATI point tracks) using open-weights Wan
+  Fun Camera and Wan ATI in ComfyUI. Use when the camera path must be exact rather
+  than prompted.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

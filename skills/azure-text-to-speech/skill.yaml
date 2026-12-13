@@ -1,0 +1,9 @@
+name: azure-text-to-speech
+title: Azure Text To Speech
+description: Generate neural narration audio using Azure AI Speech (REST text-to-speech).
+  Use when synthesizing voiceovers or narration in OpenMontage. Optional cloud TTS
+  provider — preferred when AZURE_SPEECH_KEY is configured; the local piper_tts remains
+  the default offline path. Shares one Speech resource with azure_stt.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/OpenMontageInc/OpenMontage

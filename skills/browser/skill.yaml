@@ -1,0 +1,7 @@
+name: "browser"
+title: "browser"
+description: >-
+  Web browser automation with AI-optimized snapshots for claude-flow agents
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/browser/SKILL.md"

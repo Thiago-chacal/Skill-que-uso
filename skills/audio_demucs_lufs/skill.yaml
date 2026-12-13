@@ -1,0 +1,6 @@
+name: audio_demucs_lufs
+title: Áudio: Demucs + loudnorm -14 LUFS
+description: Separar stems com Demucs e masterizar -14 LUFS; pesos Demucs não-comerciais.
+category: Work and knowledge
+include_in_prompt: false
+source: Autoral 2026-12-11 (mapa editor/OmniVoice, provas em ~/workspace/video-editor-map/ e ~/workspace/omnivoice/)

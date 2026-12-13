@@ -1,0 +1,10 @@
+name: background-matte
+title: background-matte
+description: Remove or replace backgrounds and pull mattes with open-weights BiRefNet
+  in ComfyUI (stills to transparent or solid colour, video background removal), plus
+  PlateLock plate compositing (difference matte, temporal stabilise, fidelity report)
+  to put a generated element back onto a real plate. Use for product shots, compositing
+  and green-screen style work.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

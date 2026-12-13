@@ -1,0 +1,8 @@
+name: "browser-auth-flow"
+title: "browser-auth-flow"
+description: >-
+  Probe a site's authentication flow for redirect leaks, missing CSRF, weak session cookies, and
+    OAuth misconfiguration; produces an auth findings.md
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-browser/skills/browser-auth-flow/SKILL.md"

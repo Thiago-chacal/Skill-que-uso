@@ -1,0 +1,8 @@
+name: "browser-screenshot-diff"
+title: "browser-screenshot-diff"
+description: >-
+  Visual + DOM diff between two recorded sessions at matching trajectory step ids; used for visual
+    regression and replay verification
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-browser/skills/browser-screenshot-diff/SKILL.md"

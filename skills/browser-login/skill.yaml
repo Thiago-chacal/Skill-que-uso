@@ -1,0 +1,8 @@
+name: "browser-login"
+title: "browser-login"
+description: >-
+  Drive an authentication flow once, sanitize cookies through AIDefence, and vault a reusable cookie
+    handle in browser-cookies for future sessions
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-browser/skills/browser-login/SKILL.md"

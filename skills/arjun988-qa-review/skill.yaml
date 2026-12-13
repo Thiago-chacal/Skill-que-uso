@@ -1,0 +1,6 @@
+name: arjun988-qa-review
+title: Blender Skills — qa-review
+description: "Production QA gate for Blender assets using viewport screenshots, validation checklists, naming audits, and ship/no-ship verdicts via MCP."
+category: Creation
+include_in_prompt: false
+source: https://github.com/arjun988/blender-skills (MIT, v1.3.0) via Reel @devjuniors7 DgLKLU7B1oc; nome original qa-review, prefixado arjun988- p/ nao colidir com a biblioteca

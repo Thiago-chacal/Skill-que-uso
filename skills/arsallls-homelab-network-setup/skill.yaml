@@ -1,0 +1,8 @@
+name: "arsallls-homelab-network-setup"
+title: "arsallls-homelab-network-setup"
+description: >-
+  Home network architecture from scratch — gateway placement, switch and AP selection, IP addressing
+  scheme design, DHCP scoping, and common setup mistakes for homelab beginners.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/arsallls/claude-network-skills/blob/main/skills/homelab-network-setup/SKILL.md"

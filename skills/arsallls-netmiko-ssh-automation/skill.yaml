@@ -1,0 +1,8 @@
+name: "arsallls-netmiko-ssh-automation"
+title: "arsallls-netmiko-ssh-automation"
+description: >-
+  Multi-vendor network device SSH automation using Python Netmiko — connecting, sending commands,
+  parsing output, handling enable mode, error handling, and batch operations across device lists.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/arsallls/claude-network-skills/blob/main/skills/netmiko-ssh-automation/SKILL.md"

@@ -1,0 +1,8 @@
+name: "browser-replay"
+title: "browser-replay"
+description: >-
+  Replay a recorded session trajectory against the same URL or a mutated variant; uses browser-
+    selectors embedding similarity to recover from DOM drift
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-browser/skills/browser-replay/SKILL.md"

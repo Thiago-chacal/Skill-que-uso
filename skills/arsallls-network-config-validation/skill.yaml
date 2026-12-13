@@ -1,0 +1,9 @@
+name: "arsallls-network-config-validation"
+title: "arsallls-network-config-validation"
+description: >-
+  Pre-deployment validation of Cisco IOS/IOS-XE configuration — catching missing saves, mismatched
+  ACLs, overlapping subnets, duplicate IPs, missing route-maps, and dangerous commands before they
+  cause outages.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/arsallls/claude-network-skills/blob/main/skills/network-config-validation/SKILL.md"

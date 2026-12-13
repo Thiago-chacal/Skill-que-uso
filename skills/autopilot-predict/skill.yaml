@@ -1,0 +1,7 @@
+name: "autopilot-predict"
+title: "autopilot-predict"
+description: >-
+  Use learned patterns and current state to predict the optimal next action
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-autopilot/skills/autopilot-predict/SKILL.md"

@@ -1,0 +1,3 @@
+name: bandit-sast-python
+description: SAST Python com bandit: eval, shell=True, pickle, crypto fraca, senha hardcoded nos nossos .py.
+source: autoral 2026-12-11 (frente1 seguranca-dev)

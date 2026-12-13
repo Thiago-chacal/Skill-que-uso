@@ -1,0 +1,7 @@
+name: "brainstorming"
+title: "brainstorming"
+description: >-
+  You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/obra/superpowers"

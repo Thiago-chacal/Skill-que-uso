@@ -1,0 +1,8 @@
+name: "arsallls-network-interface-health"
+title: "arsallls-network-interface-health"
+description: >-
+  Diagnosing network interface errors including CRC errors, input/output drops, runts, giants, duplex
+  mismatches, flapping, and speed negotiation failures on Cisco IOS/IOS-XE devices.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/arsallls/claude-network-skills/blob/main/skills/network-interface-health/SKILL.md"

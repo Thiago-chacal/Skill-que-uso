@@ -1,0 +1,7 @@
+name: "autopilot-loop"
+title: "autopilot-loop"
+description: >-
+  Run an autonomous /loop iteration -- check progress, work on next task, schedule next wake
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-autopilot/skills/autopilot-loop/SKILL.md"
