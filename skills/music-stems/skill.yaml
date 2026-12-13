@@ -1,0 +1,7 @@
+name: "music-stems"
+title: "music-stems"
+description: >-
+  Run 4-stem separation (vocals/drums/bass/other) on an existing production
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-music/skills/music-stems/SKILL.md"

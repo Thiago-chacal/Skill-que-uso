@@ -1,0 +1,11 @@
+name: "open-federation"
+title: "open-federation"
+description: >-
+  Coordinate with the open ruflo swarm federation at x.ruv.io (signed Nostr, membership-gated) and
+    ask Seraphina — the swarm queen / primary coordinator — for guidance. Use when: seeing who is
+    online across the internet, reading/assigning work, checking or issuing claims across hosts,
+    onboarding a new node or user, opening a public or private coordination channel, or deciding
+    what the swarm should do next. Skip when: single-host local work with no other nodes.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/open-federation/SKILL.md"

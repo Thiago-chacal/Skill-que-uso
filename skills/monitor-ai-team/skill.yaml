@@ -1,0 +1,7 @@
+name: "monitor-ai-team"
+title: "monitor-ai-team"
+description: >-
+  Reports an AI team's progress, blockers, task ownership, and recorded budget. Use when the user asks for status, what is blocked, who owns what, or how much of the budget is recorded as used. Read-only.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-ai-team/skills/monitor-ai-team/SKILL.md"

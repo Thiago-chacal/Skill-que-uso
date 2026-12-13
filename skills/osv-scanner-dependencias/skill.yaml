@@ -1,0 +1,3 @@
+name: osv-scanner-dependencias
+description: Scanner de vulnerabilidades em lockfiles (npm/Python/etc) com osv-scanner do Google, base OSV.dev.
+source: autoral 2026-12-11 (frente1 seguranca-dev)

@@ -1,0 +1,6 @@
+name: natron_composicao_headless
+title: Natron 2.5 headless — composição por nós via NatronRenderer + Python
+description: Renderizar composição node-based (estilo Nuke/After Effects) sem GUI nesta VM, com script Python, keyframes e sequência PNG RGBA.
+category: Creation
+include_in_prompt: false
+source: Instalação e prova prática 2026-12-11 (relatório ~/workspace/animacao-open-source-10/batches/grupo-motion-vfx.md)

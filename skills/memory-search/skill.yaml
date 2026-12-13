@@ -1,0 +1,8 @@
+name: "memory-search"
+title: "memory-search"
+description: >-
+  Search Ruflo memory with semantic retrieval, keyword/semantic union, or optional SmartRetrieval
+    reranking
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-rag-memory/skills/memory-search/SKILL.md"

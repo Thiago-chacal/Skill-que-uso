@@ -1,0 +1,6 @@
+name: moneyprinterturbo_reels_ptbr
+title: MoneyPrinterTurbo para Reels pt-BR
+description: Pipeline CPU tema→roteiro→stock→Edge TTS→legenda→MP4 vertical (MoneyPrinterTurbo, MIT) para curiosidades/narração sem personagem consistente.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de repositórios open-source de animação 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/repos-*.md)

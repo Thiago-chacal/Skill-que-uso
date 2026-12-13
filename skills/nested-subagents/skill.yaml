@@ -1,0 +1,8 @@
+name: "nested-subagents"
+title: "nested-subagents"
+description: >-
+  Spawn nested sub-agents (agents that spawn sub-agents, up to depth=5) via Claude Code's native
+    Task tool — for context-managed deep delegation
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-agent/skills/nested-subagents/SKILL.md"

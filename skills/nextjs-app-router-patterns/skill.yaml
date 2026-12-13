@@ -1,0 +1,7 @@
+name: "nextjs-app-router-patterns"
+title: "nextjs-app-router-patterns"
+description: >-
+  Master Next.js 14+ App Router with Server Components, streaming, parallel routes, and advanced data fetching. Use when building Next.js applications, implementing SSR/SSG, or optimizing React Server Components.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/wshobson/agents/blob/main/plugins/frontend-mobile-development/skills/nextjs-app-router-patterns/SKILL.md"

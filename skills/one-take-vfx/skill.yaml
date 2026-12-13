@@ -1,0 +1,10 @@
+name: one-take-vfx
+title: one-take-vfx
+description: Add a stylised VFX effect to an existing clip in one pass (set-on-fire,
+  disintegrate, time-freeze, hologram, portal, rain-stop, levitate, aurora trails,
+  liquid chrome, neon wireframe, particle bloom, slow-mo debris) with open-weights
+  LTX IC-LoRA union control and Kainotomic's preset node. Use for hero moments and
+  title beats.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

@@ -1,0 +1,8 @@
+name: "memory-bridge"
+title: "memory-bridge"
+description: >-
+  Bridge Claude Code auto-memory into AgentDB with ONNX embeddings, deduplicate, and enable unified
+    cross-project search
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-rag-memory/skills/memory-bridge/SKILL.md"

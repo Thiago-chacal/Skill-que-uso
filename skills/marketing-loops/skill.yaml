@@ -1,0 +1,6 @@
+name: "marketing-loops"
+title: "Marketing Loops"
+description: "When the user wants a recurring marketing job an AI agent runs on a cadence or trigger, or asks what a weekly or daily automated check should do, remember, and when it should stop: SEO and ads checks, churn watches, outbound triage. For one-off ideas, see marketing-ideas. For the test loop, see ab-testing."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/coreyhaines31/marketingskills"

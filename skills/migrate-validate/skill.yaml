@@ -1,0 +1,7 @@
+name: "migrate-validate"
+title: "migrate-validate"
+description: >-
+  Validate pending migrations for foreign key consistency, rollback safety, and best practices
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-migrations/skills/migrate-validate/SKILL.md"

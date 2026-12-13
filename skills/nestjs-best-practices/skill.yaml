@@ -1,0 +1,7 @@
+name: "nestjs-best-practices"
+title: "nestjs-best-practices"
+description: >-
+  NestJS best practices and architecture patterns for building production-ready applications. This skill should be used when writing, reviewing, or refactoring NestJS code to ensure proper patterns for modules, dependency injection, security, and performance.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/kadajett/agent-nestjs-skills/blob/main/skills/nestjs-best-practices/SKILL.md"

@@ -1,0 +1,7 @@
+name: "music-master"
+title: "music-master"
+description: >-
+  Run a mastering pass (LUFS loudness normalization + peak limiting) on an existing production
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-music/skills/music-master/SKILL.md"

@@ -1,0 +1,6 @@
+name: omnivoice_tts_ptbr
+title: OmniVoice TTS pt-BR (NC, Kaggle)
+description: OmniVoice k2-fsa: clonagem/design 646 idiomas; CPU RTF 43,9 e pesos CC-BY-NC — Kaggle T4, não comercial.
+category: Work and knowledge
+include_in_prompt: false
+source: Autoral 2026-12-11 (mapa editor/OmniVoice, provas em ~/workspace/video-editor-map/ e ~/workspace/omnivoice/)

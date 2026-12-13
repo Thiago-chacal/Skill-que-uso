@@ -1,0 +1,7 @@
+name: "monitor-stream"
+title: "monitor-stream"
+description: >-
+  Stream live swarm events using the Monitor tool for real-time observability
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-swarm/skills/monitor-stream/SKILL.md"

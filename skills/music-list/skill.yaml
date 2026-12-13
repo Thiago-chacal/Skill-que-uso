@@ -1,0 +1,7 @@
+name: "music-list"
+title: "music-list"
+description: >-
+  List the account's saved music productions with metadata and audio_url
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-music/skills/music-list/SKILL.md"

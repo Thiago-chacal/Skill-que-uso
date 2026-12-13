@@ -1,0 +1,9 @@
+name: "market-ingest"
+title: "market-ingest"
+description: >-
+  Ingest and normalize market data into OHLCV vectors stored by symbol and date for later pattern
+    detection. Use when you need to load price and volume history for a symbol before running
+    pattern detection or comparison. Read-only analysis; it never places orders.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-market-data/skills/market-ingest/SKILL.md"

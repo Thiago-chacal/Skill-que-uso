@@ -1,0 +1,6 @@
+name: mapa3d_rota_animada
+title: 3D Map: mapa com rota animada e contador
+description: Mapa estilizado 3D/isométrico com rota tracejada se desenhando, veículo, pinos e contador de km/tempo, para jornada, fuga e perseguição.
+category: Creation
+include_in_prompt: false
+source: Repertório 9 estilos em código 2026-12-11 (relatório em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/files/repertorio-9-estilos-2026-12-11.md; templates em ~/workspace/repertorio-9-estilos/)

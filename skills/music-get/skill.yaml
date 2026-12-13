@@ -1,0 +1,7 @@
+name: "music-get"
+title: "music-get"
+description: >-
+  Fetch metadata and audio_url for a single production by id
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-music/skills/music-get/SKILL.md"

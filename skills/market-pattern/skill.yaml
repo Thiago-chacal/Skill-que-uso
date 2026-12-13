@@ -1,0 +1,7 @@
+name: "market-pattern"
+title: "market-pattern"
+description: >-
+  Detect and classify candlestick patterns from ingested OHLCV data
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-market-data/skills/market-pattern/SKILL.md"

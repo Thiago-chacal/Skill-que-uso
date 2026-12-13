@@ -1,0 +1,8 @@
+name: "music-generate"
+title: "music-generate"
+description: >-
+  Generate a new song from a creative brief (genre, mood, language, BPM, theme) via the cogmusic MCP
+    create_production tool
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-music/skills/music-generate/SKILL.md"

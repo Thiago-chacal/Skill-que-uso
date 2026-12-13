@@ -1,0 +1,6 @@
+name: novelinha_orquestrador_episodio
+title: Orquestrador de episódio de novelinha
+description: Máquina de estados do episódio seriado: bible JSON, beats, ledger de takes/créditos, roteamento entre contas grátis, Kaggle e código, montagem e QA.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de repositórios open-source de animação 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/repos-*.md)

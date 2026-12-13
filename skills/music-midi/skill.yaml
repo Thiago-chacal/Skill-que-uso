@@ -1,0 +1,7 @@
+name: "music-midi"
+title: "music-midi"
+description: >-
+  Extract MIDI/score from an existing production
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-music/skills/music-midi/SKILL.md"

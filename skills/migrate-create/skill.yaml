@@ -1,0 +1,7 @@
+name: "migrate-create"
+title: "migrate-create"
+description: >-
+  Create a new sequentially numbered database migration with up/down SQL files
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-migrations/skills/migrate-create/SKILL.md"

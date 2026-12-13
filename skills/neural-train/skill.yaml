@@ -1,0 +1,8 @@
+name: "neural-train"
+title: "neural-train"
+description: >-
+  Train SONA + MicroLoRA neural patterns from successful task completions; runs the DISTILL +
+    CONSOLIDATE phases of the 4-step pipeline
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-intelligence/skills/neural-train/SKILL.md"

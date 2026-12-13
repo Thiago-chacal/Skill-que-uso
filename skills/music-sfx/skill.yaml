@@ -1,0 +1,8 @@
+name: music-sfx
+title: music-sfx
+description: Generate music beds, songs and sound effects with open-weights ACE-Step
+  1.5, Stable Audio Open / Stable Audio 3 and MiniMax Music 3 in ComfyUI, using model-specific
+  prompt rules. Use for score, stingers, ambience and foley.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

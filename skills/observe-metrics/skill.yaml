@@ -1,0 +1,7 @@
+name: "observe-metrics"
+title: "observe-metrics"
+description: >-
+  Aggregate and display system metrics with anomaly detection for a time period
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-observability/skills/observe-metrics/SKILL.md"

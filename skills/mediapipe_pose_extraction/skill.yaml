@@ -1,0 +1,6 @@
+name: mediapipe_pose_extraction
+title: Extração de poses com MediaPipe para o rig
+description: Extrair poses de referência legal (Muybridge, vídeo próprio) com MediaPipe Pose Landmarker em CPU e converter para a biblioteca poses.json do rig em código.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de modelos de animação atuais 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/modelos-*.md)

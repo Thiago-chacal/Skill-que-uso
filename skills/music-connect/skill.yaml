@@ -1,0 +1,8 @@
+name: "music-connect"
+title: "music-connect"
+description: >-
+  One-time setup — mint a Cognitum Music personal access token and register the cogmusic MCP server
+    with Claude Code
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-music/skills/music-connect/SKILL.md"
