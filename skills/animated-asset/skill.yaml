@@ -1,0 +1,10 @@
+name: animated-asset
+title: animated-asset
+description: Create a fully rigged, animated voxel creature from a one-line idea —
+  fal text-to-image → Hunyuan-3D → C++ voxelizer → headless Blender rig + 13 animation
+  clips → glTF. Use when asked to add, generate or create a new creature, animal,
+  animated asset or voxel model (e.g. "add a corgi", "make a wolf", "generate a new
+  animal").
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/rehan-remade/animated-asset-skill
