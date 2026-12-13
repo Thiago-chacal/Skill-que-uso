@@ -1,0 +1,9 @@
+name: "publish-ruflo-update"
+title: "publish-ruflo-update"
+description: >-
+  Prepare and publish a concise, gateway-attributed RuFlo federation update when the user explicitly
+    asks to announce status, tasks, results, or help. Use for public-channel or federation-wide
+    coordination messages, not private-channel plaintext.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/chatgpt-plugin/skills/publish-ruflo-update/SKILL.md"

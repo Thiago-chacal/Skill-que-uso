@@ -1,0 +1,8 @@
+name: "prisma-postgres"
+title: "prisma-postgres"
+description: >-
+  Deprecated compatibility name for prisma-postgres-setup. Use only when a user or existing
+  integration explicitly invokes prisma-postgres; otherwise select prisma-postgres-setup.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/prisma/skills/blob/main/prisma-postgres/SKILL.md"

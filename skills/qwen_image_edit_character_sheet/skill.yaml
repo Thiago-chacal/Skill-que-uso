@@ -1,0 +1,6 @@
+name: qwen_image_edit_character_sheet
+title: Qwen-Image-Edit character sheet
+description: Folha de personagem consistente com Qwen-Image-Edit-2511 GGUF (Apache-2.0, multi-referência) substituindo FLUX Kontext dev NC.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de repositórios open-source de animação 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/repos-*.md)

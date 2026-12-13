@@ -1,0 +1,6 @@
+name: "provider-refresh-oct23"
+title: "provider-refresh-oct23"
+description: "API contracts and production routing for the October 23, 2026 provider refresh."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/OpenMontageInc/OpenMontage"

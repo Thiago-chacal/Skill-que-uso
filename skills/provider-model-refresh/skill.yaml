@@ -1,0 +1,6 @@
+name: "provider-model-refresh"
+title: "provider-model-refresh"
+description: "Use the September 2026 image, video, speech and Avatar V adapters with explicit model/host contracts."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/OpenMontageInc/OpenMontage"

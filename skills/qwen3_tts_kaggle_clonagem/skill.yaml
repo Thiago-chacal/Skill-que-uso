@@ -1,0 +1,6 @@
+name: qwen3_tts_kaggle_clonagem
+title: Qwen3-TTS clonagem no Kaggle
+description: Clonagem e criação de voz pt-BR com Qwen3-TTS 1.7B (Apache-2.0) em lote na T4: voz reutilizável por personagem da série.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de repositórios open-source de animação 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/repos-*.md)

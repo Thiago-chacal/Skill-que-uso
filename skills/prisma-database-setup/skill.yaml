@@ -1,0 +1,8 @@
+name: "prisma-database-setup"
+title: "prisma-database-setup"
+description: >-
+  Deprecated compatibility name for prisma-orm-setup. Use only when a user or existing integration
+  explicitly invokes prisma-database-setup; otherwise select prisma-orm-setup.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/prisma/skills/blob/main/prisma-database-setup/SKILL.md"
