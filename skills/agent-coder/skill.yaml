@@ -1,0 +1,7 @@
+name: "agent-coder"
+title: "agent-coder"
+description: >-
+  Agent skill for coder - invoke with $agent-coder
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-coder/SKILL.md"

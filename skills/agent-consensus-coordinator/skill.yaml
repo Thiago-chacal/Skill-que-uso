@@ -1,0 +1,7 @@
+name: "agent-consensus-coordinator"
+title: "agent-consensus-coordinator"
+description: >-
+  Agent skill for consensus-coordinator - invoke with $agent-consensus-coordinator
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-consensus-coordinator/SKILL.md"

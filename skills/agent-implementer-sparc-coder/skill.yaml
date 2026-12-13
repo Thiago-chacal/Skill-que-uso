@@ -1,0 +1,7 @@
+name: "agent-implementer-sparc-coder"
+title: "agent-implementer-sparc-coder"
+description: >-
+  Agent skill for implementer-sparc-coder - invoke with $agent-implementer-sparc-coder
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-implementer-sparc-coder/SKILL.md"

@@ -1,0 +1,9 @@
+name: "adr-reindex"
+title: "adr-reindex"
+description: >-
+  Reconcile the ADR index against a DELETED ADR file or relation line by dropping and rebuilding
+    adr-patterns + adr-edges from scratch (scripts/reindex.mjs). Use when adr-index alone leaves
+    stale rows behind.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-adr/skills/adr-reindex/SKILL.md"

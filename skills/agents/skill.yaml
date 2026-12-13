@@ -1,0 +1,8 @@
+name: agents
+title: Agents
+description: Build voice AI agents with ElevenLabs. Use when creating voice assistants,
+  customer service bots, interactive voice characters, or any real-time voice conversation
+  experience.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/OpenMontageInc/OpenMontage

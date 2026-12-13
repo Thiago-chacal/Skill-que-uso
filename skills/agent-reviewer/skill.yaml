@@ -1,0 +1,7 @@
+name: "agent-reviewer"
+title: "agent-reviewer"
+description: >-
+  Agent skill for reviewer - invoke with $agent-reviewer
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-reviewer/SKILL.md"

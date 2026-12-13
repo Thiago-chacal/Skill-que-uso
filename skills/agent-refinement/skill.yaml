@@ -1,0 +1,7 @@
+name: "agent-refinement"
+title: "agent-refinement"
+description: >-
+  Agent skill for refinement - invoke with $agent-refinement
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-refinement/SKILL.md"

@@ -1,0 +1,7 @@
+name: "agent-spec-mobile-react-native"
+title: "agent-spec-mobile-react-native"
+description: >-
+  Agent skill for spec-mobile-react-native - invoke with $agent-spec-mobile-react-native
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-spec-mobile-react-native/SKILL.md"

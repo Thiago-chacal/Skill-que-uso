@@ -1,0 +1,7 @@
+name: "agent-scout-explorer"
+title: "agent-scout-explorer"
+description: >-
+  Agent skill for scout-explorer - invoke with $agent-scout-explorer
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-scout-explorer/SKILL.md"

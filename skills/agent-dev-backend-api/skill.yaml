@@ -1,0 +1,7 @@
+name: "agent-dev-backend-api"
+title: "agent-dev-backend-api"
+description: >-
+  Agent skill for dev-backend-api - invoke with $agent-dev-backend-api
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-dev-backend-api/SKILL.md"

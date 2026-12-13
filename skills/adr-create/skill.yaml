@@ -1,0 +1,7 @@
+name: "adr-create"
+title: "adr-create"
+description: >-
+  Create a new Architecture Decision Record with sequential numbering and AgentDB registration
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-adr/skills/adr-create/SKILL.md"

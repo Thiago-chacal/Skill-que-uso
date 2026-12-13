@@ -1,0 +1,7 @@
+name: "agent-performance-benchmarker"
+title: "agent-performance-benchmarker"
+description: >-
+  Agent skill for performance-benchmarker - invoke with $agent-performance-benchmarker
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-performance-benchmarker/SKILL.md"

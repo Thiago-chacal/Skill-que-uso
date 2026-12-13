@@ -1,0 +1,7 @@
+name: "agent-sparc-coordinator"
+title: "agent-sparc-coordinator"
+description: >-
+  Agent skill for sparc-coordinator - invoke with $agent-sparc-coordinator
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-sparc-coordinator/SKILL.md"

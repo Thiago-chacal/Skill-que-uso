@@ -1,0 +1,7 @@
+name: "agent-production-validator"
+title: "agent-production-validator"
+description: >-
+  Agent skill for production-validator - invoke with $agent-production-validator
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-production-validator/SKILL.md"

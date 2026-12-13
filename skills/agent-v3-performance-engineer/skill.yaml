@@ -1,0 +1,7 @@
+name: "agent-v3-performance-engineer"
+title: "agent-v3-performance-engineer"
+description: >-
+  Agent skill for v3-performance-engineer - invoke with $agent-v3-performance-engineer
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-v3-performance-engineer/SKILL.md"

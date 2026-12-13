@@ -1,0 +1,7 @@
+name: "agent-worker-specialist"
+title: "agent-worker-specialist"
+description: >-
+  Agent skill for worker-specialist - invoke with $agent-worker-specialist
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-worker-specialist/SKILL.md"

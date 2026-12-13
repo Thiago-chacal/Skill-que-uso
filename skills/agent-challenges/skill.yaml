@@ -1,0 +1,7 @@
+name: "agent-challenges"
+title: "agent-challenges"
+description: >-
+  Agent skill for challenges - invoke with $agent-challenges
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-challenges/SKILL.md"

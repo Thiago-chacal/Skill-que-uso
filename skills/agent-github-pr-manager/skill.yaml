@@ -1,0 +1,7 @@
+name: "agent-github-pr-manager"
+title: "agent-github-pr-manager"
+description: >-
+  Agent skill for github-pr-manager - invoke with $agent-github-pr-manager
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-github-pr-manager/SKILL.md"

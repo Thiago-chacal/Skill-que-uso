@@ -1,0 +1,8 @@
+name: "agentdb-query"
+title: "agentdb-query"
+description: >-
+  Query AgentDB through the controller bridge -- semantic routing, hierarchical recall, causal
+    graphs, context synthesis, pattern store/search
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-agentdb/skills/agentdb-query/SKILL.md"

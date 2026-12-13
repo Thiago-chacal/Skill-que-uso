@@ -1,0 +1,7 @@
+name: "agent-repo-architect"
+title: "agent-repo-architect"
+description: >-
+  Agent skill for repo-architect - invoke with $agent-repo-architect
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-repo-architect/SKILL.md"

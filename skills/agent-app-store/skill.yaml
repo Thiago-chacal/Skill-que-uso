@@ -1,0 +1,7 @@
+name: "agent-app-store"
+title: "agent-app-store"
+description: >-
+  Agent skill for app-store - invoke with $agent-app-store
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-app-store/SKILL.md"

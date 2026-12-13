@@ -1,0 +1,7 @@
+name: "agent-automation-smart-agent"
+title: "agent-automation-smart-agent"
+description: >-
+  Agent skill for automation-smart-agent - invoke with $agent-automation-smart-agent
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-automation-smart-agent/SKILL.md"

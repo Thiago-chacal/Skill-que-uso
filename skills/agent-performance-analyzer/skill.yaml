@@ -1,0 +1,7 @@
+name: "agent-performance-analyzer"
+title: "agent-performance-analyzer"
+description: >-
+  Agent skill for performance-analyzer - invoke with $agent-performance-analyzer
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-performance-analyzer/SKILL.md"

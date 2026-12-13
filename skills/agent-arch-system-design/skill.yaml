@@ -1,0 +1,7 @@
+name: "agent-arch-system-design"
+title: "agent-arch-system-design"
+description: >-
+  Agent skill for arch-system-design - invoke with $agent-arch-system-design
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-arch-system-design/SKILL.md"

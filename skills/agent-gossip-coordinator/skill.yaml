@@ -1,0 +1,7 @@
+name: "agent-gossip-coordinator"
+title: "agent-gossip-coordinator"
+description: >-
+  Agent skill for gossip-coordinator - invoke with $agent-gossip-coordinator
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-gossip-coordinator/SKILL.md"

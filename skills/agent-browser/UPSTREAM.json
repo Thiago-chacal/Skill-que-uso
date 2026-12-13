@@ -1,0 +1,15 @@
+{
+  "repo": "vercel-labs/agent-browser",
+  "release": "v0.43.0",
+  "commit": "1cc19526f3641c8543d55aa6700e7c55b37ac356",
+  "trees": {
+    "skills/agent-browser": "cd4185523189fb04c1d24bea0100b6aa2ce7421e",
+    "skill-data/core": "72b1d77f46dd8350d6d0d27cb365ee612016eb9a",
+    "bin": "7382f2ef2382d5ff43da258deadfcc60cff944e8",
+    "scripts": "429565973293a2bf9fdca0c83588784b0948b073"
+  },
+  "watch": {
+    "skills": ["agent-browser"],
+    "skill-data": ["agentcore", "core", "derive-client", "dogfood", "electron", "modern-web-guidance", "protected-vercel-deployments", "slack", "vercel-sandbox", "webmcp-gen"]
+  }
+}

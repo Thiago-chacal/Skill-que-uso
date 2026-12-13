@@ -1,0 +1,7 @@
+name: "agent-browser"
+title: "agent-browser"
+description: >-
+  Use for live browser interaction such as login, forms, clicks, screenshots, and UI tests, excluding site crawls.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/anntnzrb/agents"

@@ -1,0 +1,10 @@
+name: "add-model-descriptions"
+title: "add-model-descriptions"
+description: >-
+  Add descriptions for new models from the HuggingFace router to chat-ui configuration. Use when new
+    models are released on the router and need descriptions added to prod.yaml and dev.yaml.
+    Triggers on requests like "add new model descriptions", "update models from router", "sync
+    models", or when explicitly invoking /add-model-descriptions.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/ruflo/src/ruvocal/.claude/skills/add-model-descriptions/SKILL.md"

@@ -1,0 +1,7 @@
+name: "agent-pagerank-analyzer"
+title: "agent-pagerank-analyzer"
+description: >-
+  Agent skill for pagerank-analyzer - invoke with $agent-pagerank-analyzer
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-pagerank-analyzer/SKILL.md"

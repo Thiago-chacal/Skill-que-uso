@@ -1,0 +1,7 @@
+name: "agent-user-tools"
+title: "agent-user-tools"
+description: >-
+  Agent skill for user-tools - invoke with $agent-user-tools
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-user-tools/SKILL.md"

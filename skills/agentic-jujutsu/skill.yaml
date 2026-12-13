@@ -1,0 +1,8 @@
+name: "agentic-jujutsu"
+title: "agentic-jujutsu"
+description: >-
+  Quantum-resistant, self-learning version control for AI agents with ReasoningBank intelligence and
+    multi-agent coordination
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agentic-jujutsu/SKILL.md"

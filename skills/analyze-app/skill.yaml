@@ -1,0 +1,9 @@
+name: "analyze-app"
+title: "analyze-app"
+description: >-
+  Statically inspect a local JavaScript or Electron app you are authorized to study and explain how
+    a feature works with file+line evidence. Use when the user wants to understand or reimplement a
+    feature from an app whose source they have. Parses only; never executes the target.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-rure/skills/analyze-app/SKILL.md"

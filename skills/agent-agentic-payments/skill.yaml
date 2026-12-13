@@ -1,0 +1,7 @@
+name: "agent-agentic-payments"
+title: "agent-agentic-payments"
+description: >-
+  Agent skill for agentic-payments - invoke with $agent-agentic-payments
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-agentic-payments/SKILL.md"

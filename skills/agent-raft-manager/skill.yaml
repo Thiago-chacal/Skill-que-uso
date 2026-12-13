@@ -1,0 +1,7 @@
+name: "agent-raft-manager"
+title: "agent-raft-manager"
+description: >-
+  Agent skill for raft-manager - invoke with $agent-raft-manager
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-raft-manager/SKILL.md"

@@ -1,0 +1,7 @@
+name: "agent-runtime-gateway-smoke-test"
+title: "agent-runtime-gateway-smoke-test"
+description: >-
+  Verify a local agent API, temporary gateway tunnel, and remote sandbox callback with a tool-free task, then restore the original app connection.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

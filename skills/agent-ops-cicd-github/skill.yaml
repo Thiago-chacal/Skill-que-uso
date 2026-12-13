@@ -1,0 +1,7 @@
+name: "agent-ops-cicd-github"
+title: "agent-ops-cicd-github"
+description: >-
+  Agent skill for ops-cicd-github - invoke with $agent-ops-cicd-github
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-ops-cicd-github/SKILL.md"

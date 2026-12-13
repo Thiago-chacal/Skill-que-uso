@@ -1,0 +1,7 @@
+name: "agent-swarm-pr"
+title: "agent-swarm-pr"
+description: >-
+  Agent skill for swarm-pr - invoke with $agent-swarm-pr
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-swarm-pr/SKILL.md"

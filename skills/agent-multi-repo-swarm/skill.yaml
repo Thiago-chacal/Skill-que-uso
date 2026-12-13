@@ -1,0 +1,7 @@
+name: "agent-multi-repo-swarm"
+title: "agent-multi-repo-swarm"
+description: >-
+  Agent skill for multi-repo-swarm - invoke with $agent-multi-repo-swarm
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-multi-repo-swarm/SKILL.md"

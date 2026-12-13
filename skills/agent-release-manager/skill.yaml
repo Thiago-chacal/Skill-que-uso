@@ -1,0 +1,7 @@
+name: "agent-release-manager"
+title: "agent-release-manager"
+description: >-
+  Agent skill for release-manager - invoke with $agent-release-manager
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-release-manager/SKILL.md"

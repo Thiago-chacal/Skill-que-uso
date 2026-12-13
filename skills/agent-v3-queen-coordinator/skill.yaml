@@ -1,0 +1,7 @@
+name: "agent-v3-queen-coordinator"
+title: "agent-v3-queen-coordinator"
+description: >-
+  Agent skill for v3-queen-coordinator - invoke with $agent-v3-queen-coordinator
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-v3-queen-coordinator/SKILL.md"

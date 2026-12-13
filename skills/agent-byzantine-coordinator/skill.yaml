@@ -1,0 +1,7 @@
+name: "agent-byzantine-coordinator"
+title: "agent-byzantine-coordinator"
+description: >-
+  Agent skill for byzantine-coordinator - invoke with $agent-byzantine-coordinator
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-byzantine-coordinator/SKILL.md"

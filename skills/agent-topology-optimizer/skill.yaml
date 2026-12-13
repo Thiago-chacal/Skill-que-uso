@@ -1,0 +1,7 @@
+name: "agent-topology-optimizer"
+title: "agent-topology-optimizer"
+description: >-
+  Agent skill for topology-optimizer - invoke with $agent-topology-optimizer
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-topology-optimizer/SKILL.md"

@@ -1,0 +1,7 @@
+name: "agent-sync-coordinator"
+title: "agent-sync-coordinator"
+description: >-
+  Agent skill for sync-coordinator - invoke with $agent-sync-coordinator
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-sync-coordinator/SKILL.md"

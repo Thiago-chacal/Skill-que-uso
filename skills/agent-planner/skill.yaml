@@ -1,0 +1,7 @@
+name: "agent-planner"
+title: "agent-planner"
+description: >-
+  Agent skill for planner - invoke with $agent-planner
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-planner/SKILL.md"

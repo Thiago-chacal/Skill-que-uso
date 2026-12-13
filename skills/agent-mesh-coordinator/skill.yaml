@@ -1,0 +1,7 @@
+name: "agent-mesh-coordinator"
+title: "agent-mesh-coordinator"
+description: >-
+  Agent skill for mesh-coordinator - invoke with $agent-mesh-coordinator
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-mesh-coordinator/SKILL.md"

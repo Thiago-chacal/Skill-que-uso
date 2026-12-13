@@ -1,0 +1,9 @@
+name: "agent-teams-grok"
+title: "agent-teams-grok"
+description: >-
+  Run Ruflo-style named Agent Teams on Grok Build using the host-agnostic team bus (scripts/grok-
+    team-bus.mjs). Use when coordinating multi-agent pipelines, feature development with
+    architect→coder→tester→reviewer, or replacing Claude SendMessage.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/templates/grok/skills/agent-teams-grok/SKILL.md"

@@ -1,0 +1,9 @@
+name: "agntcy-status"
+title: "agntcy-status"
+description: >-
+  Show AGNTCY/SLIM/CASA integration status: whether the SLIM runtime is installed, an endpoint
+    configured, which transport is default, and what the agntcy mod saw this session. Use when the
+    user asks whether AGNTCY is configured. Read-only; no network call.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-agntcy/skills/agntcy-status/SKILL.md"

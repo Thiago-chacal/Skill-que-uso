@@ -1,0 +1,7 @@
+name: "agent-docs-api-openapi"
+title: "agent-docs-api-openapi"
+description: >-
+  Agent skill for docs-api-openapi - invoke with $agent-docs-api-openapi
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-docs-api-openapi/SKILL.md"

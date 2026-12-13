@@ -1,0 +1,7 @@
+name: "agent-migration-plan"
+title: "agent-migration-plan"
+description: >-
+  Agent skill for migration-plan - invoke with $agent-migration-plan
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-migration-plan/SKILL.md"

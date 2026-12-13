@@ -1,0 +1,7 @@
+name: "agent-specification"
+title: "agent-specification"
+description: >-
+  Agent skill for specification - invoke with $agent-specification
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-specification/SKILL.md"

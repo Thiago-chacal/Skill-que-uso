@@ -1,0 +1,7 @@
+name: "agent-quorum-manager"
+title: "agent-quorum-manager"
+description: >-
+  Agent skill for quorum-manager - invoke with $agent-quorum-manager
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-quorum-manager/SKILL.md"

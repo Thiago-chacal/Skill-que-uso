@@ -1,0 +1,7 @@
+name: "agent-trading-predictor"
+title: "agent-trading-predictor"
+description: >-
+  Agent skill for trading-predictor - invoke with $agent-trading-predictor
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-trading-predictor/SKILL.md"

@@ -1,0 +1,7 @@
+name: "agent-queen-coordinator"
+title: "agent-queen-coordinator"
+description: >-
+  Agent skill for queen-coordinator - invoke with $agent-queen-coordinator
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-queen-coordinator/SKILL.md"

@@ -1,0 +1,7 @@
+name: "agent-v3-memory-specialist"
+title: "agent-v3-memory-specialist"
+description: >-
+  Agent skill for v3-memory-specialist - invoke with $agent-v3-memory-specialist
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-v3-memory-specialist/SKILL.md"

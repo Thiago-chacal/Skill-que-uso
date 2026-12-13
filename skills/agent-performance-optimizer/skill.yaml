@@ -1,0 +1,7 @@
+name: "agent-performance-optimizer"
+title: "agent-performance-optimizer"
+description: >-
+  Agent skill for performance-optimizer - invoke with $agent-performance-optimizer
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-performance-optimizer/SKILL.md"

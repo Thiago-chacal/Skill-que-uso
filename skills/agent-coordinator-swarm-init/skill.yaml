@@ -1,0 +1,7 @@
+name: "agent-coordinator-swarm-init"
+title: "agent-coordinator-swarm-init"
+description: >-
+  Agent skill for coordinator-swarm-init - invoke with $agent-coordinator-swarm-init
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-coordinator-swarm-init/SKILL.md"

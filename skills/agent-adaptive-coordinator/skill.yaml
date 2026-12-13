@@ -1,0 +1,7 @@
+name: "agent-adaptive-coordinator"
+title: "agent-adaptive-coordinator"
+description: >-
+  Agent skill for adaptive-coordinator - invoke with $agent-adaptive-coordinator
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-adaptive-coordinator/SKILL.md"

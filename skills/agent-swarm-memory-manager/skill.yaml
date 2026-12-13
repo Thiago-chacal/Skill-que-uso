@@ -1,0 +1,7 @@
+name: "agent-swarm-memory-manager"
+title: "agent-swarm-memory-manager"
+description: >-
+  Agent skill for swarm-memory-manager - invoke with $agent-swarm-memory-manager
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-swarm-memory-manager/SKILL.md"

@@ -1,0 +1,7 @@
+name: "agent-hierarchical-coordinator"
+title: "agent-hierarchical-coordinator"
+description: >-
+  Agent skill for hierarchical-coordinator - invoke with $agent-hierarchical-coordinator
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-hierarchical-coordinator/SKILL.md"

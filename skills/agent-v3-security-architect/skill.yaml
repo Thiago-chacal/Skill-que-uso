@@ -1,0 +1,7 @@
+name: "agent-v3-security-architect"
+title: "agent-v3-security-architect"
+description: >-
+  Agent skill for v3-security-architect - invoke with $agent-v3-security-architect
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-v3-security-architect/SKILL.md"

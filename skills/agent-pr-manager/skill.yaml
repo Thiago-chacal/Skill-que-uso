@@ -1,0 +1,7 @@
+name: "agent-pr-manager"
+title: "agent-pr-manager"
+description: >-
+  Agent skill for pr-manager - invoke with $agent-pr-manager
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-pr-manager/SKILL.md"

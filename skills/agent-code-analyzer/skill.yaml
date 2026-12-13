@@ -1,0 +1,7 @@
+name: "agent-code-analyzer"
+title: "agent-code-analyzer"
+description: >-
+  Agent skill for code-analyzer - invoke with $agent-code-analyzer
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-code-analyzer/SKILL.md"

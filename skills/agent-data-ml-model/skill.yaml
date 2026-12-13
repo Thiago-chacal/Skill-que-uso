@@ -1,0 +1,7 @@
+name: "agent-data-ml-model"
+title: "agent-data-ml-model"
+description: >-
+  Agent skill for data-ml-model - invoke with $agent-data-ml-model
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-data-ml-model/SKILL.md"

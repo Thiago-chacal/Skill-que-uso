@@ -1,0 +1,7 @@
+name: "agent-analyze-code-quality"
+title: "agent-analyze-code-quality"
+description: >-
+  Agent skill for analyze-code-quality - invoke with $agent-analyze-code-quality
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-analyze-code-quality/SKILL.md"

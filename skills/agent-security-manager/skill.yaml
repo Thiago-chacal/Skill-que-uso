@@ -1,0 +1,7 @@
+name: "agent-security-manager"
+title: "agent-security-manager"
+description: >-
+  Agent skill for security-manager - invoke with $agent-security-manager
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-security-manager/SKILL.md"

@@ -1,0 +1,7 @@
+name: "agent-architecture"
+title: "agent-architecture"
+description: >-
+  Agent skill for architecture - invoke with $agent-architecture
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-architecture/SKILL.md"

@@ -1,0 +1,7 @@
+name: "agent-workflow"
+title: "agent-workflow"
+description: >-
+  Agent skill for workflow - invoke with $agent-workflow
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-workflow/SKILL.md"

@@ -1,0 +1,7 @@
+name: "agent-researcher"
+title: "agent-researcher"
+description: >-
+  Agent skill for researcher - invoke with $agent-researcher
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-researcher/SKILL.md"

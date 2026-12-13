@@ -1,0 +1,8 @@
+name: "adr-verify"
+title: "adr-verify"
+description: >-
+  Read back adr-patterns + adr-edges namespaces, surface dangling refs / supersede cycles / Unknown
+    statuses; exit 1 on cycles
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-adr/skills/adr-verify/SKILL.md"

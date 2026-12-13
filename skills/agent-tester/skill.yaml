@@ -1,0 +1,7 @@
+name: "agent-tester"
+title: "agent-tester"
+description: >-
+  Agent skill for tester - invoke with $agent-tester
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-tester/SKILL.md"

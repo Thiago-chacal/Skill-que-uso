@@ -1,0 +1,7 @@
+name: "agent-sandbox"
+title: "agent-sandbox"
+description: >-
+  Agent skill for sandbox - invoke with $agent-sandbox
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-sandbox/SKILL.md"

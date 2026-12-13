@@ -1,0 +1,7 @@
+name: "agent-swarm-issue"
+title: "agent-swarm-issue"
+description: >-
+  Agent skill for swarm-issue - invoke with $agent-swarm-issue
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-swarm-issue/SKILL.md"

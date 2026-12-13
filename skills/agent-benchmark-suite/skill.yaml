@@ -1,0 +1,7 @@
+name: "agent-benchmark-suite"
+title: "agent-benchmark-suite"
+description: >-
+  Agent skill for benchmark-suite - invoke with $agent-benchmark-suite
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-benchmark-suite/SKILL.md"

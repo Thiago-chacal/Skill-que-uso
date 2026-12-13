@@ -1,0 +1,7 @@
+name: "agent-github-modes"
+title: "agent-github-modes"
+description: >-
+  Agent skill for github-modes - invoke with $agent-github-modes
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-github-modes/SKILL.md"

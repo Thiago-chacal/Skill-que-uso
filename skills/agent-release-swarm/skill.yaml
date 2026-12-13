@@ -1,0 +1,7 @@
+name: "agent-release-swarm"
+title: "agent-release-swarm"
+description: >-
+  Agent skill for release-swarm - invoke with $agent-release-swarm
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-release-swarm/SKILL.md"

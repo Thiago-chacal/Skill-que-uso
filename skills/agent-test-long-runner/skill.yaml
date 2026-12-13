@@ -1,0 +1,7 @@
+name: "agent-test-long-runner"
+title: "agent-test-long-runner"
+description: >-
+  Agent skill for test-long-runner - invoke with $agent-test-long-runner
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/agent-test-long-runner/SKILL.md"
