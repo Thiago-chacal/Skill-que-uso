@@ -1,0 +1,99 @@
+---
+name: capacitor-plugin-upgrades
+description: "Guides the agent through upgrading a Capacitor plugin to a newer major version. Supports upgrades from Capacitor 4 through 8, including multi-version jumps. Covers automated upgrade via official migration tools, Android SDK targets, Gradle configuration, Java/Kotlin versions, iOS deployment targets, the iOS UIScene lifecycle audit for Capacitor 8.5, and manual step-by-step fallback for each version. Do not use for app project upgrade or non-Capacitor plugin frameworks."
+license: MIT
+compatibility: "Requires Node.js and npm; the minimum Node.js version depends on the target Capacitor version."
+metadata:
+  author: capawesome-team
+  source: https://github.com/capawesome-team/skills/tree/main/skills/capacitor-plugin-upgrades
+---
+
+# Capacitor Plugin Upgrade
+
+Upgrade a Capacitor plugin to a newer major version (4→5, 5→6, 6→7, or 7→8).
+
+## Prerequisites
+
+| Target Version | Node.js |
+| -------------- | ------- |
+| 5              | 16+     |
+| 6              | 18+     |
+| 7              | 20+     |
+| 8              | 22+     |
+
+The project must be a Capacitor plugin (not an app project).
+
+Capacitor 9 is not covered by this skill yet.
+
+## Procedures
+
+### Step 1: Detect Current Version
+
+Read `@capacitor/core` version from `package.json` (`devDependencies` or `peerDependencies`). Determine the current major version.
+
+Ask the user for the target version. Default to 8 if not specified.
+
+### Step 2: Execute Upgrade
+
+For each major version jump between the current and target version, apply the corresponding upgrade guide **sequentially**:
+
+| Current → Target | Reference                            |
+| ---------------- | ------------------------------------ |
+| 4 → 5            | `references/upgrade-v4-to-v5.md`   |
+| 5 → 6            | `references/upgrade-v5-to-v6.md`   |
+| 6 → 7            | `references/upgrade-v6-to-v7.md`   |
+| 7 → 8            | `references/upgrade-v7-to-v8.md`   |
+
+For multi-version jumps (e.g., 5 → 8), apply each upgrade in order:
+1. Read and apply `references/upgrade-v5-to-v6.md`
+2. Run `npm install && npx cap sync`, build, and verify the plugin's test/example app
+3. Read and apply `references/upgrade-v6-to-v7.md`
+4. Run `npm install && npx cap sync`, build, and verify the plugin's test/example app
+5. Read and apply `references/upgrade-v7-to-v8.md`
+6. Run `npm install && npx cap sync`, build, and verify the plugin's test/example app
+
+Do **not** skip intermediate versions.
+
+### Step 3: Audit iOS Code for the UIScene Lifecycle
+
+Apply this step when the target version is 8 and the plugin has iOS code.
+
+Capacitor 8.5 moved iOS apps to the UIScene lifecycle. Most plugins need no change. Search the plugin's iOS code for these patterns:
+
+| Pattern | Action |
+| ------- | ------ |
+| `UIApplication.shared.applicationState` | Still works in a single-scene app. In scene-aware code, read the `activationState` of the window scene instead. |
+| Observers of `.capacitorOpenURL` or `.capacitorOpenUniversalLink` | No change. Capacitor still posts both notifications with the same payload. |
+| `.capacitorSceneWillConnect`, `.capacitorSceneOpenURL`, `.capacitorSceneOpenUniversalLink` | These notifications exist only in Capacitor 8.5 and later. A plugin that also supports Capacitor 8.0 to 8.4 must stay on `.capacitorOpenURL` and `.capacitorOpenUniversalLink`. |
+| `tmpWindow` or `TmpViewController` | Both were removed in Capacitor 8.5. Delete the code that uses them. Use the `viewController` of the bridge to present screens. |
+
+Source: [Updating to 8.5](https://capacitorjs.com/docs/v8/updating/8-5#audit-your-custom-code-and-plugins).
+
+### Step 4: Final Verification
+
+After completing all upgrade steps:
+
+```bash
+npm install
+npx cap sync
+```
+
+Build the plugin's test/example app on both platforms to verify.
+
+## Error Handling
+
+* If automated upgrade tools fail, check the terminal output for which steps failed and apply those manually using the steps in the corresponding reference file.
+* If Android build fails after upgrade, run **Tools > AGP Upgrade Assistant** in Android Studio.
+* If iOS build fails, verify the deployment target matches the target version requirements in the reference file.
+* If Gradle property syntax warnings appear (v8+), search all `.gradle` files for property assignments without `=` and update them.
+* If a multi-version upgrade fails mid-way, fix the current version step before proceeding to the next.
+
+## Related Skills
+
+- **`capacitor-app-upgrades`** — If the app project itself also needs upgrading, use this skill.
+- **`capacitor-plugin-spm-support`** — After upgrading a plugin to Capacitor 6+, use this skill to add Swift Package Manager support.
+- **`capacitor-plugin-development`** — For creating new Capacitor plugins from scratch, including scaffolding, native implementation, and publishing.
+
+## Adaptação local (2026-12-12)
+
+Instalada adaptada a partir do repositório de origem (ver manifesto da biblioteca): só textos, sem executar hooks/scripts/instaladores do repo. Quem executa é o Muse (subagentes quando couber), sem Claude Code. Gates do usuário sempre valem: publicar, enviar mensagem em nome dele, pagar/comprar, apagar dados ou mudar contas só com aprovação explícita. Assets, personagens e textos de criadores não são baixados nem copiados como produto — reconstruímos originais equivalentes no mesmo tipo/técnica/acabamento.
