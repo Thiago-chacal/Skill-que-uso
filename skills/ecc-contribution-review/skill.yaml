@@ -1,0 +1,7 @@
+name: "ecc-contribution-review"
+title: "ecc-contribution-review"
+description: >-
+  Prepare an ECC skill contribution for review by organizing repository, install-surface, cross-harness, validation, security, and commit observations into a local proposal. Use when preparing a skill contribution for review.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

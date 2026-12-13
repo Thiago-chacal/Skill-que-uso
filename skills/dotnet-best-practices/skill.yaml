@@ -1,0 +1,7 @@
+name: "dotnet-best-practices"
+title: "dotnet-best-practices"
+description: >-
+  Ensure .NET/C# code meets best practices for the solution/project.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/github/awesome-copilot/blob/main/skills/dotnet-best-practices/SKILL.md"

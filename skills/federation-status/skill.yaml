@@ -1,0 +1,9 @@
+name: "federation-status"
+title: "federation-status"
+description: >-
+  Show federation health — peers, sessions, trust levels, and message metrics. Use when the user
+    asks "is federation healthy?", "show peers", "federation status", or wants to inspect cross-
+    installation agent connectivity.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-federation/skills/federation-status/SKILL.md"

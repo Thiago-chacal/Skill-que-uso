@@ -1,0 +1,7 @@
+name: "ecc-design-system"
+title: "ecc-design-system"
+description: >-
+  Generate a design system from an existing codebase or audit one for visual consistency: extract tokens into design-tokens.json and CSS custom properties, score the UI across 10 dimensions, and flag AI-slop patterns.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

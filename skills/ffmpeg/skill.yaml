@@ -1,0 +1,9 @@
+name: ffmpeg
+title: Ffmpeg
+description: Video and audio processing with FFmpeg. Use for format conversion, resizing,
+  compression, audio extraction, and preparing assets for Remotion. Triggers include
+  converting GIF to MP4, resizing video, extracting audio, compressing files, or any
+  media transformation task.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/OpenMontageInc/OpenMontage

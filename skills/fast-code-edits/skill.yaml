@@ -1,0 +1,10 @@
+name: "fast-code-edits"
+title: "fast-code-edits"
+description: >-
+  Local, millisecond code edits with no LLM call: deterministic codemods (hooks_codemod) and snippet
+    merges into large files (hooks_fast-apply, agent-booster). Use when: mechanical transforms
+    across many files (var-to-const, remove-console, add-logging), or merging a rewritten function
+    into a big file. Skip when: the change needs reasoning (types, error handling, refactors).
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/codex/.agents/skills/fast-code-edits/SKILL.md"

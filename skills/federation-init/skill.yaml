@@ -1,0 +1,7 @@
+name: "federation-init"
+title: "federation-init"
+description: >-
+  Initialize federation on this node — generate keypair and configure peers
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-federation/skills/federation-init/SKILL.md"

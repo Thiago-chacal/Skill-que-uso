@@ -1,0 +1,8 @@
+name: "dossier-collect"
+title: "dossier-collect"
+description: >-
+  Build a graph-structured dossier on a seed entity via parallel fan-out + recursive expansion
+    across web, memory, knowledge-graph, codebase, ADR index, and git intel
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-goals/skills/dossier-collect/SKILL.md"

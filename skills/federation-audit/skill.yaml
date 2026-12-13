@@ -1,0 +1,7 @@
+name: "federation-audit"
+title: "federation-audit"
+description: >-
+  Query federation audit logs with compliance filtering
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-federation/skills/federation-audit/SKILL.md"

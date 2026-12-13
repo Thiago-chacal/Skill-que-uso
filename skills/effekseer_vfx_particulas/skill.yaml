@@ -1,0 +1,6 @@
+name: effekseer_vfx_particulas
+title: Effekseer 1.80.8 — efeitos de partículas (fogo/magia/explosão), CUI e Recorder
+description: Editor de partículas MIT com amostras CC0; conversão headless efkproj para efk/glb provada, PNG só via Recorder na GUI.
+category: Creation
+include_in_prompt: false
+source: Instalação e prova prática 2026-12-11 (relatório ~/workspace/animacao-open-source-10/batches/grupo-motion-vfx.md)
