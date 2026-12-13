@@ -1,0 +1,8 @@
+name: "cost-federation"
+title: "cost-federation"
+description: >-
+  Consumer-side wiring for ADR-097 Phase 3 federation_spend events — per-peer rolling windows +
+    suspension-threshold check
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-cost-tracker/skills/cost-federation/SKILL.md"

@@ -1,0 +1,7 @@
+name: "create-mod"
+title: "create-mod"
+description: >-
+  Scaffold a Claude Code mod (a plugin with a function-hooks module) from ruflo's governed template, then validate and test it. Use when the user asks for a mod, a function hook, or wants Claude Code to modify itself.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-plugin-creator/skills/create-mod/SKILL.md"

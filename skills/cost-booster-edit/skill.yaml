@@ -1,0 +1,8 @@
+name: "cost-booster-edit"
+title: "cost-booster-edit"
+description: >-
+  Apply a simple code transform via agent-booster's WASM engine — sub-millisecond, deterministic, $0
+    (no LLM call). Companion to cost-booster-route.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-cost-tracker/skills/cost-booster-edit/SKILL.md"

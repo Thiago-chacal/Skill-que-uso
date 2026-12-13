@@ -1,0 +1,9 @@
+name: "cost-counterfactual"
+title: "cost-counterfactual"
+description: >-
+  Multi-baseline counterfactual cost analysis. Compares actual session spend to hypothetical always-
+    haiku / always-sonnet / always-opus routing baselines. Answers "is the routing earning its
+    keep?" Negative savings flag over-escalation; positive savings quantify the router's win.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-cost-tracker/skills/cost-counterfactual/SKILL.md"

@@ -1,0 +1,7 @@
+name: "csharp-testing"
+title: "csharp-testing"
+description: >-
+  C# and .NET testing patterns with xUnit, FluentAssertions, mocking, integration tests, and test organization best practices. Use when writing or reviewing xUnit tests, mocks, or integration tests in a C# / .NET project.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

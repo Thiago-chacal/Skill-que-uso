@@ -1,0 +1,9 @@
+name: "diff-analyze"
+title: "diff-analyze"
+description: >-
+  Analyze git diffs for risk scoring, reviewer recommendations, and change classification. Use when
+    preparing a PR, reviewing a large or cross-module change, or before merging to assess risk and
+    pick reviewers.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-jujutsu/skills/diff-analyze/SKILL.md"

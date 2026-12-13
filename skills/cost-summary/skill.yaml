@@ -1,0 +1,8 @@
+name: "cost-summary"
+title: "cost-summary"
+description: >-
+  Single-shot programmatic dump of all cost data — total spend, per-tier, top session, budget
+    status, federation aggregate. JSON or markdown.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-cost-tracker/skills/cost-summary/SKILL.md"

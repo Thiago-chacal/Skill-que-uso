@@ -1,0 +1,9 @@
+name: "cost-session"
+title: "cost-session"
+description: >-
+  Per-message cost breakdown within a single session. The drill-down companion to cost-anomaly —
+    when an outlier session is flagged, this surfaces the specific expensive messages so operators
+    can see whether the cost came from output tokens, cache writes, or model escalations.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-cost-tracker/skills/cost-session/SKILL.md"

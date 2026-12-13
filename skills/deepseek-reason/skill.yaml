@@ -1,0 +1,9 @@
+name: "deepseek-reason"
+title: "deepseek-reason"
+description: >-
+  Reasoning completion against DeepSeek's `deepseek-reasoner` (R1), returning the chain of thought
+    apart from the answer. Use when a task needs step-by-step reasoning from DeepSeek. Reads
+    DEEPSEEK_API_KEY; returns status:degraded when unset or unreachable.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-deepseek-harness/skills/deepseek-reason/SKILL.md"

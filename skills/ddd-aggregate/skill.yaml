@@ -1,0 +1,10 @@
+name: "ddd-aggregate"
+title: "ddd-aggregate"
+description: >-
+  Scaffold an aggregate root with entity, value objects, repository interface, domain events, and
+    test stubs. Use when adding a new aggregate to an existing bounded context, modeling a new
+    business concept that owns invariants, or generating the boilerplate for an entity + repo +
+    events triplet.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-ddd/skills/ddd-aggregate/SKILL.md"

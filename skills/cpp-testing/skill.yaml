@@ -1,0 +1,7 @@
+name: "cpp-testing"
+title: "cpp-testing"
+description: >-
+  Use only when writing/updating/fixing C++ tests, configuring GoogleTest/CTest, diagnosing failing or flaky tests, or adding coverage/sanitizers.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

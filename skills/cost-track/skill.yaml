@@ -1,0 +1,8 @@
+name: "cost-track"
+title: "cost-track"
+description: >-
+  Auto-capture per-session token usage from the Claude Code session jsonl and persist to the cost-
+    tracking namespace
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-cost-tracker/skills/cost-track/SKILL.md"

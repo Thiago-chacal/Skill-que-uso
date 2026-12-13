@@ -1,0 +1,9 @@
+name: "ddd-context"
+title: "ddd-context"
+description: >-
+  Create and manage a DDD bounded context with standard directory structure. Use when starting a new
+    subdomain, splitting a monolith into bounded contexts, or scaffolding the
+    domain/application/infrastructure layout for a fresh module.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-ddd/skills/ddd-context/SKILL.md"

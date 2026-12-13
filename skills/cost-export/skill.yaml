@@ -1,0 +1,8 @@
+name: "cost-export"
+title: "cost-export"
+description: >-
+  Export cost-tracking telemetry in Prometheus textfile or webhook JSON formats — for external
+    observability (Grafana, Datadog, custom dashboards)
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-cost-tracker/skills/cost-export/SKILL.md"

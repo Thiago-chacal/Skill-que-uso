@@ -1,0 +1,7 @@
+name: "daa-agent"
+title: "daa-agent"
+description: >-
+  Create and adapt Dynamic Agentic Architecture agents that learn and evolve
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-daa/skills/daa-agent/SKILL.md"

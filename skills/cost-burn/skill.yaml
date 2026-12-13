@@ -1,0 +1,10 @@
+name: "cost-burn"
+title: "cost-burn"
+description: >-
+  Burn-rate trend over time with optional drift-alert exit code. Bins session spend into buckets,
+    surfaces window-over-window delta, and can exit 1 when latest bucket exceeds prior mean by a
+    configurable %. Distinct from `cost-trend` (benchmark drift); this tracks PRODUCTION spend
+    trajectory.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-cost-tracker/skills/cost-burn/SKILL.md"

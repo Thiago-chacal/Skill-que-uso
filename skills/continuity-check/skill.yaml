@@ -1,0 +1,9 @@
+name: continuity-check
+title: continuity-check
+description: Sweep adjacent shots and takes for continuity breaks (cast, wardrobe,
+  props, grade, lighting, screen direction, timing) at plan level and take level,
+  and report findings with proposed fixes - never edits. Use before locking a cut,
+  after a take is replaced, or when asked "do these cut together?".
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

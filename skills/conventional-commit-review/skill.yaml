@@ -1,0 +1,7 @@
+name: "conventional-commit-review"
+title: "conventional-commit-review"
+description: >-
+  Reviews staged changes and drafts a Conventional Commits-compliant commit message with the right type, scope, and length. Use before committing, or when the user asks to write, fix, or review a commit message.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

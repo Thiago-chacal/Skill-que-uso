@@ -1,0 +1,8 @@
+name: "cost-compact-context"
+title: "cost-compact-context"
+description: >-
+  Wrap getTokenOptimizer().getCompactContext() to retrieve compacted ReasoningBank context for cost-
+    analysis queries; report bridge-reported tokensSaved
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-cost-tracker/skills/cost-compact-context/SKILL.md"

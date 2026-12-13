@@ -1,0 +1,7 @@
+name: "create-plugin"
+title: "create-plugin"
+description: >-
+  Scaffold a new Claude Code plugin with proper directory structure, plugin.json, skills, commands, and agents
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-plugin-creator/skills/create-plugin/SKILL.md"

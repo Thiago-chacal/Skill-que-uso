@@ -1,0 +1,7 @@
+name: "cost-report"
+title: "cost-report"
+description: >-
+  Generate a cost report showing token usage and USD costs by agent and model
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-cost-tracker/skills/cost-report/SKILL.md"

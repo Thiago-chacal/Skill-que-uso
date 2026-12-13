@@ -1,0 +1,7 @@
+name: "cpp-coding-standards"
+title: "cpp-coding-standards"
+description: >-
+  C++ coding standards based on the C++ Core Guidelines (isocpp.github.io). Use when writing, reviewing, or refactoring C++ code to enforce modern, safe, and idiomatic practices.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

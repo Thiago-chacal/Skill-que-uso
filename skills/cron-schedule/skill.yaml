@@ -1,0 +1,7 @@
+name: "cron-schedule"
+title: "cron-schedule"
+description: >-
+  Schedule persistent background workers via CronCreate
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-loop-workers/skills/cron-schedule/SKILL.md"

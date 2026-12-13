@@ -1,0 +1,7 @@
+name: "coordinate-team-work"
+title: "coordinate-team-work"
+description: >-
+  Creates, assigns, and updates tasks in an AI team run so work has one owner and one deliverable each. Use when the user asks to break down, assign, claim, block, or complete tasks in a run. Changes recorded task state only.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-ai-team/skills/coordinate-team-work/SKILL.md"

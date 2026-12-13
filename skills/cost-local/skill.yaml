@@ -1,0 +1,9 @@
+name: "cost-local"
+title: "cost-local"
+description: >-
+  Cost per million tokens on hardware you own (Ollama, llama.cpp, vLLM, LM Studio) from watts,
+    electricity price, hardware price and measured tokens/second, and the utilisation at which local
+    beats a hosted model. Use for local-vs-API break-even questions.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-cost-tracker/skills/cost-local/SKILL.md"

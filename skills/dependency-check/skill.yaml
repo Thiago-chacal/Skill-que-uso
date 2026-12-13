@@ -1,0 +1,9 @@
+name: "dependency-check"
+title: "dependency-check"
+description: >-
+  Scan project dependencies for known vulnerabilities and CVEs. Use when auditing third-party
+    packages, before releases, after `npm install`/lockfile changes, or when investigating reported
+    CVE advisories.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-security-audit/skills/dependency-check/SKILL.md"

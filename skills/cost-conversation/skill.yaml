@@ -1,0 +1,8 @@
+name: "cost-conversation"
+title: "cost-conversation"
+description: >-
+  Per-conversation cost view — list every session in cost-tracking with started-at, message count,
+    top model, and total cost
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-cost-tracker/skills/cost-conversation/SKILL.md"

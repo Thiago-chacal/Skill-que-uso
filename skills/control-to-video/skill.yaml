@@ -1,0 +1,9 @@
+name: control-to-video
+title: control-to-video
+description: Generate video that follows a control signal (depth, OpenPose skeleton
+  or canny edges extracted from a reference or previs clip) with open-weights LTX-2
+  and Wan 2.2 Fun Control / Wan VACE in ComfyUI. Use when motion, blocking or layout
+  must match a source clip exactly.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

@@ -1,0 +1,9 @@
+name: "cross-host-federation"
+title: "cross-host-federation"
+description: >-
+  Join and operate a signed cross-host agentbbs federation and coordinate work claims across nodes.
+    Use when connecting ruflo agents across machines, sharing tasks or results between hosts, or
+    standing up a federation hub; skip for single-host work.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-bbs-federation/skills/cross-host-federation/SKILL.md"

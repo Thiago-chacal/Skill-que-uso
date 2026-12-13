@@ -1,0 +1,9 @@
+name: "cost-ledger"
+title: "cost-ledger"
+description: >-
+  One cost view across Claude Code, Codex and Grok on this machine — spend, tokens, cache hit ratio
+    per provider and model, with unpriced models flagged. Use when asked "what did I spend", "how
+    much did Codex cost", or to compare providers. Local logs only, nothing is sent.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-cost-tracker/skills/cost-ledger/SKILL.md"

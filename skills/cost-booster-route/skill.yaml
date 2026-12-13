@@ -1,0 +1,8 @@
+name: "cost-booster-route"
+title: "cost-booster-route"
+description: >-
+  Route tasks through hooks_route, partition by Agent Booster availability, and report Tier 1 bypass
+    utilization with $0 cost
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-cost-tracker/skills/cost-booster-route/SKILL.md"
