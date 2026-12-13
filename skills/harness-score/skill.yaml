@@ -1,0 +1,9 @@
+name: "harness-score"
+title: "harness-score"
+description: >-
+  5-dimension harness readiness scorecard from `metaharness score {path}` (harnessFit,
+    compileConfidence, taskCoverage, toolSafety, memoryUsefulness, plus cost per run). Use when
+    rating a repo as an agent harness. Pure-read; degrades gracefully without MetaHarness.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-metaharness/skills/harness-score/SKILL.md"

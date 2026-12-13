@@ -1,0 +1,9 @@
+name: "harness-learn"
+title: "harness-learn"
+description: >-
+  Run a GEPA learning cycle via `metaharness learn`, optimizing a harness genome against a SWE-
+    bench-style slice. Use when training a harness genome. $0 dry-run by default; `--run` opts into
+    spend. Needs a metaharness checkout (--repo or $METAHARNESS_REPO).
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-metaharness/skills/harness-learn/SKILL.md"

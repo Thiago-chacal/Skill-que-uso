@@ -1,0 +1,8 @@
+name: heygen
+title: Heygen
+description: '[DEPRECATED] Use `create-video` for prompt-based video generation or
+  `avatar-video` for precise avatar/scene control. This legacy skill combines both
+  workflows — the newer focused skills provide clearer guidance.'
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/OpenMontageInc/OpenMontage

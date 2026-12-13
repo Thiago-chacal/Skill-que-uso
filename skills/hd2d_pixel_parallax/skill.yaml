@@ -1,0 +1,6 @@
+name: hd2d_pixel_parallax
+title: HD-2D Pixel: pixel art com profundidade
+description: Pixel art desenhada em baixa resolução e ampliada com NEAREST, com camadas de parallax, luzes quentes e profundidade estilo HD-2D, para RPG retrô e nostalgia.
+category: Creation
+include_in_prompt: false
+source: Repertório 9 estilos em código 2026-12-11 (relatório em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/files/repertorio-9-estilos-2026-12-11.md; templates em ~/workspace/repertorio-9-estilos/)

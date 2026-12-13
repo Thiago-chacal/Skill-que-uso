@@ -1,0 +1,9 @@
+name: "harness-mcp-scan"
+title: "harness-mcp-scan"
+description: >-
+  Static security scan of a harness's declared MCP surface via `harness mcp-scan {path}`. Reads
+    `.mcp/servers.json` + `.harness/claims.json`. Pure-read, no dispatch. Exits 1 on findings at or
+    above `--fail-on` severity.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-metaharness/skills/harness-mcp-scan/SKILL.md"

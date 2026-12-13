@@ -1,0 +1,9 @@
+name: "harness-drift-from-history"
+title: "harness-drift-from-history"
+description: >-
+  One-command drift detection: run a fresh metaharness audit, diff it against the latest stored
+    audit by ADR-152 similarity, and alert when the distance crosses `--threshold`. Use when
+    checking whether a harness has drifted since its last audit.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-metaharness/skills/harness-drift-from-history/SKILL.md"

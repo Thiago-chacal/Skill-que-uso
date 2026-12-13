@@ -1,0 +1,9 @@
+name: "harness-gepa"
+title: "harness-gepa"
+description: >-
+  Load, validate or render a GEPA genome, or classify failure modes in a run transcript, via
+    @metaharness/darwin/gepa. Use when inspecting or auditing a genome; use harness-evolve for
+    sandbox-scored evolution. Degrades gracefully without darwin.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-metaharness/skills/harness-gepa/SKILL.md"

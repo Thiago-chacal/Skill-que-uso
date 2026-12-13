@@ -1,0 +1,6 @@
+name: "heygen-media-use"
+title: "heygen-media-use"
+description: "Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks - with HeyGen or free local tools, and mix placed audio. Also for footage that looks dark, flat or dull, or should be stylized or hidden."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/heygen-com/hyperframes"

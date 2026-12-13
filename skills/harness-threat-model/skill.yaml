@@ -1,0 +1,8 @@
+name: "harness-threat-model"
+title: "harness-threat-model"
+description: >-
+  Enterprise-review-grade threat model from `harness threat-model {path}`. Categorizes MCP-surface
+    threats; emits `worst: 'clean'|'low'|'medium'|'high'` + per-threat findings. Pure-read.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-metaharness/skills/harness-threat-model/SKILL.md"

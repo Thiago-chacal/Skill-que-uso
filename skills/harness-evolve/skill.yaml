@@ -1,0 +1,9 @@
+name: "harness-evolve"
+title: "harness-evolve"
+description: >-
+  Run `@metaharness/darwin evolve {repo}`: mutate a harness's seven policy surfaces, sandbox-score
+    each variant and promote only measured wins. Use when evolving a harness against its tests or a
+    bench suite. Degrades gracefully without darwin (ADR-150/153).
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-metaharness/skills/harness-evolve/SKILL.md"

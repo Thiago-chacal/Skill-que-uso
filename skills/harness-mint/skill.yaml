@@ -1,0 +1,9 @@
+name: "harness-mint"
+title: "harness-mint"
+description: >-
+  Scaffold a custom AI agent harness via `metaharness new {name} --template {id} --host {id}`. Use
+    when the user wants a new standalone harness. Dry-run unless --confirm is passed, and refuses to
+    write inside the calling repo.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-metaharness/skills/harness-mint/SKILL.md"

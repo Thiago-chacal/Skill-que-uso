@@ -1,0 +1,9 @@
+name: "harness-security-bench"
+title: "harness-security-bench"
+description: >-
+  Run `@metaharness/darwin security bench` (Darwin Shield): evolve a security-detection harness on a
+    10-vuln/9-decoy corpus and grade TPR/FPR/patch/repro against four baselines. Use when
+    benchmarking security-harness detection. Degrades gracefully without darwin.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-metaharness/skills/harness-security-bench/SKILL.md"

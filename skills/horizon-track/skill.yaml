@@ -1,0 +1,8 @@
+name: "horizon-track"
+title: "horizon-track"
+description: >-
+  Track long-horizon objectives across multiple sessions with milestone checkpoints, progress
+    persistence, and drift detection
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-goals/skills/horizon-track/SKILL.md"

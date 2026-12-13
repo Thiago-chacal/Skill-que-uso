@@ -1,0 +1,9 @@
+name: "harness-bench"
+title: "harness-bench"
+description: >-
+  Create (`bench create {repo}`) or verify (`bench verify {suite.json}`) a @metaharness/darwin bench
+    suite, the fixed corpus `harness-evolve --bench` scores variants against. Use when preparing an
+    evolution benchmark. Degrades gracefully without darwin.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-metaharness/skills/harness-bench/SKILL.md"

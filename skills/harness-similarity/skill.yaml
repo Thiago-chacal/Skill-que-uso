@@ -1,0 +1,9 @@
+name: "harness-similarity"
+title: "harness-similarity"
+description: >-
+  Weighted similarity (ADR-152) between two harness fingerprints (genome + score JSON): an overall
+    score in [0,1] plus per-component breakdown. Use when comparing two harnesses or detecting drift
+    between them. Pure TypeScript; needs no @metaharness package.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-metaharness/skills/harness-similarity/SKILL.md"

@@ -1,0 +1,6 @@
+name: "heygen-hyperframes-cli"
+title: "heygen-hyperframes-cli"
+description: "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/heygen-com/hyperframes"

@@ -1,0 +1,9 @@
+name: "harness-oia-audit"
+title: "harness-oia-audit"
+description: >-
+  Composite Phase-2 audit worker (ADR-150). Bundles harness oia-manifest + threat-model + mcp-scan
+    into one timestamped audit record stored in the `metaharness-audit` memory namespace. Designed
+    for cron-scheduled drift detection.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-metaharness/skills/harness-oia-audit/SKILL.md"
