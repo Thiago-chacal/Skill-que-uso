@@ -1,0 +1,6 @@
+name: "remotion-create"
+title: "remotion-create"
+description: "Create a new Remotion video"
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/remotion-dev/skills"

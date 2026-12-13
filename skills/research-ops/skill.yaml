@@ -1,0 +1,7 @@
+name: "research-ops"
+title: "research-ops"
+description: >-
+  Evidence-first current-state research workflow for ECC. Use when the user wants fresh facts, comparisons, enrichment, or a recommendation built from current public evidence and any supplied local context.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

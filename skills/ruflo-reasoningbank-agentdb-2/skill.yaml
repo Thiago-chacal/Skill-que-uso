@@ -1,0 +1,10 @@
+name: "ruflo-reasoningbank-agentdb-2"
+title: "ruflo-reasoningbank-agentdb-2"
+description: >-
+  Implement ReasoningBank adaptive learning with AgentDB's 150x faster vector database. Includes
+    trajectory tracking, verdict judgment, memory distillation, and pattern recognition. Use when
+    building self-learning agents, optimizing decision-making, or implementing experience replay
+    systems.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/reasoningbank-agentdb/SKILL.md"

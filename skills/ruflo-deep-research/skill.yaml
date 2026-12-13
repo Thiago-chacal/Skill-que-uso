@@ -1,0 +1,8 @@
+name: "ruflo-deep-research"
+title: "ruflo-deep-research"
+description: >-
+  Orchestrate multi-phase deep research with web search, memory retrieval, pattern matching, and
+    synthesis into structured findings
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-goals/skills/deep-research/SKILL.md"

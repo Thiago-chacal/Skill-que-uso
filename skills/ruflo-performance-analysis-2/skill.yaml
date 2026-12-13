@@ -1,0 +1,8 @@
+name: "ruflo-performance-analysis-2"
+title: "ruflo-performance-analysis-2"
+description: >-
+  Comprehensive performance analysis, bottleneck detection, and optimization recommendations for
+    Claude Flow swarms
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/performance-analysis/SKILL.md"

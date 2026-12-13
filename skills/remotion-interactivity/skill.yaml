@@ -1,0 +1,6 @@
+name: "remotion-interactivity"
+title: "remotion-interactivity"
+description: "Structures Remotion markup so layers, timing and styles are editable in Remotion Studio. Use when writing a new composition or restructuring existing markup."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/remotion-dev/skills"

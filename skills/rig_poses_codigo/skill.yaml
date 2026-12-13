@@ -1,0 +1,26 @@
+name: rig_poses_codigo
+title: Code Rig and Pose Animation for Reels
+description: Build fluid code-animated stick or simple 2D characters for vertical Reels with a reusable rig, pose library, living layers and caption-safe compositing.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 858b6b6f
+  - 42fc0384
+  - 3c62b9f8
+  - 2c4cbbf1
+  - ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/files/repertorio-animacao-2026-12-11.md
+  - /home/hatch/workspace/custom-skills/pose-library-design/SKILL.md
+  - /home/hatch/workspace/custom-skills/stick-figure/SKILL.md
+  - /home/hatch/workspace/custom-skills/directing-stickman-videos/SKILL.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window, animated Reel productions using this skill need no redo for static characters, frame rate judder or captions covering characters, and at least one production is delivered without a fluidity correction from the user. No relevant production in the window counts as insufficient evidence, not success.
+    window_days: 14
+  needs_review: false
+  rationale: 'Animation quality drove repeated redo cycles in one day. The user corrected caption-only animation (858b6b6f), then low animation level after research (42fc0384), then static characters with only camera movement (3c62b9f8), and on 2026-12-11 still judged fluidity much in need of improvement (2c4cbbf1). The repertoire research in repertorio-animacao-2026-12-11.md diagnosed method rather than software and named the missing authored rig and pose skill. Existing coverage read in this audit is generic or external: pose_library_design is a brief generic pattern, stick_figure lacks its engine files locally, and directing_stickman_videos is a large imported multi-style workflow. None codifies this pipeline of code characters over prepared backgrounds with unified frame rate, living layers, bottom caption safe area, continuity checks and version preservation. This narrow managed skill captures exactly those measured lessons without duplicating the imported libraries.'
+  review_after: 2026-12-25T12:10:57.388454+00:00
+  reviewed_at: 2026-12-11T12:10:57.388454+00:00
+  run_id: sirun_ef742dbef7004e7f8e057dbeefc15167

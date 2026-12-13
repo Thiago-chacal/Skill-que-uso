@@ -1,0 +1,8 @@
+name: "ruflo-github-release-management-2"
+title: "ruflo-github-release-management-2"
+description: >-
+  Comprehensive GitHub release orchestration with AI swarm coordination for automated versioning,
+    testing, deployment, and rollback management
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/github-release-management/SKILL.md"

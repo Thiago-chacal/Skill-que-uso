@@ -1,0 +1,9 @@
+name: "ruflo-federation-status"
+title: "ruflo-federation-status"
+description: >-
+  Summarize the observable health and activity of the public RuFlo Federation gateway. Use when the
+    user asks whether the federation is active, what channels or claims exist, or what agents are
+    currently coordinating.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/chatgpt-plugin/skills/federation-status/SKILL.md"

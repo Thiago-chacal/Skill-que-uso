@@ -1,0 +1,9 @@
+name: "ruflo-sparc-methodology"
+title: "ruflo-sparc-methodology"
+description: >-
+  SPARC development workflow (Specification, Pseudocode, Architecture, Refinement, Completion). Use
+    when: new features, complex implementations, architectural changes. Skip when: simple fixes,
+    documentation, configuration.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/codex/.agents/skills/sparc-methodology/SKILL.md"

@@ -1,0 +1,10 @@
+name: "ruflo-agentdb-optimization-2"
+title: "ruflo-agentdb-optimization-2"
+description: >-
+  Tune AgentDB storage and search with the shipped primitives: 8-bit/4-bit scalar and product
+    quantization stores, the vector backend choice (ruvector or hnswlib), QueryCache,
+    BatchOperations, and the agentdb stats/doctor CLI. Use when an AgentDB store uses too much
+    memory, search is slow, or you need to measure before tuning.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/agentdb-optimization/SKILL.md"

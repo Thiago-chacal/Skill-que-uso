@@ -1,0 +1,10 @@
+name: "ruflo-agentdb-advanced-2"
+title: "ruflo-agentdb-advanced-2"
+description: >-
+  Advanced AgentDB usage with the shipped API: several AgentDB databases side by side, distance
+    metrics and MMR in vector-search, keyword (BM25) plus metadata-filtered search, context
+    synthesis, causal memory, and export/import between machines. Use when combining several AgentDB
+    stores, filtering or diversifying results, or moving data between nodes.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/agentdb-advanced/SKILL.md"

@@ -1,0 +1,6 @@
+name: "remotion-best-practices"
+title: "remotion-best-practices"
+description: "Router for all Remotion skills"
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/remotion-dev/skills"

@@ -1,0 +1,9 @@
+name: "ruflo-agentdb-advanced"
+title: "ruflo-agentdb-advanced"
+description: >-
+  Master advanced AgentDB features including QUIC synchronization, multi-database management, custom
+    distance metrics, hybrid search, and distributed systems integration. Use when building
+    distributed AI systems, multi-agent coordination, or advanced vector search applications.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-advanced/SKILL.md"

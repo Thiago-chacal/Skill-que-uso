@@ -1,0 +1,8 @@
+name: "ruflo-security-audit"
+title: "ruflo-security-audit"
+description: >-
+  Security scanning and vulnerability detection. Use when: authentication, authorization, payment
+    processing, user data. Skip when: read-only operations, internal tooling.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/codex/.agents/skills/security-audit/SKILL.md"

@@ -1,0 +1,6 @@
+name: "remotion-docs"
+title: "remotion-docs"
+description: "Search Remotion documentation"
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/remotion-dev/skills"

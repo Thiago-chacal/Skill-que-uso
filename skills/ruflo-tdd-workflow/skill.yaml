@@ -1,0 +1,7 @@
+name: "ruflo-tdd-workflow"
+title: "ruflo-tdd-workflow"
+description: >-
+  TDD London School workflow -- mock-first, outside-in test development
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-testgen/skills/tdd-workflow/SKILL.md"

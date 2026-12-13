@@ -1,0 +1,7 @@
+name: "ruflo-git-workflow"
+title: "ruflo-git-workflow"
+description: >-
+  Advanced git workflows with branch management, conflict resolution, and PR lifecycle
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-jujutsu/skills/git-workflow/SKILL.md"

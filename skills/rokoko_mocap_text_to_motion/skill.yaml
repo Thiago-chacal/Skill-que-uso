@@ -1,0 +1,6 @@
+name: rokoko_mocap_text_to_motion
+title: Mocap e text-to-motion com Rokoko
+description: Usar Rokoko (vídeo-para-mocap e text-to-motion) como rota comercial limpa de movimento 3D, respeitando limites do plano gratuito.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de modelos de animação atuais 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/modelos-*.md)

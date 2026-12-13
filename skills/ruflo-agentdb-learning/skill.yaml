@@ -1,0 +1,9 @@
+name: "ruflo-agentdb-learning"
+title: "ruflo-agentdb-learning"
+description: >-
+  Create and train AI learning plugins with AgentDB's 9 reinforcement learning algorithms. Includes
+    Decision Transformer, Q-Learning, SARSA, Actor-Critic, and more. Use when building self-learning
+    agents, implementing RL, or optimizing agent behavior through experience.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-learning/SKILL.md"

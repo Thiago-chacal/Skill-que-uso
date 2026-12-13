@@ -1,0 +1,5 @@
+name: sculta-props-3d
+description: Props e objetos 3D por código com Sculta local isolado, GLB/PNG para cenas.
+version: 0.4.6
+source: github.com/wrong-nebula/sculta@12da27e
+license: GPL-3.0-or-later

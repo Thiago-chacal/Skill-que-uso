@@ -1,0 +1,10 @@
+name: "ruflo-graph-mincut"
+title: "ruflo-graph-mincut"
+description: >-
+  Find the weakest boundary in a dependency or knowledge graph with an exact minimum cut
+    (@ruvector/mincut-wasm via ruvector). Use when the user asks where to split a module, which
+    files are loosely coupled, what cluster a node belongs to, or how to partition work between
+    agents. Skip for shortest paths or simple neighbour lookups (use agentdb_graph-query k-hop).
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/graph-mincut/SKILL.md"

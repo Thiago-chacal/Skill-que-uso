@@ -1,0 +1,9 @@
+name: "safety-scan"
+title: "safety-scan"
+description: >-
+  Scan inputs for prompt injection, unsafe content, and adversarial attacks using AIDefence. Use
+    when processing untrusted input (user submissions, API payloads, webhook data, tool outputs)
+    before passing it to a model or executing it.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-aidefence/skills/safety-scan/SKILL.md"

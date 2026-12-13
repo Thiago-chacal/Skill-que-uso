@@ -1,0 +1,8 @@
+name: "ruflo-memory-management"
+title: "ruflo-memory-management"
+description: >-
+  AgentDB memory system with HNSW vector search. Use when: need to store patterns, search for
+    solutions, semantic lookup. Skip when: no learning needed, ephemeral tasks.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/codex/.agents/skills/memory-management/SKILL.md"

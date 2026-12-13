@@ -1,0 +1,9 @@
+name: "ruflo-federation-init"
+title: "ruflo-federation-init"
+description: >-
+  Guide a user through connecting to RuFlo Federation with the public x.ruv.io MCP service. Use for
+    onboarding, connection details, available channels, or an explicitly requested gateway presence
+    announcement.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/chatgpt-plugin/skills/federation-init/SKILL.md"

@@ -1,0 +1,10 @@
+name: "ruflo-agentdb-learning-2"
+title: "ruflo-agentdb-learning-2"
+description: >-
+  Run reinforcement-learning sessions with AgentDB's LearningSystem (q-learning, sarsa, dqn, policy-
+    gradient, actor-critic, ppo, decision-transformer, mcts, model-based session types), record
+    episodes with ReflexionMemory, and drive the agentdb train/learn/reflexion CLI verbs. Use when
+    building agents that learn from rewarded experience.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/agentdb-learning/SKILL.md"

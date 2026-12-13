@@ -1,0 +1,9 @@
+name: "ruflo-swarm-orchestration-3"
+title: "ruflo-swarm-orchestration-3"
+description: >-
+  Orchestrate multi-agent swarms with agentic-flow for parallel task execution, dynamic topology,
+    and intelligent coordination. Use when scaling beyond single agents, implementing complex
+    workflows, or building distributed AI systems.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/swarm-orchestration/SKILL.md"

@@ -1,0 +1,7 @@
+name: "ruflo-flow-nexus-swarm"
+title: "ruflo-flow-nexus-swarm"
+description: >-
+  Cloud-based AI swarm deployment and event-driven workflow automation with Flow Nexus platform
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/flow-nexus-swarm/SKILL.md"

@@ -1,0 +1,7 @@
+name: "session-persist"
+title: "session-persist"
+description: >-
+  Persist and restore agent sessions across conversations with state snapshots
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-rvf/skills/session-persist/SKILL.md"

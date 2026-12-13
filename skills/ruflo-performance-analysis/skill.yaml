@@ -1,0 +1,9 @@
+name: "ruflo-performance-analysis"
+title: "ruflo-performance-analysis"
+description: >-
+  Performance profiling, benchmarking, and optimization. Use when: slow operations, regressions,
+    memory pressure, release validation. Skip when: early prototyping, documentation, configuration-
+    only changes.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/codex/.agents/skills/performance-analysis/SKILL.md"

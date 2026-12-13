@@ -1,0 +1,9 @@
+name: "ruflo-skill-builder"
+title: "ruflo-skill-builder"
+description: >-
+  Create new Claude Code Skills with proper YAML frontmatter, progressive disclosure structure, and
+    complete directory organization. Use when you need to build custom skills for specific
+    workflows, generate skill templates, or understand the Claude Skills specification.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/skill-builder/SKILL.md"

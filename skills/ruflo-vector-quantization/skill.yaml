@@ -1,0 +1,10 @@
+name: "ruflo-vector-quantization"
+title: "ruflo-vector-quantization"
+description: >-
+  Semantic vector search and 1-bit RaBitQ quantization over ruflo memory. Use when the user needs
+    similarity search over stored patterns or embeddings, wants to shrink a large embedding store
+    (~32x smaller), or asks why recall is low. Skip for exact key lookups (use memory_retrieve) or
+    tiny stores (<1k entries), where plain search is already exact.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/vector-quantization/SKILL.md"

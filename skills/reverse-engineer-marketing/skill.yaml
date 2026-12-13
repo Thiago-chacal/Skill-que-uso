@@ -1,0 +1,6 @@
+name: "reverse-engineer-marketing"
+title: "Reverse Engineer Marketing"
+description: "When the user wants to know how another company grew and what to copy, or asks what a competitor did and when: a dated log of their moves against their traffic from public data, archives, job posts, reviews, and their funnel, compared with the user's data, ending in plays routed to other skills. Also finds where competitors are weak. For a snapshot profile, see competitor-profiling. For comparison pages, see competitors."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/coreyhaines31/marketingskills"

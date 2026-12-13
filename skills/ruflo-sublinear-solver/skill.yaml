@@ -1,0 +1,10 @@
+name: "ruflo-sublinear-solver"
+title: "ruflo-sublinear-solver"
+description: >-
+  Solve large sparse diagonally dominant linear systems (Mx = b) and estimate single solution
+    entries without a full solve, using sublinear-time-solver. Use for Laplacian or graph systems,
+    influence estimates, or when only a few entries of the solution are needed. Skip for small
+    graphs or plain PageRank: ruflo's built-in power iteration is much faster there.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/sublinear-solver/SKILL.md"

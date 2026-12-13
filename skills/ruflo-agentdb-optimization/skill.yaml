@@ -1,0 +1,9 @@
+name: "ruflo-agentdb-optimization"
+title: "ruflo-agentdb-optimization"
+description: >-
+  Optimize AgentDB performance with quantization (4-32x memory reduction), HNSW indexing (150x
+    faster search), caching, and batch operations. Use when optimizing memory usage, improving
+    search speed, or scaling to millions of vectors.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/agentdb-optimization/SKILL.md"

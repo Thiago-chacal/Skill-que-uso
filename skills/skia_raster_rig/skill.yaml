@@ -1,0 +1,6 @@
+name: skia_raster_rig
+title: Skia raster para o rig em código
+description: Upgrade visual do render do rig com skia-python em CPU (AA, gradiente, blend, texto) sem trocar poses/timing.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de repositórios open-source de animação 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/repos-*.md)

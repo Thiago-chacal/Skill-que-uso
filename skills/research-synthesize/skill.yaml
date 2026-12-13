@@ -1,0 +1,8 @@
+name: "research-synthesize"
+title: "research-synthesize"
+description: >-
+  Synthesize research findings from memory into structured reports with evidence grading,
+    contradiction resolution, and actionable recommendations
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-goals/skills/research-synthesize/SKILL.md"

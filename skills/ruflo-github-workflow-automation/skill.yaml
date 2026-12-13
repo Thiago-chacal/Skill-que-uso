@@ -1,0 +1,8 @@
+name: "ruflo-github-workflow-automation"
+title: "ruflo-github-workflow-automation"
+description: >-
+  Advanced GitHub Actions workflow automation with AI swarm coordination, intelligent CI/CD
+    pipelines, and comprehensive repository management
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/github-workflow-automation/SKILL.md"

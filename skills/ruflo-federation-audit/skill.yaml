@@ -1,0 +1,9 @@
+name: "ruflo-federation-audit"
+title: "ruflo-federation-audit"
+description: >-
+  Review the signed coordination evidence visible through RuFlo Federation. Use to inspect recent
+    messages, channel activity, and work-claim history for inconsistencies or follow-up without
+    changing shared state.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/chatgpt-plugin/skills/federation-audit/SKILL.md"

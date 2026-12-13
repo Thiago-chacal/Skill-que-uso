@@ -1,0 +1,8 @@
+name: "ruflo-sparc-methodology-3"
+title: "ruflo-sparc-methodology-3"
+description: >-
+  SPARC (Specification, Pseudocode, Architecture, Refinement, Completion) comprehensive development
+    methodology with multi-agent orchestration
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/sparc-methodology/SKILL.md"

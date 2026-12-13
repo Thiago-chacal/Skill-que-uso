@@ -1,0 +1,8 @@
+name: "ruflo-hive-mind-advanced"
+title: "ruflo-hive-mind-advanced"
+description: >-
+  Advanced Hive Mind collective intelligence system for queen-led multi-agent coordination with
+    consensus mechanisms and persistent memory
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/hive-mind-advanced/SKILL.md"

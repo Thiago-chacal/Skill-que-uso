@@ -1,0 +1,6 @@
+name: "remotion-saas"
+title: "remotion-saas"
+description: "Build an app with Remotion"
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/remotion-dev/skills"

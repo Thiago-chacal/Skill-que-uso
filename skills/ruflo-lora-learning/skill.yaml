@@ -1,0 +1,10 @@
+name: "ruflo-lora-learning"
+title: "ruflo-lora-learning"
+description: >-
+  Train and use ruflo's on-device learning: MicroLoRA adapters on @ruvector/learning-wasm
+    (microsecond-scale WASM adaptation), trajectory recording and pattern learning. Use when the
+    user wants ruflo to learn from successful tasks, adapt routing to a project, or check whether
+    WASM learning is active. Skip for one-off tasks with no feedback signal.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/lora-learning/SKILL.md"

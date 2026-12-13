@@ -1,0 +1,8 @@
+name: "ruflo-v3-cli-modernization"
+title: "ruflo-v3-cli-modernization"
+description: >-
+  CLI modernization and hooks system enhancement for claude-flow v3. Implements interactive prompts,
+    command decomposition, enhanced hooks integration, and intelligent workflow automation.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-cli-modernization/SKILL.md"

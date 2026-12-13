@@ -1,0 +1,6 @@
+name: "remotion-multimedia"
+title: "remotion-multimedia"
+description: "Interacting with Mediabunny"
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/remotion-dev/skills"

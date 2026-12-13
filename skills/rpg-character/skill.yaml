@@ -1,0 +1,12 @@
+name: rpg-character
+title: rpg-character
+description: Create a rigged voxel humanoid with a full RPG animation set (idle/walk/run/jump,
+  sword slash/stab/overhead, two-hand chop, mining, spellcasting, block, hit, death,
+  interact, pick-up, sit) from a one-line idea or an existing mesh/.vox — fal concept
+  + Hunyuan-3D → voxelizer → headless Blender derives the skeleton from the voxel
+  grid and retargets CC0 KayKit clips onto it → glTF with weapon slots and props.
+  Use when asked to make, rig or animate a character, hero, NPC, player avatar, villager,
+  enemy humanoid, or to give a character sword / mining / chopping / magic animations.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/rehan-remade/animated-asset-skill

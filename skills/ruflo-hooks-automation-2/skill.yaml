@@ -1,0 +1,9 @@
+name: "ruflo-hooks-automation-2"
+title: "ruflo-hooks-automation-2"
+description: >-
+  Automated coordination, formatting, and learning from Claude Code operations using intelligent
+    hooks with MCP integration. Includes pre/post task hooks, session management, Git integration,
+    memory coordination, and neural pattern training for enhanced development workflows.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/hooks-automation/SKILL.md"

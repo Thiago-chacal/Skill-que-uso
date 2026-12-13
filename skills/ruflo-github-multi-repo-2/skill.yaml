@@ -1,0 +1,8 @@
+name: "ruflo-github-multi-repo-2"
+title: "ruflo-github-multi-repo-2"
+description: >-
+  Multi-repository coordination, synchronization, and architecture management with AI swarm
+    orchestration
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/github-multi-repo/SKILL.md"

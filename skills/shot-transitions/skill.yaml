@@ -1,0 +1,9 @@
+name: shot-transitions
+title: shot-transitions
+description: Generate a bridging transition clip between two shots (first-frame/last-frame
+  video) with open-weights LTX-2.5 or LTX-2.3 transition LoRA via Seam's graphs, with
+  an optional VLM that describes both frames to write the transition prompt. Use for
+  match cuts, morphs and seamless scene changes.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

@@ -1,0 +1,3 @@
+name: ruff-lint-format
+description: Lint+format Python rapido com ruff nos nossos projetos; corrigir so com --fix revisado.
+source: autoral 2026-12-11 (frente1 seguranca-dev)

@@ -1,0 +1,9 @@
+name: "reasoningbank-intelligence"
+title: "reasoningbank-intelligence"
+description: >-
+  Implement adaptive learning with ReasoningBank for pattern recognition, strategy optimization, and
+    continuous improvement. Use when building self-learning agents, optimizing workflows, or
+    implementing meta-cognitive systems.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/reasoningbank-intelligence/SKILL.md"

@@ -1,0 +1,12 @@
+name: "security-audit"
+title: "security-audit"
+description: >-
+  Comprehensive security scanning and vulnerability detection. Includes input validation, path
+    traversal prevention, CVE detection, and secure coding pattern enforcement. Use when:
+    authentication implementation, authorization logic, payment processing, user data handling, API
+    endpoint creation, file upload handling, database queries, external API integration. Skip when:
+    read-only operations on public data, internal development tooling, static documentation, styling
+    changes.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/security-audit/SKILL.md"

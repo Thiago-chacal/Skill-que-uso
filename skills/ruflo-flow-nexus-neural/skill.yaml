@@ -1,0 +1,7 @@
+name: "ruflo-flow-nexus-neural"
+title: "ruflo-flow-nexus-neural"
+description: >-
+  Train and deploy neural networks in distributed E2B sandboxes with Flow Nexus
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/flow-nexus-neural/SKILL.md"

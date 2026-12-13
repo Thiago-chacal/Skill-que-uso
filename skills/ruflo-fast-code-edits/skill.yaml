@@ -1,0 +1,11 @@
+name: "ruflo-fast-code-edits"
+title: "ruflo-fast-code-edits"
+description: >-
+  Apply code edits locally in milliseconds with no LLM call: deterministic codemods (var-to-const,
+    remove-console, add-logging) via hooks_codemod, and snippet merges into large files via
+    hooks_fast-apply (agent-booster). Use for mechanical transforms across many files, or when you
+    already have the replacement code for one function in a big file. Skip when the change needs
+    reasoning; route that to a model.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/fast-code-edits/SKILL.md"

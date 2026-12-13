@@ -1,0 +1,9 @@
+name: "ruvllm-runtime"
+title: "ruvllm-runtime"
+description: >-
+  Tell apart and check the RuVLLM packages — the WASM add-on behind ruvllm_* tools, the
+    @ruvector/ruvllm 4.1 native runtime and the GPU-loop harness. Use when ruvllm_status shows a
+    backend unavailable or an install resolved the broken 4.0.x.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-ruvllm/skills/ruvllm-runtime/SKILL.md"

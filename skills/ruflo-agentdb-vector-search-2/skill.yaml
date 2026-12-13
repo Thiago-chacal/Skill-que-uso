@@ -1,0 +1,9 @@
+name: "ruflo-agentdb-vector-search-2"
+title: "ruflo-agentdb-vector-search-2"
+description: >-
+  Implement semantic vector search with AgentDB for intelligent document retrieval, similarity
+    matching, and context-aware querying. Use when building RAG systems, semantic search engines, or
+    intelligent knowledge bases.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/cli/.claude/skills/agentdb-vector-search/SKILL.md"

@@ -1,0 +1,8 @@
+name: "ruflo-v3-core-implementation"
+title: "ruflo-v3-core-implementation"
+description: >-
+  Core module implementation for claude-flow v3. Implements DDD domains, clean architecture
+    patterns, dependency injection, and modular TypeScript codebase with comprehensive testing.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.claude/skills/v3-core-implementation/SKILL.md"

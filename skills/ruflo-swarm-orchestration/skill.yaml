@@ -1,0 +1,8 @@
+name: "ruflo-swarm-orchestration"
+title: "ruflo-swarm-orchestration"
+description: >-
+  Multi-agent swarm coordination for complex tasks. Use when: 3+ files need changes, new features,
+    refactoring. Skip when: single file edits, simple fixes, documentation.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/codex/.agents/skills/swarm-orchestration/SKILL.md"

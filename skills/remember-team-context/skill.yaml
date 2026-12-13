@@ -1,0 +1,7 @@
+name: "remember-team-context"
+title: "remember-team-context"
+description: >-
+  Stores approved context for one AI team and searches it later, with provenance. Use when the user asks to remember a decision, constraint, or fact for the team, or to recall what the team already knows. Memory is separate for each team and tenant.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-ai-team/skills/remember-team-context/SKILL.md"

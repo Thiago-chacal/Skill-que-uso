@@ -1,0 +1,7 @@
+name: "requesting-code-review"
+title: "requesting-code-review"
+description: >-
+  Use when completing tasks, implementing major features, or before merging to verify work meets requirements
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/obra/superpowers"

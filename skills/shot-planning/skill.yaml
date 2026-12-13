@@ -1,0 +1,9 @@
+name: shot-planning
+title: shot-planning
+description: Staged preproduction from a sentence or script to a locked shot list
+  - beats, shots with camera/duration/narration, per-shot prompts, cost and time estimate
+  - with human approval gates and no auto-spend. Use before generating any film, ad
+  or episode.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills
