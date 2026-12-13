@@ -1,0 +1,8 @@
+name: "v3-ddd-architecture"
+title: "v3-ddd-architecture"
+description: >-
+  Domain-Driven Design architecture for claude-flow v3. Implements modular, bounded context
+    architecture with clean separation of concerns and microkernel pattern.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/v3-ddd-architecture/SKILL.md"

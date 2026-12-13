@@ -1,0 +1,7 @@
+name: "validate-data"
+title: "validate-data"
+description: >-
+  QA an analysis before sharing -- methodology, accuracy, and bias checks. Use when reviewing an analysis before a stakeholder presentation, spot-checking calculations and aggregation logic, verifying a SQL query's results look right, or assessing whether conclusions are actually supported by the data.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/anthropics/knowledge-work-plugins/blob/main/data/skills/validate-data/SKILL.md"

@@ -1,0 +1,6 @@
+name: vfx_particulas_ambiente
+title: Partículas 2D com força — faíscas, poeira, brasas, fragmentos
+description: Sistema de partículas procedural PIL/numpy (spark/dot/ember/dust/shard) com forças por material, emissão ambiente e orçamento em CPU.
+category: Creation
+include_in_prompt: false
+source: Pesquisa web + prova prática VFX 2026-12-11 (relatório vfx-aprendizado-2026-12-11.md; módulo ~/workspace/vfx/)

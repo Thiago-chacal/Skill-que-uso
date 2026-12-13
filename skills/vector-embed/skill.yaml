@@ -1,0 +1,8 @@
+name: "vector-embed"
+title: "vector-embed"
+description: >-
+  Generate embeddings via npx ruvector@0.3.13 embed text (ONNX all-MiniLM-L6-v2, 384-dim),
+    normalize, and store in HNSW index
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-ruvector/skills/vector-embed/SKILL.md"

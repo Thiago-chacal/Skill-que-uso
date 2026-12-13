@@ -1,0 +1,9 @@
+name: video-inpaint-remove
+title: video-inpaint-remove
+description: Remove or replace an object in a video using a mask, with open-weights
+  Wan 2.1 VACE or LTX-2.3 in-painting in ComfyUI (tracked mask, feathering, original
+  pixels kept outside the mask). Use to clean props, logos, rigs or artifacts from
+  a take.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

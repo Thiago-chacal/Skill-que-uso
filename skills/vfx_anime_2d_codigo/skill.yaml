@@ -1,0 +1,6 @@
+name: vfx_anime_2d_codigo
+title: VFX anime 2D em código (catálogo e receitas PIL/numpy)
+description: Catálogo de efeitos VFX anime/RPG p/ Reels em CPU: aura, slash, shockwave, speed lines, level-up, glitch, portal, raio — anatomia, timing e receitas com ~/workspace/vfx/fx.py.
+category: Creation
+include_in_prompt: false
+source: Pesquisa web + prova prática VFX 2026-12-11 (relatório vfx-aprendizado-2026-12-11.md; módulo ~/workspace/vfx/)

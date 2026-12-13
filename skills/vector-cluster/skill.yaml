@@ -1,0 +1,8 @@
+name: "vector-cluster"
+title: "vector-cluster"
+description: >-
+  Cluster code by graph community detection via npx ruvector@0.3.13 hooks graph-cluster (spectral /
+    Louvain)
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-ruvector/skills/vector-cluster/SKILL.md"

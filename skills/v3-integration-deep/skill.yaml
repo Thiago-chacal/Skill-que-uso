@@ -1,0 +1,8 @@
+name: "v3-integration-deep"
+title: "v3-integration-deep"
+description: >-
+  Deep agentic-flow@alpha integration implementing ADR-001. Eliminates 10,000+ duplicate lines by
+    building claude-flow as specialized extension rather than parallel implementation.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/v3-integration-deep/SKILL.md"

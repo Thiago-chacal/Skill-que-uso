@@ -1,0 +1,8 @@
+name: "vector-search"
+title: "vector-search"
+description: >-
+  Vector search via embeddings_* (large-scale HNSW) and ruvllm_hnsw_* (WASM router for ≤11 hot
+    patterns), with RaBitQ 1-bit quantization for 32× memory reduction
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-agentdb/skills/vector-search/SKILL.md"

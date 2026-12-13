@@ -1,0 +1,8 @@
+name: "v3-security-overhaul"
+title: "v3-security-overhaul"
+description: >-
+  Complete security architecture overhaul for claude-flow v3. Addresses critical CVEs (CVE-1, CVE-2,
+    CVE-3) and implements secure-by-default patterns. Use for security-first v3 implementation.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/v3-security-overhaul/SKILL.md"

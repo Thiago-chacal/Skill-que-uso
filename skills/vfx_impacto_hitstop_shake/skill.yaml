@@ -1,0 +1,6 @@
+name: vfx_impacto_hitstop_shake
+title: Impacto anime — hitstop, flash, shake, aberração e som
+description: Timing e parâmetros de impacto a 30 fps: hitstop, impact frame, shake com decaimento, flash, chromatic aberration e sincronia com som.
+category: Creation
+include_in_prompt: false
+source: Pesquisa web + prova prática VFX 2026-12-11 (relatório vfx-aprendizado-2026-12-11.md; módulo ~/workspace/vfx/)

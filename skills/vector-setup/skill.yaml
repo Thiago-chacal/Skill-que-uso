@@ -1,0 +1,8 @@
+name: "vector-setup"
+title: "vector-setup"
+description: >-
+  First-run setup for ruvector@0.3.13 — installs ONNX/Brain/SONA add-ons, registers the MCP server,
+    and verifies the install via `doctor`
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-ruvector/skills/vector-setup/SKILL.md"

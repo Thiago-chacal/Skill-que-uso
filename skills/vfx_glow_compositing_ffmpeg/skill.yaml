@@ -1,0 +1,6 @@
+name: vfx_glow_compositing_ffmpeg
+title: Glow, compositing e pós em CPU — PIL/numpy, ffmpeg, Blender
+description: Bloom barato por downscale+blur+soma, add vs screen, filtros ffmpeg de pós e quando usar o compositor do Blender.
+category: Creation
+include_in_prompt: false
+source: Pesquisa web + prova prática VFX 2026-12-11 (relatório vfx-aprendizado-2026-12-11.md; módulo ~/workspace/vfx/)

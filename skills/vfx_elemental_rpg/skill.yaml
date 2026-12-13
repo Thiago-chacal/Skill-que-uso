@@ -1,0 +1,6 @@
+name: vfx_elemental_rpg
+title: VFX elemental RPG — fogo, gelo, raio, aura, portal, level-up
+description: Anatomia, paletas e receitas de efeitos elementais e de sistema RPG em animação 2D código/CPU.
+category: Creation
+include_in_prompt: false
+source: Pesquisa web + prova prática VFX 2026-12-11 (relatório vfx-aprendizado-2026-12-11.md; módulo ~/workspace/vfx/)
