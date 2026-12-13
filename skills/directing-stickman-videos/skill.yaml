@@ -1,0 +1,6 @@
+name: directing-stickman-videos
+title: Directing Stickman Videos
+description: Turn topics, notes, articles or scripts into finished 2D stickman (stick figure) & whiteboard animated MP4 videos for explainers, short stories, faceless YouTube, Shorts & TikTok across 20 styles. Model Engine (A) delivers storyboards & video-model prompts/clips; Code Engine (B, Autopilot) renders voiced, captioned, SFX-mixed videos locally via FFmpeg (including zero-API pure-code styles B3/B7/B9).
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/kaomei/stickman-video-director

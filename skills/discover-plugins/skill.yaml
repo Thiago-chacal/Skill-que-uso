@@ -1,0 +1,7 @@
+name: "discover-plugins"
+title: "discover-plugins"
+description: >-
+  Discover and recommend ruflo plugins based on your workflow, installed MCP tools, and current task
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-core/skills/discover-plugins/SKILL.md"

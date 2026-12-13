@@ -1,0 +1,9 @@
+name: "doc-gen"
+title: "doc-gen"
+description: >-
+  Generate and maintain documentation with drift detection. Use when the user asks to
+    write/update/refresh docs, detect doc drift against code, or schedule recurring documentation
+    maintenance.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-docs/skills/doc-gen/SKILL.md"

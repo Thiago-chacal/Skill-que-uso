@@ -1,0 +1,10 @@
+name: "docker-compose-patterns"
+title: "docker-compose-patterns"
+description: >-
+  Use this skill when creating, modifying, or debugging Docker Compose configurations, even if the
+  user just says they need to wire services together, add a database to their stack, or set up a local
+  development environment with multiple containers. Covers service definitions, health checks,
+  dependency ordering, volumes, networks, environment variables, and development overrides.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/docker/skills/blob/main/skills/docker-compose-patterns/SKILL.md"
