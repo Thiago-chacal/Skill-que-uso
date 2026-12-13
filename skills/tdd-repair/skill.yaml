@@ -1,0 +1,9 @@
+name: "tdd-repair"
+title: "tdd-repair"
+description: >-
+  Test-Driven Repair: given a failing test, spawn a bounded headless `claude -p` (Read/Edit/Bash
+    only, --max-budget-usd capped) that makes the test pass without modifying it. Use when a failing
+    test should drive the fix to the code under test.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-testgen/skills/tdd-repair/SKILL.md"

@@ -1,0 +1,8 @@
+name: "trader-backtest"
+title: "trader-backtest"
+description: >-
+  Run a historical backtest using npx neural-trader with Rust/NAPI engine (8-19x faster) and walk-
+    forward validation; Ed25519-sign the result for paper→live tamper evidence (ADR-126 Phase 4)
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-neural-trader/skills/trader-backtest/SKILL.md"

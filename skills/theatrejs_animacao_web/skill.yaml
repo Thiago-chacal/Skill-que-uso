@@ -1,0 +1,6 @@
+name: theatrejs_animacao_web
+title: Theatre.js — animação web com keyframes (editor visual + runtime)
+description: Theatre.js 0.7.2 instalado e provado na VM em 2026-12-11 — @theatre/core Apache-2.0 (runtime que vai no render), @theatre/studio AGPL-3.0 (só editor dev, nunca embarcar), estado JSON de keyframes, seek determinístico via sequence.position para o pipeline HTML→frames→ffmpeg dos Reels.
+category: Work and knowledge
+include_in_prompt: false
+source: Instalação e prova 2026-12-11 em ~/workspace/animacao-open-source-10/web/ (relatório em ~/workspace/animacao-open-source-10/batches/grupo-web.md)

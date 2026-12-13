@@ -1,0 +1,7 @@
+name: "test-driven-development"
+title: "test-driven-development"
+description: >-
+  Use when implementing any feature or bugfix, before writing implementation code
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/obra/superpowers"

@@ -1,0 +1,7 @@
+name: threejs-lighting
+title: Threejs Lighting
+description: Three.js lighting - light types, shadows, environment lighting. Use when
+  adding lights, configuring shadows, setting up IBL, or optimizing lighting performance.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/OpenMontageInc/OpenMontage

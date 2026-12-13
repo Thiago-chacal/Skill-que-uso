@@ -1,0 +1,8 @@
+name: threejs-materials
+title: Threejs Materials
+description: Three.js materials - PBR, basic, phong, shader materials, material properties.
+  Use when styling meshes, working with textures, creating custom shaders, or optimizing
+  material performance.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/OpenMontageInc/OpenMontage

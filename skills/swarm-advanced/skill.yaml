@@ -1,0 +1,8 @@
+name: "swarm-advanced"
+title: "swarm-advanced"
+description: >-
+  Advanced swarm orchestration patterns for research, development, testing, and complex distributed
+    workflows
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/swarm-advanced/SKILL.md"

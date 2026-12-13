@@ -1,0 +1,7 @@
+name: "swarm-init"
+title: "swarm-init"
+description: >-
+  Initialize a multi-agent swarm with anti-drift configuration. Use when starting a complex multi-file task that needs 3+ coordinated agents (feature implementation, refactor across modules, security audit). Skip for single-file edits or quick questions.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-swarm/skills/swarm-init/SKILL.md"

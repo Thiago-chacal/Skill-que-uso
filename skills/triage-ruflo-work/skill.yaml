@@ -1,0 +1,9 @@
+name: "triage-ruflo-work"
+title: "triage-ruflo-work"
+description: >-
+  Triage a RuFlo swarm without changing coordination state by inspecting channels, signed updates,
+    and work claims. Use to identify blockers, collisions, stale work, or the best next task before
+    anyone publishes or claims work.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/chatgpt-plugin/skills/triage-ruflo-work/SKILL.md"

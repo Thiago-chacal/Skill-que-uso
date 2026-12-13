@@ -1,0 +1,10 @@
+name: "trader-regime"
+title: "trader-regime"
+description: >-
+  Detect current market regime using npx neural-trader — bull/bear/ranging/volatile classification
+    with recommended strategy. Use when the user asks about market conditions, wants to pick a
+    strategy for current conditions, or before running a backtest/signal that should be regime-
+    aware.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-neural-trader/skills/trader-regime/SKILL.md"

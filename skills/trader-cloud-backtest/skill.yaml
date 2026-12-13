@@ -1,0 +1,8 @@
+name: "trader-cloud-backtest"
+title: "trader-cloud-backtest"
+description: >-
+  Run a heavy neural-trader job (long walk-forward, big Monte-Carlo, parameter sweep, model
+    training) on the Anthropic Managed Agent cloud runtime instead of locally
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-neural-trader/skills/trader-cloud-backtest/SKILL.md"

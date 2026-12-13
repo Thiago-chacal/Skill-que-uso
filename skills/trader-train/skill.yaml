@@ -1,0 +1,8 @@
+name: "trader-train"
+title: "trader-train"
+description: >-
+  Train neural models (LSTM, Transformer, N-BEATS) on market data using npx neural-trader with
+    confidence intervals
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-neural-trader/skills/trader-train/SKILL.md"

@@ -1,0 +1,6 @@
+name: t4_turing_quantizacao
+title: Quantização certa para T4 Turing
+description: Regra FP16/GGUF/INT8 sim, FP8/BF16 não na Tesla T4; teto de RAM 31 GiB e uso das 2 GPUs em paralelo.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de repositórios open-source de animação 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/repos-*.md)

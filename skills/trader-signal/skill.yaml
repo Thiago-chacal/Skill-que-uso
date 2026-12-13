@@ -1,0 +1,8 @@
+name: "trader-signal"
+title: "trader-signal"
+description: >-
+  Generate trading signals using npx neural-trader anomaly detection engine with Z-score scoring and
+    neural prediction
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-neural-trader/skills/trader-signal/SKILL.md"

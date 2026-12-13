@@ -1,0 +1,6 @@
+name: "synthetic-screen-recording"
+title: "synthetic-screen-recording"
+description: "Synthetic terminal-style screen recording guidance for Remotion `TerminalScene`."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/OpenMontageInc/OpenMontage"

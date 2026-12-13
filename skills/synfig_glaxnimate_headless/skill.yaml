@@ -1,0 +1,6 @@
+name: synfig_glaxnimate_headless
+title: Synfig headless provado (+ Glaxnimate spike)
+description: Synfig headless PROVADO nesta VM (apt 1.5.1, .sif XML por script + CLI render PNG); Glaxnimate segue spike não testado.
+category: Creation
+include_in_prompt: false
+source: Pesquisa 2026-12-11 + instalação/prova reais 2026-12-11 (~/workspace/animacao-open-source-10/batches/grupo-2d.md)

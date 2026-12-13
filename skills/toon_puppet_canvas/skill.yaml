@@ -1,0 +1,6 @@
+name: toon_puppet_canvas
+title: Toon Puppets: boneco puppet em Canvas/PIL
+description: Boneco puppet 2D de formas arredondadas com squash, esforço e humor físico — empurrar, carregar, tropeçar — sem rig anime, para novelinha e humor.
+category: Creation
+include_in_prompt: false
+source: Repertório 9 estilos em código 2026-12-11 (relatório em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/files/repertorio-9-estilos-2026-12-11.md; templates em ~/workspace/repertorio-9-estilos/)

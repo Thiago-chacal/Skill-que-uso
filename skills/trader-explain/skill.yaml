@@ -1,0 +1,8 @@
+name: "trader-explain"
+title: "trader-explain"
+description: >-
+  Regulator-grade feature attribution for any LSTM/Transformer signal — single-entry PageRank ranks
+    the top-K features that drove the prediction (ADR-126 Phase 6, ADR-123 single-entry PR)
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-neural-trader/skills/trader-explain/SKILL.md"

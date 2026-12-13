@@ -1,0 +1,8 @@
+name: "trader-risk"
+title: "trader-risk"
+description: >-
+  Assess portfolio risk using npx neural-trader — VaR, CVaR, Sharpe, position sizing, circuit
+    breaker status
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-neural-trader/skills/trader-risk/SKILL.md"
