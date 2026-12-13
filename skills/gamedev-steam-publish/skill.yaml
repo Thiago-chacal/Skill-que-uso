@@ -1,0 +1,6 @@
+name: gamedev-steam-publish
+title: GameDev — steam-publish
+description: "Publishes or updates a game on Steam with Steamworks and SteamPipe: depots, app_build .vdf"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original steam-publish, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11

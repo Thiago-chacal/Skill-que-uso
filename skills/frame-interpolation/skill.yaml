@@ -1,0 +1,8 @@
+name: frame-interpolation
+title: frame-interpolation
+description: Raise a clip's frame rate (e.g. 24 to 48/60 fps, or smooth slow motion)
+  with open-weights FILM frame interpolation in ComfyUI. Use for slow-mo beats or
+  to match a delivery frame rate.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

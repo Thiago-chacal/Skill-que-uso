@@ -1,0 +1,8 @@
+name: "github-project-management"
+title: "github-project-management"
+description: >-
+  Comprehensive GitHub project management with swarm-coordinated issue tracking, project board
+    automation, and sprint planning
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/github-project-management/SKILL.md"

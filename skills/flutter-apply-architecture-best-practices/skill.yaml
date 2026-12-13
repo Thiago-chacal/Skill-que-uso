@@ -1,0 +1,7 @@
+name: "flutter-apply-architecture-best-practices"
+title: "flutter-apply-architecture-best-practices"
+description: >-
+  Architects a Flutter application using the recommended layered approach (UI, Logic, Data). Use when structuring a new project or refactoring for scalability.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/flutter/agent-plugins/blob/main/skills/flutter-apply-architecture-best-practices/SKILL.md"

@@ -1,0 +1,6 @@
+name: gamedev-unity-build-size
+title: GameDev — unity-build-size
+description: "Finds and shrinks what makes a Unity 6.3 LTS build too big: Build Report reading, uncompressed"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original unity-build-size, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11

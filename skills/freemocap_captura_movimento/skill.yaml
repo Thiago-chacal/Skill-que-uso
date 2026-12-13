@@ -1,0 +1,6 @@
+name: freemocap_captura_movimento
+title: FreeMoCap 1.8.2 — captura de movimento sem marcadores + retarget p/ rig 2D
+description: Instalar/rodar FreeMoCap (uv + Python 3.11) nesta VM, extrair landmarks de vídeo com skellytracker/MediaPipe e converter para poses do rig do Kael (personagem.py).
+category: Creation
+include_in_prompt: false
+source: Instalação e prova prática 2026-12-11 (~/workspace/freemocap/, catálogo ~/workspace/animacao-open-source-10/catalogo.md)

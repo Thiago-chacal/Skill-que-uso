@@ -1,0 +1,6 @@
+name: gamedev-godot-gdscript-headless-testing
+title: GameDev — godot-gdscript-headless-testing
+description: "Runs Godot 4.7 GDScript tests with godot --headless and a SceneTree runner that exits non-zero"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original godot-gdscript-headless-testing, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11

@@ -1,0 +1,6 @@
+name: gamedev-unity-tilemap-2d
+title: GameDev — unity-tilemap-2d
+description: "Unity 6.3 LTS 2D tilemaps: the Tile Palette, Tilemap Collider 2D with a Composite Collider, Rule"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original unity-tilemap-2d, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11

@@ -1,0 +1,9 @@
+name: "generate-console-theme"
+title: "generate-console-theme"
+description: >-
+  Generate a data-only animated theme preset for Ruflo Console Theme Studio. Use when the user
+    requests a new console color palette, cyberpunk theme, or variation of Orbital globe, stars, and
+    swarm animation in Claude or Codex.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-console/skills/generate-console-theme/SKILL.md"

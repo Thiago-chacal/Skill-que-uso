@@ -1,0 +1,6 @@
+name: "google-business-profile"
+title: "google-business-profile"
+description: "Audits a local business's Google Business Profile against the top 3 businesses in the map pack for its main service and city, ranks the gaps by what will bring in calls, and writes four weeks of Google posts from real jobs. Use when a business isn't showing up on Google Maps, wants its Google profile checked or fixed, needs Google posts written, or an agency is onboarding a local client."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/boringmarketer/boring-marketing-skills"

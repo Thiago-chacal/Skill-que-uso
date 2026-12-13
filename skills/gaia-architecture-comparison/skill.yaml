@@ -1,0 +1,8 @@
+name: "gaia-architecture-comparison"
+title: "gaia-architecture-comparison"
+description: >-
+  Side-by-side comparison of ruflo vs HAL vs other GAIA harnesses — capability gaps, design
+    decisions, and improvement roadmap
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-workflows/skills/gaia-architecture-comparison/SKILL.md"

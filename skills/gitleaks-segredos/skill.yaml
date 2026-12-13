@@ -1,0 +1,3 @@
+name: gitleaks-segredos
+description: Varredura defensiva de segredos (chaves/tokens) nos nossos arquivos com gitleaks, sempre redigido, so contagem/regra/arquivo.
+source: autoral 2026-12-11 (frente1 seguranca-dev)

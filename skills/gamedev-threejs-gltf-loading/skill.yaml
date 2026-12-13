@@ -1,0 +1,6 @@
+name: gamedev-threejs-gltf-loading
+title: GameDev — threejs-gltf-loading
+description: "Loads glTF/GLB models into three.js r187 and plays their animations: GLTFLoader, DRACO, Meshopt"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original threejs-gltf-loading, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11

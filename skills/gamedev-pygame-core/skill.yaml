@@ -1,0 +1,6 @@
+name: gamedev-pygame-core
+title: GameDev — pygame-core
+description: "Builds and debugs 2D games in Python with pygame-ce (imported as pygame): the event-update-draw"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original pygame-core, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11

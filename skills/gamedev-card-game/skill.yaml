@@ -1,0 +1,6 @@
+name: gamedev-card-game
+title: GameDev — card-game
+description: "Designs card games and deckbuilders in any engine: cards as data with one effect interpreter,"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original card-game, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11

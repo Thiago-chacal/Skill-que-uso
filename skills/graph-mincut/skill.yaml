@@ -1,0 +1,10 @@
+name: "graph-mincut"
+title: "graph-mincut"
+description: >-
+  Exact minimum cut over code and knowledge graphs (@ruvector/mincut-wasm via ruvector) to find the
+    weakest boundaries. Use when: deciding where to split a module, finding loosely coupled files,
+    finding a node's cluster, partitioning work between agents. Skip when: shortest paths or plain
+    neighbour lookups.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/codex/.agents/skills/graph-mincut/SKILL.md"

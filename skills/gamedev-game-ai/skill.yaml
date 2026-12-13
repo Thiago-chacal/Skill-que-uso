@@ -1,0 +1,6 @@
+name: gamedev-game-ai
+title: GameDev — game-ai
+description: "Designs engine-neutral enemy and NPC AI: picks FSM, behavior tree, utility or GOAP, and builds"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original game-ai, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11

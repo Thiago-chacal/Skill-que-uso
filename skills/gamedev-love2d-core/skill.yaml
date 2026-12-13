@@ -1,0 +1,6 @@
+name: gamedev-love2d-core
+title: GameDev — love2d-core
+description: "Builds and debugs L\u00d6VE (Love2D) 11.x games in Lua: main.lua callbacks, conf.lua, fixed steps,"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original love2d-core, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11

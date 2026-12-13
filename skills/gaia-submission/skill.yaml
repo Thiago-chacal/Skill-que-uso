@@ -1,0 +1,8 @@
+name: "gaia-submission"
+title: "gaia-submission"
+description: >-
+  Walk through a complete GAIA benchmark→submit flow — from key resolution through HAL-compatible
+    package generation
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-workflows/skills/gaia-submission/SKILL.md"

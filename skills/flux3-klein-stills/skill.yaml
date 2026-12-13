@@ -1,0 +1,8 @@
+name: flux3-klein-stills
+title: flux3-klein-stills
+description: Generate stills and keyframes with open-weights FLUX Klein (distilled
+  FLUX 3 Klein, FLUX 3 Klein base with prompt upsampling, or FLUX.2 Klein 4B/9B) through
+  ComfyUI. Use for shot keyframes, character references and any text-to-image still.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

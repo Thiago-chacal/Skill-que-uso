@@ -1,0 +1,6 @@
+name: gamedev-godot-2d-movement
+title: GameDev — godot-2d-movement
+description: "Godot 4.7 CharacterBody2D movement in GDScript: platformer run and jump, top-down 8-direction"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original godot-2d-movement, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11

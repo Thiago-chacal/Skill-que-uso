@@ -1,0 +1,6 @@
+name: "grok-media"
+title: "grok-media"
+description: "xAI Grok image and video generation guide covering authentication, endpoints, prompt structure, image editing, reference-image video, and async polling."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/OpenMontageInc/OpenMontage"

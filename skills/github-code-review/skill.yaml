@@ -1,0 +1,7 @@
+name: "github-code-review"
+title: "github-code-review"
+description: >-
+  Comprehensive GitHub code review with AI-powered swarm coordination
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/github-code-review/SKILL.md"

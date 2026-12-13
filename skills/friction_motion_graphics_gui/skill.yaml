@@ -1,0 +1,6 @@
+name: friction_motion_graphics_gui
+title: Friction 1.0.0 — motion graphics vetorial (GUI, sem CLI de render)
+description: Alternativa open-source ao After Effects para vetor/raster com keyframes e expressões JS; nesta VM só GUI sob Xvfb, render é manual na interface.
+category: Creation
+include_in_prompt: false
+source: Instalação e prova prática 2026-12-11 (relatório ~/workspace/animacao-open-source-10/batches/grupo-motion-vfx.md)

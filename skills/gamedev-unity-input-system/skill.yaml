@@ -1,0 +1,6 @@
+name: gamedev-unity-input-system
+title: GameDev — unity-input-system
+description: "Wires Unity 6.3 LTS player input with the Input System package: .inputactions assets, action"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original unity-input-system, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11

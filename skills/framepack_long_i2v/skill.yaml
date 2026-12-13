@@ -1,0 +1,6 @@
+name: framepack_long_i2v
+title: FramePack: plano longo image-to-video
+description: Plano contínuo de 60 s+ a partir de um still com FramePack/F1 (VRAM constante, mín. 6 GB) para mistério/storytime sem corte.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de repositórios open-source de animação 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/repos-*.md)

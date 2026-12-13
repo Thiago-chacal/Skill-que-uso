@@ -1,0 +1,6 @@
+name: gamedev-performance-optimization
+title: GameDev — performance-optimization
+description: "Finds and fixes game frame-rate problems by measurement in Godot, Unity, Unreal or Roblox: CPU-"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original performance-optimization, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11

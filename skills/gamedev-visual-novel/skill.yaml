@@ -1,0 +1,6 @@
+name: gamedev-visual-novel
+title: GameDev — visual-novel
+description: "Builds visual novels and choice-driven stories in Ren'Py or any engine: routes and endings,"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original visual-novel, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11

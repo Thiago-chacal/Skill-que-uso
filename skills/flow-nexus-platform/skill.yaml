@@ -1,0 +1,8 @@
+name: "flow-nexus-platform"
+title: "flow-nexus-platform"
+description: >-
+  Comprehensive Flow Nexus platform management - authentication, sandboxes, app deployment,
+    payments, and challenges
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/flow-nexus-platform/SKILL.md"

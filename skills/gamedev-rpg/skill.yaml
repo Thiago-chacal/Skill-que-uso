@@ -1,0 +1,6 @@
+name: gamedev-rpg
+title: GameDev — rpg
+description: "Designs RPG progression and combat numbers in any engine: stats with a modifier stack, XP"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original rpg, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11

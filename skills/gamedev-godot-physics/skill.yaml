@@ -1,0 +1,6 @@
+name: gamedev-godot-physics
+title: GameDev — godot-physics
+description: "Godot 4.7 physics API in 2D and 3D: body and Area types, collision_layer and mask bits, Area"
+category: Creation
+include_in_prompt: false
+source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills (Apache-2.0, commit 38c4a02) via Reel @maestrosdaiahub; nome original godot-physics, prefixado gamedev-; copiados so textos .md (SKILL.md + references), sem scripts/hooks/assets, aprovacao explicita do usuario 2026-12-11
