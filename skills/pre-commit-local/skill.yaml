@@ -1,0 +1,3 @@
+name: pre-commit-local
+description: Hooks pre-commit 100% locais (gitleaks+ruff dos nossos binarios), sem baixar hook de terceiro nem escrever config global.
+source: autoral 2026-12-11 (frente1 seguranca-dev)

@@ -1,0 +1,12 @@
+name: "postgres"
+title: "postgres"
+description: >-
+  Operate PostgreSQL instances safely: configuration review, index and query-plan analysis, vacuum and
+  bloat management, WAL archiving and point-in-time recovery, replication and failover, extensions,
+  major-version upgrades, and evidence-based diagnostics with the bundled read-only pgdiag script. Use
+  when running or inspecting a PostgreSQL server, diagnosing performance or backup health, or planning
+  an upgrade or failover. Do not use for application-level data access patterns (that's backend-
+  engineering) or schema design (that's data-architect/data-engineering).
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/magnus919/agent-skills/blob/main/postgres/SKILL.md"

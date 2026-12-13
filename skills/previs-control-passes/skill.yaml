@@ -1,0 +1,10 @@
+name: previs-control-passes
+title: previs-control-passes
+description: Block a shot in 3D and export deterministic control passes (OpenPose
+  skeleton MP4, depth MP4, subject alpha, 4x4 camera matrices, 24 fps previs) from
+  ComfyUI Motion Previs Studio, then feed them to control-to-video or camera-control.
+  Also applies its verified template-binding format to ComfyUI API graphs. Use when
+  blocking and camera must be designed before generation.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

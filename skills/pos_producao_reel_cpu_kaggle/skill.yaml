@@ -1,0 +1,6 @@
+name: pos_producao_reel_cpu_kaggle
+title: Pós-produção de Reel: CPU primeiro, Kaggle seletivo
+description: Acabamento de Reel com legenda, loudness, grade e denoise em CPU e uso seletivo de Kaggle para RIFE, SAM 2.1, MuseTalk e upscale.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de modelos de animação atuais 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/modelos-*.md)

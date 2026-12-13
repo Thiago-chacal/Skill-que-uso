@@ -1,0 +1,7 @@
+name: "perl-patterns"
+title: "perl-patterns"
+description: >-
+  Modern Perl 5.36+ idioms, best practices, and conventions for building robust, maintainable Perl applications. Use when writing or reviewing modern Perl 5.36+ code.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

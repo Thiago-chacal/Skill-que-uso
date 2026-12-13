@@ -1,0 +1,9 @@
+name: "pii-detect"
+title: "pii-detect"
+description: >-
+  Detect and flag personally identifiable information (PII) in text, code, and configurations. Use
+    before committing code, writing logs, storing data, or sending model responses that might
+    contain emails, phone numbers, SSNs, API keys, or passwords.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-aidefence/skills/pii-detect/SKILL.md"

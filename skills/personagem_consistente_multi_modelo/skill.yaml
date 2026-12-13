@@ -1,0 +1,6 @@
+name: personagem_consistente_multi_modelo
+title: Personagem consistente entre modelos de vídeo IA
+description: Manter o mesmo personagem entre takes e modelos (Flow, Dreamina, Kling, Wan) com character sheet, referências e regras de prompt para novelinha e storytime.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de modelos de animação atuais 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/modelos-*.md)

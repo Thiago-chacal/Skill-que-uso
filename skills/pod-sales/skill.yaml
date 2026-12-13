@@ -1,0 +1,7 @@
+name: "pod-sales"
+title: "pod-sales"
+description: >-
+  Run one dry-run tick of the sales business-pod (ADR-164): validate templates/sales.json, reserve budget, post a summary envelope to the "sales" room and print a status line for /loop. Use when a person or a /loop asks for the next sales-pod tick.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-business-pods/skills/pod-sales/SKILL.md"

@@ -1,0 +1,6 @@
+name: pencil2d_headless
+title: Pencil2D headless (frame a frame + câmera)
+description: Pencil2D 0.6.6 headless provado nesta VM — gerar .pclx por código (frames bitmap + câmera) e exportar MP4 via CLI offscreen/xvfb; formato e armadilhas documentados.
+category: Creation
+include_in_prompt: false
+source: Instalação e prova reais 2026-12-11 (~/workspace/animacao-open-source-10/batches/grupo-2d.md)

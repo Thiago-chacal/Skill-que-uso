@@ -1,0 +1,3 @@
+name: pip-audit-dependencias
+description: Auditoria de vulnerabilidades conhecidas em dependencias Python (PyPI/OSV) com pip-audit, sem --fix automatico.
+source: autoral 2026-12-11 (frente1 seguranca-dev)

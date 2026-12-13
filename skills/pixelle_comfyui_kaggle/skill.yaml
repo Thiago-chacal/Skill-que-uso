@@ -1,0 +1,6 @@
+name: pixelle_comfyui_kaggle
+title: Pixelle-Video + ComfyUI no Kaggle
+description: Orquestrar workflows ComfyUI (imagem/vídeo/TTS) com templates verticais via Pixelle-Video (Apache-2.0) apontando para ComfyUI em lote no Kaggle.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de repositórios open-source de animação 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/repos-*.md)

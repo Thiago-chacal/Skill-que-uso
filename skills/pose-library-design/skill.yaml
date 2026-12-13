@@ -1,0 +1,6 @@
+name: "pose-library-design"
+title: "pose-library-design"
+description: "Design reusable 2D character pose libraries, action cycles, and expression states for data-driven animation."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/OpenMontageInc/OpenMontage"
