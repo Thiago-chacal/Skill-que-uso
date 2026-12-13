@@ -1,0 +1,7 @@
+name: "subagent-driven-development"
+title: "subagent-driven-development"
+description: >-
+  Use when executing implementation plans with independent tasks in the current session
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/obra/superpowers"

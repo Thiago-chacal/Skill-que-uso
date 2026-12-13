@@ -1,0 +1,8 @@
+name: speech-to-text
+title: Speech To Text
+description: Transcribe audio to text using ElevenLabs Scribe v2. Use when converting
+  audio/video to text, generating subtitles, transcribing meetings, or processing
+  spoken content.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/OpenMontageInc/OpenMontage

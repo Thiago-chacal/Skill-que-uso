@@ -1,0 +1,9 @@
+name: subtitles-captions
+title: subtitles-captions
+description: Make captions and subtitles - SRT/ASS from the shot plan's narration
+  timing or from Whisper ASR (open weights, local ComfyUI node), then burn them in
+  or ship a sidecar with ffmpeg. Use for every film with speech or lyrics, and for
+  accessibility deliveries.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

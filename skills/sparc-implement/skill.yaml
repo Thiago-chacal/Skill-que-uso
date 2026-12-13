@@ -1,0 +1,8 @@
+name: "sparc-implement"
+title: "sparc-implement"
+description: >-
+  Run the SPARC Pseudocode and Architecture phases (2 and 3) — write algorithm pseudocode, design
+    module boundaries and API contracts, then implement
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-sparc/skills/sparc-implement/SKILL.md"

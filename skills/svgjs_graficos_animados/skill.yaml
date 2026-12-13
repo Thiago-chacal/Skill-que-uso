@@ -1,0 +1,6 @@
+name: svgjs_graficos_animados
+title: SVG.js — gráficos e morph animados no navegador
+description: SVG.js 3.2.9 (MIT) instalado e provado na VM em 2026-12-11 — construção de SVG pela API, morph de path com SVG.Morphable.at(pos), path draw com stroke-dashoffset, barras/gráficos, seek determinístico para o pipeline HTML→frames→ffmpeg dos Reels. Diferente de glossy_space_svg (receita visual de cena espacial) e svg-character-animation (rig de personagem com GSAP).
+category: Work and knowledge
+include_in_prompt: false
+source: Instalação e prova 2026-12-11 em ~/workspace/animacao-open-source-10/web/ (relatório em ~/workspace/animacao-open-source-10/batches/grupo-web.md)

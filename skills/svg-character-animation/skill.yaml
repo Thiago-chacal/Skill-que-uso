@@ -1,0 +1,6 @@
+name: "svg-character-animation"
+title: "svg-character-animation"
+description: "Animate SVG character rigs with GSAP, CSS transforms, Remotion frame control, and HyperFrames-compatible browser previews."
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/OpenMontageInc/OpenMontage"

@@ -1,0 +1,9 @@
+name: story-bible
+title: story-bible
+description: Write and maintain a story bible - logline, cast sheets with locked visual
+  descriptors, locations, props, style/LUT, voice - that every prompt, shot and check
+  reads from. Use at the start of any film, series or ad, and whenever a character,
+  look or location changes.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

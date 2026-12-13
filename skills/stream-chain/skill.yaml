@@ -1,0 +1,7 @@
+name: "stream-chain"
+title: "stream-chain"
+description: >-
+  Stream-JSON chaining for multi-agent pipelines, data transformation, and sequential workflows
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/stream-chain/SKILL.md"

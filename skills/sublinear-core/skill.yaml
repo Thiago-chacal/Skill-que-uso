@@ -1,0 +1,9 @@
+name: "sublinear-core"
+title: "sublinear-core"
+description: >-
+  Personalized PageRank, local forward/backward push and sparse diagonally dominant solves with the
+    zero-dependency @ruvnet/sublinear-core. Use for relevance around a few nodes of a large graph or
+    a few entries of A⁻¹b; for ruflo's own knowledge graph use agentdb_graph-pathfinder.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-graph-intelligence/skills/sublinear-core/SKILL.md"

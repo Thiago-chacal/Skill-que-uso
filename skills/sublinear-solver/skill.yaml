@@ -1,0 +1,10 @@
+name: "sublinear-solver"
+title: "sublinear-solver"
+description: >-
+  Solve large sparse diagonally dominant systems (Mx = b) and estimate single solution entries with
+    sublinear-time-solver. Use when: Laplacian/graph systems with thousands of rows, only a few
+    solution entries needed, a solver MCP server is wanted. Skip when: small graphs or plain
+    PageRank (ruflo's built-in power iteration is far faster).
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/v3/@claude-flow/codex/.agents/skills/sublinear-solver/SKILL.md"

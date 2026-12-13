@@ -1,0 +1,8 @@
+name: "sparc-refine"
+title: "sparc-refine"
+description: >-
+  Run the SPARC Refinement and Completion phases — review code, improve test coverage, validate
+    against specification, and generate documentation
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-sparc/skills/sparc-refine/SKILL.md"

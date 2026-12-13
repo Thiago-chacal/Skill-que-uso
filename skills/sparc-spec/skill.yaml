@@ -1,0 +1,8 @@
+name: "sparc-spec"
+title: "sparc-spec"
+description: >-
+  Run the SPARC Specification phase — gather requirements, define acceptance criteria, identify
+    constraints, and store the spec in memory
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-sparc/skills/sparc-spec/SKILL.md"

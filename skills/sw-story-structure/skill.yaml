@@ -1,0 +1,6 @@
+name: sw-story-structure
+title: sw-story-structure
+description: "Story structure for screenplays and stage plays (故事结构) — merged from Syd Field's paradigm and plot points, Blake Snyder's Save the Cat beat sheet and board, Robert McKee's Story (event/scene/sequence/act, inciting incident, progressive complications, crisis-climax-resolution, subplots, story triangle), Julian Hoxter's nine-beat model, Neill Hicks' three acts as attraction/anticipation/satisfaction, and Lu Jun's Chinese short-play structure (凤头猪肚豹尾, 起承转合, eight openings, eight endings, 入戏要快/脉络要清/高潮要高/转变要顺/变化要多). Use when outlining a script, placing plot points and midpoint, fixing a saggy second act, designing an opening or ending, diagnosing \\\"nothing happens\\\", choosing between linear and non-linear designs, or converting a premise into beats and cards."
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/jtydhr88/screenwriting-skills
