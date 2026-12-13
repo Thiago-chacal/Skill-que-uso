@@ -1,0 +1,6 @@
+name: wan22_hunyuan_kaggle_lote
+title: Wan 2.2 e HunyuanVideo em lote no Kaggle
+description: Rodar modelos abertos de vídeo quantizados em lote fechado na GPU gratuita do Kaggle preservando cota e respeitando os termos de uso pessoal.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa de modelos de animação atuais 2026-12-11 (notas em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/hidden_files/modelos-*.md)

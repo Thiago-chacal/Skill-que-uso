@@ -1,0 +1,8 @@
+name: "workflow-run"
+title: "workflow-run"
+description: >-
+  Run a workflow — drive an MCP workflow lifecycle (execute/pause/resume/cancel) or invoke + resume
+    a native .claude/workflows/*.js orchestration via the Workflow tool
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-workflows/skills/workflow-run/SKILL.md"

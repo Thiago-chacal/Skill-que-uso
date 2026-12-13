@@ -1,0 +1,7 @@
+name: "writing-guidelines"
+title: "writing-guidelines"
+description: >-
+  Review docs/prose for Writing Guidelines compliance. Use when asked to 'review my docs', 'check writing style', 'audit prose', 'review docs voice and tone', or 'check this page against the writing handbook'.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/vercel-labs/agent-skills"

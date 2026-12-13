@@ -1,0 +1,7 @@
+name: "worker-integration"
+title: "worker-integration"
+description: >-
+  Worker-Agent integration for intelligent task dispatch and performance tracking
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/worker-integration/SKILL.md"

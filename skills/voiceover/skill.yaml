@@ -1,0 +1,8 @@
+name: voiceover
+title: voiceover
+description: Narration and voice-over with open-weights Chatterbox Multilingual TTS
+  (23 languages, optional voice reference) in ComfyUI, following one-voice narration
+  rules. Use for film narration, explainer VO and character lines.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/mojomast/open-higgsfield-skills

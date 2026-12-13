@@ -1,0 +1,7 @@
+name: "wasm-gallery"
+title: "wasm-gallery"
+description: >-
+  Browse, publish, and install WASM agents from the community gallery
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-agent/skills/wasm-gallery/SKILL.md"

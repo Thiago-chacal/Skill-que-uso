@@ -1,0 +1,7 @@
+name: voxel-style
+title: voxel-style
+description: Voxel and Minecraft-adjacent art direction for Blender with block grid
+  modeling, limited palettes, and chunk-friendly assets.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/arjun988/blender-skills

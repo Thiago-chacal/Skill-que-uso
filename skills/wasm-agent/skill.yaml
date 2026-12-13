@@ -1,0 +1,7 @@
+name: "wasm-agent"
+title: "wasm-agent"
+description: >-
+  Create and manage sandboxed WASM agents for isolated code execution
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-agent/skills/wasm-agent/SKILL.md"

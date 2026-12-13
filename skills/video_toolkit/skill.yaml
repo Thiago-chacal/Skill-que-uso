@@ -1,0 +1,7 @@
+name: video_toolkit
+title: Video Toolkit
+description: Create professional videos autonomously using claude-code-video-toolkit
+  — AI voiceovers, image generation, music, talking heads, and Remotion rendering.
+category: Work and knowledge
+include_in_prompt: false
+source: https://github.com/OpenMontageInc/OpenMontage

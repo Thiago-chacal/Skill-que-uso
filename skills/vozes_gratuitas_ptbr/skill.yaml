@@ -1,0 +1,6 @@
+name: vozes_gratuitas_ptbr
+title: Vozes gratuitas pt-BR testadas (Pocket, Kitten, Piper, Supertonic)
+description: Ranking e uso dos TTS gratuitos pt-BR testados na VM em 2026-12-11 além do Kokoro — Pocket TTS rafael, KittenTTS Juliana/Gustavo, Piper cadu/faber/jeff, Supertonic F1/M1 — com licenças, velocidade medida e armadilhas.
+category: Work and knowledge
+include_in_prompt: false
+source: Pesquisa e testes de modelos de voz gratuitos 2026-12-11 (relatório em ~/workspace/goals/aprender-a-fazer-anima-es-e-hist-rias-de-ia/files/modelos-voz-gratuitos-2026-12-11.md)

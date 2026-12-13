@@ -1,0 +1,9 @@
+name: "workflow-automation"
+title: "workflow-automation"
+description: >-
+  Workflow creation, execution, and template management. Automates complex multi-step processes with
+    agent coordination. Use when: automating processes, creating reusable workflows, orchestrating
+    multi-step tasks. Skip when: simple single-step tasks, ad-hoc operations.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/workflow-automation/SKILL.md"

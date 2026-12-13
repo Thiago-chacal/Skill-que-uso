@@ -1,0 +1,7 @@
+name: "writing-skills"
+title: "writing-skills"
+description: >-
+  Use when creating new skills, editing existing skills, or verifying skills work before deployment
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/obra/superpowers"

@@ -1,0 +1,7 @@
+name: "yoruba-localization-testing"
+title: "yoruba-localization-testing"
+description: >-
+  Test Yoruba (yo) and English bilingual interfaces for tone marks, underdots, Unicode normalization, translation fallback, and accessibility.
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/affaan-m/ECC"

@@ -1,0 +1,7 @@
+name: "worker-benchmarks"
+title: "worker-benchmarks"
+description: >-
+  Run comprehensive worker system benchmarks and performance analysis
+category: "Work and knowledge"
+include_in_prompt: false
+source: "https://github.com/ruvnet/ruflo/blob/main/.agents/skills/worker-benchmarks/SKILL.md"
