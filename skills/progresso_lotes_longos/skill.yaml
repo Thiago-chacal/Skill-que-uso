@@ -1,0 +1,24 @@
+name: progresso_lotes_longos
+title: Progresso em lotes e tarefas longas
+description: Reporte progresso verificável com total, concluído, restante, percentual, previsão e bloqueios em lotes, confirmações repetidas e produções longas.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:7c8c7425-e37a-45a4-bf40-9cfc910994fb
+  - message:assistant-msg-01a271a0-cde9-7487-905c-30dbf9c5e8f4
+  - message:assistant-msg-981bb105-4a9b-0831-1704-2b1e5b630096
+  - message:a7763786-7934-4a10-989a-d3c413fb8a60
+  - message:b7042796-fb71-421f-8627-2782f87e393c
+  - ~/dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window, every batch with repeated confirmations and every long production reports total, done, remaining and percent or an explicitly labeled estimate before the user has to ask, and no user message asks how many confirmations remain or how the work is progressing during such a task. If no such task occurs, the result is insufficient evidence rather than success.
+    window_days: 14
+  needs_review: false
+  rationale: The user asked how many confirmations remained during the GitHub batch and the assistant could not give an exact remaining count, then progress was asked about again before the final placard of 14974 files and 45 sends. During the Lexus LFA production the user also asked how things stood twice. The alignment synthesis records the same friction for batch sends and long work. Existing operator_approval_loop covers outbound draft approval, and metodo_boris_checklist only says to show progress early, so neither codifies separate accounting for work units and confirmations, labeled estimates when the exact total is unknowable, update points, or a closing placard whose numbers sum. This skill adds that contract and is listed in every conversation so it applies before the user has to ask.
+  review_after: 2026-12-28T12:25:40.226228+00:00
+  reviewed_at: 2026-12-14T12:25:40.226228+00:00
+  run_id: sirun_1b2159c562c340e38566f8a84040fa5e
