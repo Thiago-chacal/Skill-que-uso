@@ -58,3 +58,9 @@ Inventário completo do nicho: `~/workspace/skills-uniao/inventario.json` (filtr
 ## Sobreposição — o que evitar
 
 Não rode duas famílias que fazem a mesma etapa (ex.: dois roteadores, dois frameworks de agentes, duas pipelines de vídeo). Escolha a peça mais específica da etapa, prove, e só troque se a prova falhar. Duplicatas conhecidas ficam como referência, não como caminho padrão.
+
+## Adições recentes agrupadas neste nicho
+
+Regra do usuário (2026-12-14): toda skill nova é agrupada no seu nicho na mestra correspondente, no mesmo lote em que sobe.
+
+- `glossario-dev-21-termos` — os 21 termos básicos de dev explicados em pt-BR simples no contexto dos projetos do usuário, com analogia, sintoma quando quebra, armadilhas de app com IA e checklist antes de aceitar código; guia completo em `~/workspace/your_files/guia-21-termos-dev.md` (2026-12-15)
