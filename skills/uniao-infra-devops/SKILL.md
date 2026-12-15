@@ -58,3 +58,10 @@ Inventário completo do nicho: `~/workspace/skills-uniao/inventario.json` (filtr
 ## Sobreposição — o que evitar
 
 Não rode duas famílias que fazem a mesma etapa (ex.: dois roteadores, dois frameworks de agentes, duas pipelines de vídeo). Escolha a peça mais específica da etapa, prove, e só troque se a prova falhar. Duplicatas conhecidas ficam como referência, não como caminho padrão.
+
+## Adições recentes agrupadas neste nicho
+
+Regra do usuário (2026-12-14): toda skill nova é agrupada no seu nicho na mestra correspondente, no mesmo lote em que sobe.
+
+- `changedetection-vigia-paginas` — vigia de página/preço/estoque com alerta (changedetection.io, Apache 2.0, adaptado) (2026-12-14)
+- `n8n-automacao-portatil` — fluxos de automação portáteis em JSON (n8n fair-code, adaptado; hospedar é decisão do usuário) (2026-12-14)

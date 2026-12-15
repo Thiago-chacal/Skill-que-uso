@@ -33,3 +33,7 @@ A biblioteca tem **2625 skills originais** (mantidas) unidas em **13 nichos**, c
 4. ECC sempre ativo + `metodo-boris-checklist` em qualquer nicho; gates de aprovação sempre mantidos.
 
 Mapa completo: `~/workspace/skills-uniao/INVENTARIO-NICHOS.md` e `MAPA-COMPLEMENTOS.md`.
+
+## Regra de agrupamento (usuário, 2026-12-14)
+
+Toda skill nova que subir para o repo/biblioteca entra **agrupada no seu nicho**: atualizar a skill-mestra `uniao-*` correspondente referenciando a skill nova, nas cópias da biblioteca e do repo, **no mesmo lote**, conferindo que nenhuma referência fica quebrada. Vale também para lotes de sincronização e skills autorais.
